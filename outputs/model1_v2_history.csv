@@ -1,0 +1,2 @@
+epoch,train_loss,train_acc,val_loss,val_acc,val_balanced_acc,val_macro_f1,val_moderate_recall,lr,sec
+1,1.28929,0.38381,1.7266,0.07961,0.3375,0.09577,1.0,0.0002014,165.32
