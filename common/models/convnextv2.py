@@ -19,6 +19,7 @@ CONVNEXTV2_VARIANTS: dict[str, tuple[tuple[int, ...], tuple[int, ...]]] = {
     "atto": ((2, 2, 6, 2), (40, 80, 160, 320)),
     "femto": ((2, 2, 6, 2), (48, 96, 192, 384)),
     "pico": ((2, 2, 6, 2), (64, 128, 256, 512)),
+    "nano": ((2, 2, 8, 2), (80, 160, 320, 640)),
 }
 
 
@@ -288,3 +289,46 @@ def build_convnextv2(
         if num_classes != 1000:
             model.reset_classifier(num_classes)
     return model
+
+
+def build_convnextv2_llrd_param_groups(
+    model: ConvNeXtV2,
+    base_lr: float,
+    head_lr: float,
+    layer_decay: float = 0.75,
+    weight_decay: float = 0.05,
+) -> list[dict]:
+    """Build AdamW parameter groups with stage-wise layer-wise LR decay (LLRD) and higher head LR."""
+    # 5 depth groups: stem (depth 4), stages.0 (3), stages.1 (2), stages.2 (1), stages.3 (0), head (head_lr)
+    groups: dict[tuple[str, float, float], list[nn.Parameter]] = {}
+
+    for name, param in model.named_parameters():
+        if not param.requires_grad:
+            continue
+        wd = 0.0 if (param.ndim <= 1 or name.endswith(".bias") or ".norm." in name or ".grn." in name) else weight_decay
+        if name.startswith("head."):
+            lr = head_lr
+            tag = "head"
+        elif name.startswith("stages.3."):
+            lr = base_lr * (layer_decay ** 0)
+            tag = "stage3"
+        elif name.startswith("stages.2."):
+            lr = base_lr * (layer_decay ** 1)
+            tag = "stage2"
+        elif name.startswith("stages.1."):
+            lr = base_lr * (layer_decay ** 2)
+            tag = "stage1"
+        elif name.startswith("stages.0."):
+            lr = base_lr * (layer_decay ** 3)
+            tag = "stage0"
+        else:
+            lr = base_lr * (layer_decay ** 4)
+            tag = "stem"
+
+        key = (tag, lr, wd)
+        groups.setdefault(key, []).append(param)
+
+    return [
+        {"params": params, "lr": lr, "weight_decay": wd, "name": f"{tag}_wd{wd}"}
+        for (tag, lr, wd), params in groups.items()
+    ]

@@ -34,6 +34,7 @@ outputs/logs/
 outputs/*.pt
 outputs/**/*.pt
 outputs/smoke_*
+outputs/probes/
 *.pt.tmp
 
 # Frontend tooling if any

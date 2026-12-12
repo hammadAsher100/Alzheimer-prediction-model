@@ -1,4 +1,4 @@
-"""Shared training & evaluation engine with per-epoch checkpointing and --resume support."""
+"""Shared training & evaluation engine with per-epoch checkpointing, EMA, mixup, and --resume."""
 
 from __future__ import annotations
 
@@ -11,11 +11,12 @@ from typing import Any, Callable
 import numpy as np
 import torch
 import torch.nn as nn
+import torch.nn.functional as F
 from torch.utils.data import DataLoader
 
 import config
 from common.metrics import compute_classification_metrics, plot_training_curves
-from common.preprocess import BatchedTrainAugment, preprocess_uint8_tensor
+from common.preprocess import BatchedTrainAugment, ImageSizeType, parse_image_size, preprocess_uint8_tensor
 from common.utils import load_checkpoint, save_checkpoint
 
 
@@ -39,15 +40,63 @@ def make_warmup_cosine_scheduler(
     return torch.optim.lr_scheduler.LambdaLR(optimizer, lr_lambda)
 
 
+class ModelEMA:
+    """Exponential Moving Average of model floating-point state."""
+
+    def __init__(self, model: nn.Module, decay: float = 0.999) -> None:
+        self.decay = float(decay)
+        self.shadow: dict[str, torch.Tensor] = {
+            k: v.detach().clone()
+            for k, v in model.state_dict().items()
+            if v.is_floating_point()
+        }
+
+    @torch.no_grad()
+    def update(self, model: nn.Module) -> None:
+        sd = model.state_dict()
+        d = self.decay
+        for k, s_val in self.shadow.items():
+            s_val.mul_(d).add_(sd[k].detach(), alpha=1.0 - d)
+
+    def state_dict(self) -> dict[str, torch.Tensor]:
+        return {k: v.clone() for k, v in self.shadow.items()}
+
+    def load_state_dict(self, state: dict[str, torch.Tensor]) -> None:
+        for k, v in state.items():
+            if k in self.shadow:
+                self.shadow[k].copy_(v)
+
+    def apply_to(self, model: nn.Module) -> dict[str, torch.Tensor]:
+        """Swap EMA weights into model and return backup of raw weights."""
+        raw = {k: v.detach().clone() for k, v in model.state_dict().items()}
+        merged = dict(raw)
+        merged.update(self.shadow)
+        model.load_state_dict(merged, strict=True)
+        return raw
+
+
+def _mixup_batch(
+    x: torch.Tensor,
+    y: torch.Tensor,
+    alpha: float,
+    criterion: nn.Module,
+) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, float]:
+    lam = float(np.random.beta(alpha, alpha)) if alpha > 0 else 1.0
+    perm = torch.randperm(x.size(0), device=x.device)
+    x_mix = lam * x + (1.0 - lam) * x[perm]
+    return x_mix, y, y[perm], lam
+
+
 @torch.no_grad()
 def evaluate_loader(
     model: nn.Module,
     loader: DataLoader,
     criterion: nn.Module,
     device: torch.device,
-    image_size: int = config.IMAGE_SIZE,
+    image_size: ImageSizeType = config.IMAGE_SIZE,
 ) -> tuple[float, dict[str, Any], np.ndarray, np.ndarray]:
     """Strict eval() + no_grad() evaluation returning loss, metrics dict, y_true, y_prob."""
+    img_hw = parse_image_size(image_size)
     model.eval()
     total_loss = 0.0
     total_items = 0
@@ -55,7 +104,7 @@ def evaluate_loader(
     all_targets: list[np.ndarray] = []
 
     for x_uint8, y in loader:
-        x = preprocess_uint8_tensor(x_uint8.to(device), image_size=image_size)
+        x = preprocess_uint8_tensor(x_uint8.to(device), image_size=img_hw)
         y = y.to(device)
         logits = model(x)
         loss = criterion(logits, y)
@@ -99,7 +148,7 @@ def train_model(
     curves_png_path: Path | None,
     runtime_cfg: dict[str, Any],
     logger,
-    image_size: int = config.IMAGE_SIZE,
+    image_size: ImageSizeType = config.IMAGE_SIZE,
     resume: bool = False,
     continue_from_ckpt: Path | None = None,
     min_best_val_f1: float | None = None,
@@ -108,11 +157,16 @@ def train_model(
     augmentor: BatchedTrainAugment | None = None,
     aux_loss_fn: Callable[[nn.Module, torch.Tensor, torch.Tensor], tuple[torch.Tensor, torch.Tensor]] | None = None,
     on_epoch_start: Callable[[int, nn.Module], None] | None = None,
+    ema_decay: float = 0.0,
+    mixup_alpha: float = 0.0,
     title: str = "Model",
 ) -> dict[str, Any]:
-    """Train with per-epoch atomic checkpointing, --resume support, and best-val-macro-F1 selection."""
+    """Train with per-epoch atomic checkpointing, optional EMA & mixup, and --resume."""
+    img_hw = parse_image_size(image_size)
     if augmentor is None:
         augmentor = BatchedTrainAugment().to(device)
+
+    ema: ModelEMA | None = ModelEMA(model, decay=ema_decay) if ema_decay > 0.0 else None
 
     start_epoch = 1
     end_epoch = epochs
@@ -123,7 +177,10 @@ def train_model(
 
     if resume and last_ckpt_path.exists():
         ckpt = load_checkpoint(last_ckpt_path, map_location=device)
-        model.load_state_dict(ckpt["model_state_dict"], strict=True)
+        raw_sd = ckpt.get("raw_model_state_dict") or ckpt["model_state_dict"]
+        model.load_state_dict(raw_sd, strict=True)
+        if ema is not None and ckpt.get("ema_state_dict") is not None:
+            ema.load_state_dict(ckpt["ema_state_dict"])
         optimizer.load_state_dict(ckpt["optimizer_state_dict"])
         if scheduler is not None and ckpt.get("scheduler_state_dict") is not None:
             scheduler.load_state_dict(ckpt["scheduler_state_dict"])
@@ -133,7 +190,6 @@ def train_model(
         epochs_no_improve = int(ckpt.get("epochs_no_improve", 0))
         history = list(ckpt.get("history", []))
         if continue_from_ckpt is not None:
-            # Continuing from an earlier run with a fresh schedule length = `epochs`
             base_ep = int(load_checkpoint(continue_from_ckpt, map_location="cpu").get("epoch", 0))
             end_epoch = base_ep + epochs
         logger.info(
@@ -147,6 +203,8 @@ def train_model(
     elif continue_from_ckpt is not None:
         ckpt = load_checkpoint(continue_from_ckpt, map_location=device)
         model.load_state_dict(ckpt["model_state_dict"], strict=True)
+        if ema is not None:
+            ema = ModelEMA(model, decay=ema_decay)
         base_epoch = int(ckpt["epoch"])
         start_epoch = base_epoch + 1
         end_epoch = base_epoch + epochs
@@ -155,14 +213,12 @@ def train_model(
         epochs_no_improve = 0
         history = list(ckpt.get("history", []))
         logger.info(
-            "Continuing from %s (epoch %d) for %d more epochs (%d..%d) with fresh optimizer/schedule; "
-            "will only replace best checkpoint if val_macro_f1 > %.5f.",
+            "Continuing from %s (epoch %d) for %d more epochs (%d..%d) with fresh optimizer/schedule.",
             continue_from_ckpt.name,
             base_epoch,
             epochs,
             start_epoch,
             end_epoch,
-            best_val_f1,
         )
 
     epoch_times: list[float] = []
@@ -185,6 +241,10 @@ def train_model(
             optimizer.zero_grad(set_to_none=True)
             if aux_loss_fn is not None:
                 loss, logits = aux_loss_fn(model, x, y)
+            elif mixup_alpha > 0.0:
+                x_mix, y_a, y_b, lam = _mixup_batch(x, y, mixup_alpha, criterion)
+                logits = model(x_mix)
+                loss = lam * criterion(logits, y_a) + (1.0 - lam) * criterion(logits, y_b)
             else:
                 logits = model(x)
                 loss = criterion(logits, y)
@@ -193,6 +253,8 @@ def train_model(
             if grad_clip_norm > 0:
                 torch.nn.utils.clip_grad_norm_(model.parameters(), grad_clip_norm)
             optimizer.step()
+            if ema is not None:
+                ema.update(model)
             if scheduler is not None:
                 scheduler.step()
 
@@ -204,9 +266,14 @@ def train_model(
         train_loss = train_loss_sum / max(1, train_total)
         train_acc = train_correct / max(1, train_total)
 
+        raw_backup = ema.apply_to(model) if ema is not None else None
         val_loss, val_metrics, _, _ = evaluate_loader(
-            model, val_loader, nn.CrossEntropyLoss(), device, image_size=image_size
+            model, val_loader, nn.CrossEntropyLoss(), device, image_size=img_hw
         )
+        eval_state_dict = {k: v.detach().clone() for k, v in model.state_dict().items()}
+        if raw_backup is not None:
+            model.load_state_dict(raw_backup, strict=True)
+
         dt = time.perf_counter() - t0
         epoch_times.append(dt)
 
@@ -214,7 +281,7 @@ def train_model(
         val_acc = float(val_metrics["accuracy"])
         val_bal = float(val_metrics["balanced_accuracy"])
         mod_rec = float(val_metrics["moderate_recall"] or 0.0)
-        cur_lr = float(optimizer.param_groups[0]["lr"])
+        cur_lr = float(optimizer.param_groups[-1]["lr"])
 
         row = {
             "epoch": epoch,
@@ -241,7 +308,9 @@ def train_model(
 
         ckpt_payload = {
             "epoch": epoch,
-            "model_state_dict": model.state_dict(),
+            "model_state_dict": eval_state_dict,
+            "raw_model_state_dict": {k: v.detach().clone() for k, v in model.state_dict().items()} if ema is not None else None,
+            "ema_state_dict": ema.state_dict() if ema is not None else None,
             "optimizer_state_dict": optimizer.state_dict(),
             "scheduler_state_dict": scheduler.state_dict() if scheduler is not None else None,
             "best_val_macro_f1": best_val_f1,
@@ -282,5 +351,6 @@ def train_model(
         "best_epoch": best_epoch,
         "epochs_completed": len(history),
         "mean_sec_per_epoch": round(mean_sec, 2),
+        "total_sec": round(float(np.sum(epoch_times)), 2),
         "history": history,
     }
