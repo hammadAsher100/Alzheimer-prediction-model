@@ -35,6 +35,10 @@ IDX_TO_CLASS = {idx: name for idx, name in enumerate(CLASS_NAMES)}
 
 SEED = 42
 
+# Defaults for the CLI, evaluation and Streamlit. Training keeps its own settings.
+INFERENCE_TAG = "v2"
+INFERENCE_TTA = True
+
 # Hardware & CPU tier settings
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 NUM_WORKERS = 0  # Required for Windows CPU + cached tensor pipeline

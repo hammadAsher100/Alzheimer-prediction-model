@@ -31,25 +31,33 @@ from common.dataset import CachedMRIDataset, make_dataloader
 from common.metrics import compute_classification_metrics, plot_confusion_matrix
 from common.models.resnet18 import build_resnet18
 from common.preprocess import build_tta_views, parse_image_size, preprocess_uint8_tensor
-from common.utils import ensure_dirs, load_checkpoint, save_json, seed_everything, setup_logger
+from common.utils import ensure_dirs, load_checkpoint, load_json, save_json, seed_everything, setup_logger, sha256_file
 from inference import load_model1, load_model2
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Evaluate trained models across train/val/test splits.")
-    parser.add_argument("--models", nargs="+", default=["model1", "model2", "resnet18"],
+    parser.add_argument("--models", nargs="+", default=["model1", "model2"],
+                        choices=["model1", "model2", "resnet18"],
                         help="Models to evaluate (missing checkpoints are skipped gracefully).")
     parser.add_argument("--splits", nargs="+", default=["train", "val", "test"],
                         choices=["train", "val", "test"])
-    parser.add_argument("--tag", type=str, default="v1", help="Model tag ('v1' or 'v2').")
-    parser.add_argument("--tta", action="store_true", help="Enable test-time augmentation.")
+    parser.add_argument("--tag", choices=["v1", "v2"], default=config.INFERENCE_TAG)
+    parser.add_argument("--tta", action=argparse.BooleanOptionalAction, default=config.INFERENCE_TTA)
+    parser.add_argument("--verify-exports", action="store_true",
+                        help="Check both exports against selection_val.csv before allowing test inference.")
+    parser.add_argument("--leakage-quartiles", action="store_true",
+                        help="Stratify held-out results by similarity to frozen audit embeddings.")
     parser.add_argument("--recompute", action="store_true", help="Recompute instead of reusing cached predictions.")
     parser.add_argument("--save-figs", action="store_true", help="Save PNG figures into outputs/figures/.")
     parser.add_argument("--batch-size", type=int, default=config.BATCH_SIZE)
     parser.add_argument("--latency-runs", type=int, default=30)
     parser.add_argument("--bootstrap-resamples", type=int, default=1000)
     parser.add_argument("--smoke", action="store_true")
-    return parser.parse_args()
+    args = parser.parse_args()
+    if len(args.splits) != len(set(args.splits)):
+        parser.error("Each split can only be evaluated once.")
+    return args
 
 
 def render_table(rows: list[list[Any]], headers: list[str]) -> str:
@@ -65,10 +73,66 @@ def render_table(rows: list[list[Any]], headers: list[str]) -> str:
 
 def load_split_metadata() -> dict[str, list[dict]]:
     by_split: dict[str, list[dict]] = defaultdict(list)
+    groups, hashes = {}, set()
     with open(config.SPLITS_CSV, "r", encoding="utf-8") as f:
         for row in csv.DictReader(f):
+            path = (config.PROJECT_ROOT / row["filepath"]).resolve()
+            if not path.is_relative_to(config.DATA_DIR.resolve()):
+                raise ValueError("Only OriginalDataset paths are permitted")
+            if groups.setdefault(row["group_id"], row["split"]) != row["split"] or row["sha256"] in hashes:
+                raise ValueError("Shared group or duplicate image in the frozen split")
+            hashes.add(row["sha256"])
+            if config.CLASS_TO_IDX[row["label"]] != int(row["class_idx"]):
+                raise ValueError("Class order mismatch")
             by_split[row["split"]].append(row)
     return by_split
+
+
+def audit_similarities(split_meta: dict, splits: list[str]) -> dict[str, np.ndarray]:
+    """Match audit rows by original file and hash, then find nearest training images."""
+    with (config.AUDIT_DIR / "dedup_metadata.csv").open(encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    with np.load(config.AUDIT_DIR / "audit_features_cache.npz") as data:
+        features = data["embeddings"]
+    if len(features) != len(rows) or not np.allclose(np.linalg.norm(features, axis=1), 1, atol=1e-5):
+        raise ValueError("Audit embeddings are missing or not L2-normalized")
+    index = {(r["filepath"], r["sha256"]): i for i, r in enumerate(rows)}
+
+    def gather(split):
+        return features[[index[(r["filepath"], r["sha256"])] for r in split_meta[split]]]
+
+    train = gather("train")
+    return {sp: (gather(sp) @ train.T).max(axis=1) for sp in splits if sp != "train"}
+
+
+def quartile_rows(similarities, targets, probabilities):
+    rows = []
+    for sp, sim in similarities.items():
+        edges = np.quantile(sim, [0, .25, .5, .75, 1])
+        bins = np.searchsorted(edges[1:-1], sim, side="right")
+        for q in range(4):
+            mask = bins == q
+            for key, probs in probabilities[sp].items():
+                correct = targets[sp][mask] == probs[mask].argmax(axis=1)
+                rows.append(dict(split=sp, model=key, quartile=f"Q{q+1}", n=len(correct),
+                                 lower=round(float(edges[q]), 6), upper=round(float(edges[q+1]), 6),
+                                 accuracy=round(float(correct.mean()), 5) if len(correct) else None))
+    return rows
+
+
+def export_references(metrics_dir, args, models):
+    if args.smoke or not args.tta or set(models) != {"model1", "model2"} or "val" not in args.splits:
+        raise ValueError("Export verification requires both models and full validation with TTA")
+    if "test" in args.splits and args.splits.index("test") < args.splits.index("val"):
+        raise ValueError("Validation must precede test")
+    with (metrics_dir / "selection_val.csv").open(encoding="utf-8") as f:
+        selected = {row["model_key"]: row for row in csv.DictReader(f) if row["selected"] == "True"}
+    for key, (_, meta) in models.items():
+        if (Path(meta["checkpoint"]).parent != config.PROJECT_ROOT / "models"
+                or meta["source_checkpoint"] != selected[key]["checkpoint"]
+                or meta["tag"] != selected[key]["tag"]):
+            raise ValueError(f"{key} does not match the selected export")
+    return {k: float(row["macro_f1"]) for k, row in selected.items()}
 
 
 def resolve_available_models(requested: list[str], tag: str, device: torch.device, logger) -> dict[str, tuple[nn.Module, dict[str, Any]]]:
@@ -294,7 +358,7 @@ def compute_mcnemar(y_true: np.ndarray, p1: np.ndarray, p2: np.ndarray) -> dict[
         stat = float(abs(only_m1 - only_m2))
         method = "exact_binomial"
     else:
-        stat = float((abs(only_m1 - only_m2) - 1.0) ** 2 / n_disc)
+        stat = float(max(0, abs(only_m1 - only_m2) - 1.0) ** 2 / n_disc)
         p_val = float(1.0 - chi2.cdf(stat, df=1))
         method = "continuity_corrected_chi2"
 
@@ -362,9 +426,14 @@ def export_misclassified_thumbs(
     max_thumbs: int = 48,
 ) -> list[dict]:
     """Save up to 48 small JPEG thumbnails (< 20 KB) of misclassified test images."""
-    if thumbs_dir.exists():
-        shutil.rmtree(thumbs_dir)
     thumbs_dir.mkdir(parents=True, exist_ok=True)
+    previous = thumbs_dir / "thumbs_manifest.csv"
+    if previous.exists():
+        with previous.open(encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                name = row["thumb"]
+                if Path(name).name == name and name.startswith("err_") and name.endswith(".jpg"):
+                    (thumbs_dir / name).unlink(missing_ok=True)
 
     m1_p = preds_by_model.get("model1")
     m2_p = preds_by_model.get("model2")
@@ -430,6 +499,12 @@ def main() -> int:
         raise RuntimeError("No requested models found on disk.")
 
     model_keys = list(models.keys())
+    references = export_references(metrics_dir, args, models) if args.verify_exports else {}
+    parity = {}
+    similarities = audit_similarities(split_meta, args.splits) if args.leakage_quartiles and not args.smoke else {}
+    manifest_path = metrics_dir / "prediction_sources.json"
+    manifest = load_json(manifest_path) if manifest_path.exists() else {}
+    split_hash = sha256_file(config.SPLITS_CSV)
     suffix_tag = f"_{args.tag}" if args.tag != "v1" else ""
     results: dict[str, dict[str, dict[str, Any]]] = defaultdict(dict)  # split -> m_key -> metrics
     probs_cache: dict[str, dict[str, np.ndarray]] = defaultdict(dict)
@@ -437,6 +512,7 @@ def main() -> int:
     latency_info: dict[str, dict[str, Any]] = {}
 
     for m_key, (model, meta) in models.items():
+        model.to(memory_format=torch.channels_last)
         p50, p95 = measure_cpu_latency_p50_p95(
             model, meta["image_size"], runs=5 if args.smoke else args.latency_runs, tta=args.tta
         )
@@ -447,14 +523,16 @@ def main() -> int:
             "model_size_mb": meta["model_size_mb"],
             "cpu_latency_p50_ms": p50,
             "cpu_latency_p95_ms": p95,
-            "checkpoint": meta["checkpoint"],
+            "checkpoint": Path(meta["checkpoint"]).relative_to(config.PROJECT_ROOT).as_posix(),
+            "sha256": sha256_file(Path(meta["checkpoint"])),
+            "source_checkpoint": meta.get("source_checkpoint"),
+            "tag": meta.get("tag", args.tag),
             "image_size": list(meta["image_size"]),
         }
 
         # Copy training history CSV if present
-        hist_src = config.OUTPUT_DIR / (
-            f"{m_key}{suffix_tag}_history.csv" if m_key != "resnet18" else "resnet18_history.csv"
-        )
+        hist_stem = meta.get("source_checkpoint", "resnet18_best.pt").removesuffix("_best.pt")
+        hist_src = config.OUTPUT_DIR / f"{hist_stem}_history.csv"
         if hist_src.exists() and not args.smoke:
             shutil.copy2(hist_src, metrics_dir / f"history_{m_key}{suffix_tag}.csv")
 
@@ -462,28 +540,48 @@ def main() -> int:
         rows_sp = split_meta[sp][:16] if args.smoke else split_meta[sp]
         for m_key, (model, meta) in models.items():
             pred_csv = metrics_dir / f"predictions_{m_key}{suffix_tag}_{sp}.csv"
-            use_cached = (not args.recompute) and (not args.smoke) and pred_csv.exists()
+            provenance = {"weights_sha256": latency_info[m_key]["sha256"], "split_sha256": split_hash,
+                          "tta": args.tta, "image_size": list(meta["image_size"])}
+            use_cached = (not args.recompute and not args.smoke and pred_csv.exists()
+                          and manifest.get(pred_csv.name) == {**provenance, "csv_sha256": sha256_file(pred_csv)})
+            logger.info("%s %s | n=%d | TTA=%s | %s", m_key, sp, len(rows_sp), args.tta,
+                        "verified cache" if use_cached else "inference")
             if use_cached:
                 with open(pred_csv, "r", encoding="utf-8") as f:
                     cached_rows = list(csv.DictReader(f))
-                if len(cached_rows) == len(rows_sp):
+                if [(r["path"], r["group_id"]) for r in cached_rows] == [(r["filepath"], r["group_id"]) for r in rows_sp]:
                     y_true = np.array([config.CLASS_TO_IDX[r["true_label"]] for r in cached_rows], dtype=np.int64)
                     y_prob = np.array(
                         [[float(r[f"p_{c}"]) for c in config.CLASS_NAMES] for r in cached_rows],
-                        dtype=np.float64,
+                        dtype=np.float32,
                     )
                 else:
                     use_cached = False
 
             if not use_cached:
                 ds = CachedMRIDataset(sp, image_size=meta["image_size"], smoke=args.smoke)
+                if not np.array_equal(ds.labels, [int(r["class_idx"]) for r in rows_sp]):
+                    raise ValueError(f"Cache labels do not match frozen split for {sp}")
                 loader = make_dataloader(ds, batch_size=args.batch_size, is_train=False)
                 y_true, y_prob = predict_loader(model, loader, device, meta["image_size"], tta=args.tta)
+                del loader, ds
+
+            if not np.array_equal(y_true, [int(r["class_idx"]) for r in rows_sp]):
+                raise ValueError(f"Prediction order mismatch for {sp}")
+            if not np.allclose(y_prob.sum(axis=1), 1, atol=1e-5):
+                raise ValueError("Invalid prediction probabilities")
 
             targets_cache[sp] = y_true
             probs_cache[sp][m_key] = y_prob
 
             m_stats = compute_classification_metrics(y_true, y_prob)
+            if references and sp == "val":
+                delta = round(abs(m_stats["macro_f1"] - references[m_key]), 6)
+                parity[m_key] = dict(source_macro_f1=references[m_key], export_macro_f1=m_stats["macro_f1"],
+                                     absolute_difference=delta, tolerance=0.001)
+                logger.info("Export validation %s | %s", m_key, parity[m_key])
+                if delta > 0.001:
+                    raise ValueError(f"{m_key} export failed validation parity")
             try:
                 ll = float(log_loss(y_true, np.clip(y_prob, 1e-7, 1.0), labels=list(range(config.NUM_CLASSES))))
             except ValueError:
@@ -550,8 +648,10 @@ def main() -> int:
                             "group_id": r_meta["group_id"],
                         }
                         for c_i, cname in enumerate(config.CLASS_NAMES):
-                            row_out[f"p_{cname}"] = round(float(y_prob[i_row, c_i]), 6)
+                            row_out[f"p_{cname}"] = format(float(y_prob[i_row, c_i]), ".9g")
                         w.writerow(row_out)
+                manifest[pred_csv.name] = {**provenance, "csv_sha256": sha256_file(pred_csv)}
+                save_json(manifest, manifest_path)
 
                 if args.save_figs:
                     plot_confusion_matrix(
@@ -572,6 +672,7 @@ def main() -> int:
         ("macro_recall", "Macro Recall", True),
         ("macro_ovr_auc", "Macro OvR AUC", True),
         ("log_loss", "Log Loss", False),
+        ("ece", "Calibration error", False),
     ]
 
     for sp in args.splits:
@@ -595,7 +696,7 @@ def main() -> int:
 
         for key, label in [
             ("params", "Parameters"),
-            ("model_size_mb", "Checkpoint Size (MB)"),
+            ("model_size_mb", "Weights (MiB)"),
             ("cpu_latency_p50_ms", "CPU Latency p50 (ms)"),
             ("cpu_latency_p95_ms", "CPU Latency p95 (ms)"),
         ]:
@@ -626,6 +727,7 @@ def main() -> int:
                     "macro_recall": r["macro_recall"],
                     "macro_ovr_auc": r["macro_ovr_auc"],
                     "log_loss": r["log_loss"],
+                    "ece": r.get("ece"),
                     "params": r["params"],
                     "model_size_mb": r["model_size_mb"],
                     "cpu_latency_p50_ms": r["cpu_latency_p50_ms"],
@@ -713,6 +815,15 @@ def main() -> int:
             f"{boot['observed_diff']:+.5f} [95% CI: {boot['ci95_low']:+.5f}, {boot['ci95_high']:+.5f}]"
         )
 
+    quartiles = quartile_rows(similarities, targets_cache, probs_cache)
+    if quartiles:
+        print("\n=== Accuracy by nearest training image cosine similarity (Q1 lowest) ===")
+        print(render_table([list(r.values()) for r in quartiles], list(quartiles[0])))
+        with (metrics_dir / f"leakage_stratified_eval{suffix_tag}.csv").open("w", newline="", encoding="utf-8") as f:
+            writer = csv.DictWriter(f, fieldnames=list(quartiles[0]))
+            writer.writeheader()
+            writer.writerows(quartiles)
+
     if not args.smoke:
         with open(metrics_dir / "comparison_table.csv", "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=list(comparison_rows_csv[0].keys()))
@@ -733,6 +844,10 @@ def main() -> int:
             "results": results,
             "generalisation_gaps": gaps,
             "test_statistics": stats_test,
+            "export_validation": parity,
+            "similarity_quartiles": quartiles,
+            "split_sha256": split_hash,
+            "cpu_threads": torch.get_num_threads(),
             "misclassified_thumbs_count": len(thumbs_manifest),
         }
         save_json(summary_payload, metrics_dir / "summary.json")

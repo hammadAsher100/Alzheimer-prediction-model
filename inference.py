@@ -24,13 +24,12 @@ from common.preprocess import (
     preprocess_pil,
     resize_uint8_hwc,
 )
-from common.utils import load_checkpoint
 
 
 def resolve_checkpoint_path(
     explicit_path: Path | str | None,
     model_key: str,
-    tag: str = "v1",
+    tag: str = config.INFERENCE_TAG,
 ) -> Path:
     """Resolve checkpoint: explicit path -> exported models/ -> outputs/*_best.pt."""
     if explicit_path is not None:
@@ -63,16 +62,26 @@ def _cast_state_dict_fp32(state_dict: dict[str, torch.Tensor]) -> dict[str, torc
     }
 
 
+def _read_weights(path: Path) -> tuple[dict, dict[str, torch.Tensor]]:
+    """Accept slim inference exports and the evaluated weights of training checkpoints."""
+    ckpt = torch.load(path, map_location="cpu", weights_only=True)
+    cfg = ckpt.get("config", {})
+    names = list(cfg.get("class_names", config.CLASS_NAMES))
+    if names != config.CLASS_NAMES or list(ckpt.get("class_names", names)) != names:
+        raise ValueError(f"Unexpected class order in {path.name}")
+    state = ckpt["state_dict"] if "state_dict" in ckpt else ckpt["model_state_dict"]
+    return cfg, _cast_state_dict_fp32(state)
+
+
 def load_model1(
     ckpt_path: Path | str | None = None,
     device: str | torch.device | None = None,
-    tag: str = "v1",
+    tag: str = config.INFERENCE_TAG,
 ) -> tuple[ConvNeXtV2, dict[str, Any]]:
     """Load Model 1 (ConvNeXt V2) into eval mode in float32."""
     dev = torch.device(device or config.DEVICE)
     path = resolve_checkpoint_path(ckpt_path, "model1", tag=tag)
-    ckpt = load_checkpoint(path, map_location="cpu")
-    cfg = ckpt.get("config", {})
+    cfg, state = _read_weights(path)
     variant = cfg.get("convnext_variant", config.CONVNEXT_VARIANT)
     class_names = list(cfg.get("class_names", config.CLASS_NAMES))
     img_sz = parse_image_size(cfg.get("image_size", config.IMAGE_SIZE))
@@ -83,11 +92,12 @@ def load_model1(
         drop_path_rate=0.0,
         pretrained=False,
     )
-    model.load_state_dict(_cast_state_dict_fp32(ckpt["model_state_dict"]), strict=True)
+    model.load_state_dict(state, strict=True)
     model.eval().to(dev)
     meta = {
         "checkpoint": str(path),
-        "tag": tag,
+        "tag": cfg.get("tag", tag),
+        "source_checkpoint": cfg.get("source_checkpoint", path.name),
         "variant": variant,
         "image_size": img_sz,
         "class_names": class_names,
@@ -100,18 +110,16 @@ def load_model1(
 def load_model2(
     ckpt_path: Path | str | None = None,
     device: str | torch.device | None = None,
-    tag: str = "v1",
+    tag: str = config.INFERENCE_TAG,
 ) -> tuple[HybridConvNeXtResNet, dict[str, Any]]:
     """Load Model 2 (Hybrid) into eval mode in float32."""
     dev = torch.device(device or config.DEVICE)
     path = resolve_checkpoint_path(ckpt_path, "model2", tag=tag)
-    ckpt = load_checkpoint(path, map_location="cpu")
-    cfg = ckpt.get("config", {})
+    cfg, state = _read_weights(path)
     variant = cfg.get("convnext_variant", config.CONVNEXT_VARIANT)
     branch_b_name = cfg.get("branch_b_name", config.ESTABLISHED_BACKBONE)
     class_names = list(cfg.get("class_names", config.CLASS_NAMES))
     img_sz = parse_image_size(cfg.get("image_size", config.IMAGE_SIZE))
-    state = _cast_state_dict_fp32(ckpt["model_state_dict"])
     has_aux = any(k.startswith("aux_head_a.") for k in state)
 
     model = build_hybrid(
@@ -127,7 +135,8 @@ def load_model2(
     model.eval().to(dev)
     meta = {
         "checkpoint": str(path),
-        "tag": tag,
+        "tag": cfg.get("tag", tag),
+        "source_checkpoint": cfg.get("source_checkpoint", path.name),
         "variant": variant,
         "branch_b_name": branch_b_name,
         "image_size": img_sz,
@@ -142,7 +151,7 @@ def load_models(
     model1_ckpt: Path | str | None = None,
     model2_ckpt: Path | str | None = None,
     device: str | torch.device | None = None,
-    tag: str = "v1",
+    tag: str = config.INFERENCE_TAG,
 ) -> dict[str, Any]:
     """Load both Model 1 and Model 2 with metadata."""
     m1, meta1 = load_model1(model1_ckpt, device=device, tag=tag)
@@ -170,7 +179,7 @@ def predict_single(
     image_size: ImageSizeType = config.IMAGE_SIZE,
     class_names: list[str] | tuple[str, ...] = config.CLASS_NAMES,
     device: str | torch.device | None = None,
-    tta: bool = False,
+    tta: bool = config.INFERENCE_TTA,
 ) -> dict[str, Any]:
     """Run single-image inference (with optional TTA) returning probabilities, confidence, entropy, margin, and ms."""
     dev = torch.device(device or next(model.parameters()).device)
@@ -234,7 +243,7 @@ def predict(
     image_input: Path | str | Image.Image,
     bundle: dict[str, Any] | None = None,
     device: str | torch.device | None = None,
-    tta: bool = False,
+    tta: bool = config.INFERENCE_TTA,
 ) -> dict[str, Any]:
     """Run both Model 1 and Model 2 on one image."""
     if bundle is None:
