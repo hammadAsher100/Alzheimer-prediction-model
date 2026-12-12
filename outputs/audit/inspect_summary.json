@@ -1,0 +1,26 @@
+{
+  "smoke": false,
+  "dataset_dir": "D:\\Projects\\Assignment_Project\\Assignment3\\Dataset\\OriginalDataset",
+  "total_valid": 6400,
+  "corrupt_count": 0,
+  "corrupt_files": [],
+  "class_counts": {
+    "NonDemented": 3200,
+    "VeryMildDemented": 2240,
+    "MildDemented": 896,
+    "ModerateDemented": 64
+  },
+  "class_shares_pct": {
+    "NonDemented": 50.0,
+    "VeryMildDemented": 35.0,
+    "MildDemented": 14.0,
+    "ModerateDemented": 1.0
+  },
+  "imbalance_ratio": 50.0,
+  "image_sizes": {
+    "176x208": 6400
+  },
+  "image_modes": {
+    "L": 6400
+  }
+}

@@ -1,0 +1,4 @@
+split,total,pct_of_all,n_groups,NonDemented,VeryMildDemented,MildDemented,ModerateDemented
+train,4570,71.41,1221,2286,1600,640,44
+val,917,14.33,248,457,320,128,12
+test,913,14.27,251,457,320,128,8

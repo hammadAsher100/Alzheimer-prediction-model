@@ -1,0 +1,9 @@
+=== AUDIT SUMMARY (01b_audit_leakage_imbalance.py) ===
+Input valid images: 6400 -> Deduplicated unique images: 6400
+Imbalance ratio (max/min): 50.0
+Class counts after exact dedup: NonDemented=3200, VeryMildDemented=2240, MildDemented=896, ModerateDemented=64
+Near-dup pairs (H<=-1 OR (H<=4 & cos>=0.975) OR cos>=0.98): 5127 (both=2618, phash_only=812, embed_only=1697)
+Pseudo-patient groups: 1720 total (singletons=742, multi=978, max_size=334, cross_label_groups=12)
+Leakage probe [naive_stratified]: mean_1nn_cos=0.98293, frac>=0.98=0.74167, 1nn_acc=0.9875
+Leakage probe [group_stratified]: mean_1nn_cos=0.97035, frac>=0.98=0.0, 1nn_acc=0.63706
+Sequential filename correlation: adj_cos=0.90735 vs random_within_class_cos=0.85852 (n=5117)

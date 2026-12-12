@@ -1,0 +1,35 @@
+{
+  "splits": [
+    {
+      "split": "train",
+      "total": 4570,
+      "pct_of_all": 71.41,
+      "n_groups": 1221,
+      "NonDemented": 2286,
+      "VeryMildDemented": 1600,
+      "MildDemented": 640,
+      "ModerateDemented": 44
+    },
+    {
+      "split": "val",
+      "total": 917,
+      "pct_of_all": 14.33,
+      "n_groups": 248,
+      "NonDemented": 457,
+      "VeryMildDemented": 320,
+      "MildDemented": 128,
+      "ModerateDemented": 12
+    },
+    {
+      "split": "test",
+      "total": 913,
+      "pct_of_all": 14.27,
+      "n_groups": 251,
+      "NonDemented": 457,
+      "VeryMildDemented": 320,
+      "MildDemented": 128,
+      "ModerateDemented": 8
+    }
+  ],
+  "assertions_passed": true
+}

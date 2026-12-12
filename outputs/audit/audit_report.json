@@ -1,0 +1,68 @@
+{
+  "smoke": false,
+  "input_valid_count": 6400,
+  "deduped_unique_count": 6400,
+  "exact_duplicate_files": 0,
+  "imbalance_ratio": 50.0,
+  "class_counts_after_dedup": {
+    "NonDemented": 3200,
+    "VeryMildDemented": 2240,
+    "MildDemented": 896,
+    "ModerateDemented": 64
+  },
+  "thresholds": {
+    "phash_tight_hamming": -1,
+    "phash_max_hamming": 4,
+    "phash_min_cosine": 0.975,
+    "embed_min_cosine": 0.98
+  },
+  "near_duplicate_pairs": {
+    "total": 5127,
+    "phash_only": 812,
+    "embed_only": 1697,
+    "both": 2618
+  },
+  "pseudo_patient_groups": {
+    "total_groups": 1720,
+    "singleton_groups": 742,
+    "multi_image_groups": 978,
+    "max_group_size": 334,
+    "p90_group_size": 8.0,
+    "top_10_sizes": [
+      334,
+      77,
+      54,
+      43,
+      34,
+      30,
+      30,
+      28,
+      28,
+      27
+    ],
+    "cross_label_groups": 12
+  },
+  "leakage_probe": {
+    "naive_stratified": {
+      "n_train": 5440,
+      "n_test": 960,
+      "mean_1nn_cosine": 0.98293,
+      "p95_1nn_cosine": 0.99076,
+      "frac_ge_098": 0.74167,
+      "acc_1nn": 0.9875
+    },
+    "group_stratified": {
+      "n_train": 5488,
+      "n_test": 912,
+      "mean_1nn_cosine": 0.97035,
+      "p95_1nn_cosine": 0.97893,
+      "frac_ge_098": 0.0,
+      "acc_1nn": 0.63706
+    }
+  },
+  "sequential_filename_similarity": {
+    "n_adjacent_pairs": 5117,
+    "adjacent_mean_cosine": 0.90735,
+    "within_class_random_mean_cosine": 0.85852
+  }
+}

@@ -1,0 +1,5 @@
+class,count,share_pct
+NonDemented,3200,50.0
+VeryMildDemented,2240,35.0
+MildDemented,896,14.0
+ModerateDemented,64,1.0
