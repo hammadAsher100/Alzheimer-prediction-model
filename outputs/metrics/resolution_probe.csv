@@ -1,0 +1,2 @@
+probe,image_size,best_epoch,epochs_completed,mean_sec_per_epoch,wall_min,val_loss,val_accuracy,val_balanced_acc,val_macro_f1,val_macro_ovr_auc,val_moderate_recall
+res_128,128,4,5,140.33,11.98,0.78133,0.6434,0.70044,0.63955,0.86169,1.0
