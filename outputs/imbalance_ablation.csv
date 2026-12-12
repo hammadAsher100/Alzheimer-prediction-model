@@ -1,0 +1,4 @@
+variant,strategy,best_epoch,mean_sec_per_epoch,val_loss,val_accuracy,val_balanced_acc,val_macro_f1,val_moderate_recall,val_moderate_tp,val_moderate_support
+a_plain_ce,plain,3,187.42,0.93034,0.60087,0.35529,0.32337,0.0,0,12
+b_class_weight_ce,class_weight,3,170.74,0.97244,0.60742,0.45325,0.43505,0.0,0,12
+c_weighted_sampler,sampler,4,115.94,0.79996,0.63032,0.7056,0.63141,1.0,12,12

@@ -1,0 +1,45 @@
+{
+  "epochs": 4,
+  "seed": 42,
+  "results": [
+    {
+      "variant": "a_plain_ce",
+      "strategy": "plain",
+      "best_epoch": 3,
+      "mean_sec_per_epoch": 187.42,
+      "val_loss": 0.93034,
+      "val_accuracy": 0.60087,
+      "val_balanced_acc": 0.35529,
+      "val_macro_f1": 0.32337,
+      "val_moderate_recall": 0.0,
+      "val_moderate_tp": 0,
+      "val_moderate_support": 12
+    },
+    {
+      "variant": "b_class_weight_ce",
+      "strategy": "class_weight",
+      "best_epoch": 3,
+      "mean_sec_per_epoch": 170.74,
+      "val_loss": 0.97244,
+      "val_accuracy": 0.60742,
+      "val_balanced_acc": 0.45325,
+      "val_macro_f1": 0.43505,
+      "val_moderate_recall": 0.0,
+      "val_moderate_tp": 0,
+      "val_moderate_support": 12
+    },
+    {
+      "variant": "c_weighted_sampler",
+      "strategy": "sampler",
+      "best_epoch": 4,
+      "mean_sec_per_epoch": 115.94,
+      "val_loss": 0.79996,
+      "val_accuracy": 0.63032,
+      "val_balanced_acc": 0.7056,
+      "val_macro_f1": 0.63141,
+      "val_moderate_recall": 1.0,
+      "val_moderate_tp": 12,
+      "val_moderate_support": 12
+    }
+  ]
+}
