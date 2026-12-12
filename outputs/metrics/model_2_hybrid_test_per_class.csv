@@ -1,0 +1,5 @@
+class,support,tp,precision,recall,recall_ci95_low,recall_ci95_high,f1,ovr_auc
+NonDemented,457,352,0.90488,0.77024,0.72951,0.80646,0.83215,0.91761
+VeryMildDemented,320,255,0.69672,0.79688,0.74939,0.83731,0.74344,0.87251
+MildDemented,128,89,0.59333,0.69531,0.61085,0.76839,0.64029,0.90109
+ModerateDemented,8,8,1.0,1.0,0.67559,1.0,1.0,1.0

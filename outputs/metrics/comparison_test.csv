@@ -1,0 +1,4 @@
+model,split,accuracy,balanced_accuracy,macro_f1,weighted_f1,macro_ovr_auc,moderate_recall,moderate_ci95,params_m,cpu_latency_ms
+Model 1 (ConvNeXtV2-Femto),test,0.75465,0.81631,0.79196,0.7626,0.91534,1.0,"[0.676, 1.000]",4.85,21.82
+Model 2 (Hybrid),test,0.77108,0.81561,0.80397,0.77563,0.9228,1.0,"[0.676, 1.000]",16.332,38.03
+Logit-Average (M1+M2),test,0.76561,0.81873,0.80103,0.77139,0.92138,1.0,"[0.676, 1.000]",21.181,59.85
