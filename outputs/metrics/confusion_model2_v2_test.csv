@@ -1,0 +1,9 @@
+type,true_class,NonDemented,VeryMildDemented,MildDemented,ModerateDemented
+counts,NonDemented,389,46,22,0
+counts,VeryMildDemented,56,217,47,0
+counts,MildDemented,14,15,99,0
+counts,ModerateDemented,0,0,0,8
+normalized,NonDemented,0.8512,0.1007,0.0481,0.0
+normalized,VeryMildDemented,0.175,0.6781,0.1469,0.0
+normalized,MildDemented,0.1094,0.1172,0.7734,0.0
+normalized,ModerateDemented,0.0,0.0,0.0,1.0

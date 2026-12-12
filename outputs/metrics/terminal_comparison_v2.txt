@@ -1,0 +1,188 @@
+2026-12-13 01:12:55 | INFO | model1 train | n=4570 | TTA=True | inference
+2026-12-13 01:17:04 | INFO | model2 train | n=4570 | TTA=True | inference
+2026-12-13 01:29:26 | INFO | model1 val | n=917 | TTA=True | inference
+2026-12-13 01:30:28 | INFO | Export validation model1 | {'source_macro_f1': 0.8041, 'export_macro_f1': 0.8041, 'absolute_difference': 0.0, 'tolerance': 0.001}
+2026-12-13 01:30:29 | INFO | model2 val | n=917 | TTA=True | inference
+2026-12-13 01:32:32 | INFO | Export validation model2 | {'source_macro_f1': 0.80773, 'export_macro_f1': 0.80773, 'absolute_difference': 0.0, 'tolerance': 0.001}
+2026-12-13 01:32:32 | INFO | model1 test | n=913 | TTA=True | inference
+2026-12-13 01:33:34 | INFO | model2 test | n=913 | TTA=True | inference
+
+=== Comparison Table (TRAIN split, n=4570, tag=v2, tta=True) ===
+Metric                     Model 1        Model 2  Delta (M2-M1)    Winner
+--------------------  ------------  -------------  ---------------  --------
+Accuracy               0.94902        0.97046      +0.02144         Model 2
+Balanced Accuracy      0.97021        0.98266      +0.01245         Model 2
+Macro-F1               0.96736        0.98095      +0.01359         Model 2
+Weighted F1            0.94905        0.97046      +0.02141         Model 2
+Macro Precision        0.96472        0.97931      +0.01459         Model 2
+Macro Recall           0.97021        0.98266      +0.01245         Model 2
+Macro OvR AUC          0.99472        0.9981       +0.00338         Model 2
+Log Loss               0.23146        0.148        -0.08346         Model 2
+Calibration error      0.11581        0.08095      -0.03486         Model 2
+Parameters             4.84978e+06    1.63315e+07  -                -
+Weights (MiB)          9.29          31.25         -                -
+CPU Latency p50 (ms)  73.36         146.52         -                -
+CPU Latency p95 (ms)  82.06         166.37         -                -
+
+=== Comparison Table (VAL split, n=917, tag=v2, tta=True) ===
+Metric                     Model 1        Model 2  Delta (M2-M1)    Winner
+--------------------  ------------  -------------  ---------------  --------
+Accuracy               0.78735        0.78953      +0.00218         Model 2
+Balanced Accuracy      0.80171        0.80726      +0.00555         Model 2
+Macro-F1               0.8041         0.80773      +0.00363         Model 2
+Weighted F1            0.78608        0.78841      +0.00233         Model 2
+Macro Precision        0.80683        0.80889      +0.00206         Model 2
+Macro Recall           0.80171        0.80726      +0.00555         Model 2
+Macro OvR AUC          0.93537        0.9412       +0.00583         Model 2
+Log Loss               0.57426        0.57451      +0.00025         Model 1
+Calibration error      0.03134        0.06593      +0.03459         Model 1
+Parameters             4.84978e+06    1.63315e+07  -                -
+Weights (MiB)          9.29          31.25         -                -
+CPU Latency p50 (ms)  73.36         146.52         -                -
+CPU Latency p95 (ms)  82.06         166.37         -                -
+
+=== Comparison Table (TEST split, n=913, tag=v2, tta=True) ===
+Metric                     Model 1        Model 2  Delta (M2-M1)    Winner
+--------------------  ------------  -------------  ---------------  --------
+Accuracy               0.76451        0.78094      +0.01643         Model 2
+Balanced Accuracy      0.82288        0.82569      +0.00281         Model 2
+Macro-F1               0.79897        0.811        +0.01203         Model 2
+Weighted F1            0.76792        0.78205      +0.01413         Model 2
+Macro Precision        0.79074        0.80434      +0.01360         Model 2
+Macro Recall           0.82288        0.82569      +0.00281         Model 2
+Macro OvR AUC          0.92461        0.92583      +0.00122         Model 2
+Log Loss               0.59997        0.61117      +0.01120         Model 1
+Calibration error      0.02462        0.04665      +0.02203         Model 1
+Parameters             4.84978e+06    1.63315e+07  -                -
+Weights (MiB)          9.29          31.25         -                -
+CPU Latency p50 (ms)  73.36         146.52         -                -
+CPU Latency p95 (ms)  82.06         166.37         -                -
+
+--- Per-Class (TRAIN | Model 1) ---
+Class               Support    Precision  Recall (Wilson 95% CI)        F1    OvR AUC
+----------------  ---------  -----------  ------------------------  ------  ---------
+NonDemented            2286       0.9619  0.9383 [0.928, 0.947]     0.95       0.9897
+VeryMildDemented       1600       0.9184  0.9425 [0.930, 0.953]     0.9303     0.9893
+MildDemented            640       0.9786  1.0000 [0.994, 1.000]     0.9892     0.9999
+ModerateDemented         44       1       1.0000 [0.920, 1.000]     1          1
+
+--- Per-Class (TRAIN | Model 2) ---
+Class               Support    Precision  Recall (Wilson 95% CI)        F1    OvR AUC
+----------------  ---------  -----------  ------------------------  ------  ---------
+NonDemented            2286       0.9774  0.9650 [0.957, 0.972]     0.9712     0.9965
+VeryMildDemented       1600       0.9537  0.9656 [0.956, 0.974]     0.9596     0.9962
+MildDemented            640       0.9861  1.0000 [0.994, 1.000]     0.993      0.9997
+ModerateDemented         44       1       1.0000 [0.920, 1.000]     1          1
+
+--- Per-Class (VAL | Model 1) ---
+Class               Support    Precision  Recall (Wilson 95% CI)        F1    OvR AUC
+----------------  ---------  -----------  ------------------------  ------  ---------
+NonDemented             457       0.8432  0.8709 [0.837, 0.899]     0.8568     0.9241
+VeryMildDemented        320       0.7581  0.7344 [0.683, 0.780]     0.746      0.8935
+MildDemented            128       0.626   0.6016 [0.515, 0.682]     0.6136     0.9239
+ModerateDemented         12       1       1.0000 [0.758, 1.000]     1          1
+
+--- Per-Class (VAL | Model 2) ---
+Class               Support    Precision  Recall (Wilson 95% CI)        F1    OvR AUC
+----------------  ---------  -----------  ------------------------  ------  ---------
+NonDemented             457       0.8407  0.8775 [0.844, 0.904]     0.8587     0.9308
+VeryMildDemented        320       0.7718  0.7188 [0.667, 0.765]     0.7443     0.8968
+MildDemented            128       0.6231  0.6328 [0.547, 0.711]     0.6279     0.9373
+ModerateDemented         12       1       1.0000 [0.758, 1.000]     1          1
+
+--- Per-Class (TEST | Model 1) ---
+Class               Support    Precision  Recall (Wilson 95% CI)        F1    OvR AUC
+----------------  ---------  -----------  ------------------------  ------  ---------
+NonDemented             457       0.8604  0.8228 [0.785, 0.855]     0.8412     0.925
+VeryMildDemented        320       0.7609  0.6562 [0.603, 0.706]     0.7047     0.863
+MildDemented            128       0.5417  0.8125 [0.736, 0.871]     0.65       0.9104
+ModerateDemented          8       1       1.0000 [0.676, 1.000]     1          1
+
+--- Per-Class (TEST | Model 2) ---
+Class               Support    Precision  Recall (Wilson 95% CI)        F1    OvR AUC
+----------------  ---------  -----------  ------------------------  ------  ---------
+NonDemented             457       0.8475  0.8512 [0.816, 0.881]     0.8493     0.9335
+VeryMildDemented        320       0.7806  0.6781 [0.625, 0.727]     0.7258     0.8628
+MildDemented            128       0.5893  0.7734 [0.694, 0.837]     0.6689     0.907
+ModerateDemented          8       1       1.0000 [0.676, 1.000]     1          1
+
+--- Confusion Matrix (TRAIN | Model 1) ---
+True \ Pred    Non          VeryMild     Mild        Moderate
+-------------  -----------  -----------  ----------  ----------
+Non            2145 (0.94)  134 (0.06)   7 (0.00)    0 (0.00)
+VeryMild       85 (0.05)    1508 (0.94)  7 (0.00)    0 (0.00)
+Mild           0 (0.00)     0 (0.00)     640 (1.00)  0 (0.00)
+Moderate       0 (0.00)     0 (0.00)     0 (0.00)    44 (1.00)
+
+--- Confusion Matrix (TRAIN | Model 2) ---
+True \ Pred    Non          VeryMild     Mild        Moderate
+-------------  -----------  -----------  ----------  ----------
+Non            2206 (0.96)  75 (0.03)    5 (0.00)    0 (0.00)
+VeryMild       51 (0.03)    1545 (0.97)  4 (0.00)    0 (0.00)
+Mild           0 (0.00)     0 (0.00)     640 (1.00)  0 (0.00)
+Moderate       0 (0.00)     0 (0.00)     0 (0.00)    44 (1.00)
+
+--- Confusion Matrix (VAL | Model 1) ---
+True \ Pred    Non         VeryMild    Mild       Moderate
+-------------  ----------  ----------  ---------  ----------
+Non            398 (0.87)  41 (0.09)   18 (0.04)  0 (0.00)
+VeryMild       57 (0.18)   235 (0.73)  28 (0.09)  0 (0.00)
+Mild           17 (0.13)   34 (0.27)   77 (0.60)  0 (0.00)
+Moderate       0 (0.00)    0 (0.00)    0 (0.00)   12 (1.00)
+
+--- Confusion Matrix (VAL | Model 2) ---
+True \ Pred    Non         VeryMild    Mild       Moderate
+-------------  ----------  ----------  ---------  ----------
+Non            401 (0.88)  37 (0.08)   19 (0.04)  0 (0.00)
+VeryMild       60 (0.19)   230 (0.72)  30 (0.09)  0 (0.00)
+Mild           16 (0.12)   31 (0.24)   81 (0.63)  0 (0.00)
+Moderate       0 (0.00)    0 (0.00)    0 (0.00)   12 (1.00)
+
+--- Confusion Matrix (TEST | Model 1) ---
+True \ Pred    Non         VeryMild    Mild        Moderate
+-------------  ----------  ----------  ----------  ----------
+Non            376 (0.82)  52 (0.11)   29 (0.06)   0 (0.00)
+VeryMild       51 (0.16)   210 (0.66)  59 (0.18)   0 (0.00)
+Mild           10 (0.08)   14 (0.11)   104 (0.81)  0 (0.00)
+Moderate       0 (0.00)    0 (0.00)    0 (0.00)    8 (1.00)
+
+--- Confusion Matrix (TEST | Model 2) ---
+True \ Pred    Non         VeryMild    Mild       Moderate
+-------------  ----------  ----------  ---------  ----------
+Non            389 (0.85)  46 (0.10)   22 (0.05)  0 (0.00)
+VeryMild       56 (0.17)   217 (0.68)  47 (0.15)  0 (0.00)
+Mild           14 (0.11)   15 (0.12)   99 (0.77)  0 (0.00)
+Moderate       0 (0.00)    0 (0.00)    0 (0.00)   8 (1.00)
+
+=== Generalisation Gap ===
+Model    Gap             Accuracy Gap    Macro-F1 Gap
+-------  ------------  --------------  --------------
+Model 1  train - val          0.16167         0.16326
+Model 1  train - test         0.18451         0.16839
+Model 2  train - val          0.18093         0.17322
+Model 2  train - test         0.18952         0.16995
+
+=== Test Set Agreement & Statistical Comparison (Model 2 vs Model 1) ===
+Agreement: same_pred=90.25% | both_right=664 | only_M1=34 | only_M2=49 | both_wrong=166
+McNemar (continuity_corrected_chi2): stat=2.3614, p=0.124367
+Group-Bootstrap Macro-F1 Diff (M2 - M1, 1000 resamples over 251 groups): +0.01204 [95% CI: -0.01139, +0.03773]
+
+=== Accuracy by nearest training image cosine similarity (Q1 lowest) ===
+split    model    quartile      n     lower     upper    accuracy
+-------  -------  ----------  ---  --------  --------  ----------
+val      model1   Q1          229  0.928847  0.964364     0.77729
+val      model2   Q1          229  0.928847  0.964364     0.79039
+val      model1   Q2          229  0.964364  0.970173     0.82096
+val      model2   Q2          229  0.964364  0.970173     0.81659
+val      model1   Q3          229  0.970173  0.974048     0.76856
+val      model2   Q3          229  0.970173  0.974048     0.75983
+val      model1   Q4          230  0.974048  0.979945     0.78261
+val      model2   Q4          230  0.974048  0.979945     0.7913
+test     model1   Q1          228  0.934062  0.964011     0.70614
+test     model2   Q1          228  0.934062  0.964011     0.69737
+test     model1   Q2          228  0.964011  0.969273     0.73246
+test     model2   Q2          228  0.964011  0.969273     0.77193
+test     model1   Q3          228  0.969273  0.973704     0.79825
+test     model2   Q3          228  0.969273  0.973704     0.82018
+test     model1   Q4          229  0.973704  0.979957     0.82096
+test     model2   Q4          229  0.973704  0.979957     0.83406

@@ -1,0 +1,918 @@
+path,true_label,pred_label,p_NonDemented,p_VeryMildDemented,p_MildDemented,p_ModerateDemented,group_id
+Dataset/OriginalDataset/NonDemented/nonDem125.jpg,NonDemented,NonDemented,0.94599086,0.0123766102,0.0168455299,0.0247869734,0
+Dataset/OriginalDataset/MildDemented/27 (23).jpg,MildDemented,NonDemented,0.718935251,0.0966411531,0.14986755,0.0345560536,10
+Dataset/OriginalDataset/NonDemented/nonDem1316.jpg,NonDemented,NonDemented,0.568173587,0.380192757,0.0189082231,0.0327253379,12
+Dataset/OriginalDataset/NonDemented/nonDem148.jpg,NonDemented,NonDemented,0.914900839,0.0474280231,0.0131740095,0.0244971141,13
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1634.jpg,VeryMildDemented,VeryMildDemented,0.0148632005,0.920194566,0.0447231717,0.0202191342,14
+Dataset/OriginalDataset/NonDemented/nonDem2387.jpg,NonDemented,NonDemented,0.931985855,0.0545117147,0.00374702155,0.00975543726,15
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1490.jpg,VeryMildDemented,NonDemented,0.884701252,0.0668181255,0.0340340286,0.01444655,27
+Dataset/OriginalDataset/MildDemented/31 (18).jpg,MildDemented,MildDemented,0.193303451,0.0344185717,0.730778515,0.0414994694,28
+Dataset/OriginalDataset/NonDemented/nonDem122.jpg,NonDemented,MildDemented,0.0381324925,0.031725049,0.905690014,0.0244524311,38
+Dataset/OriginalDataset/VeryMildDemented/verymildDem278.jpg,VeryMildDemented,VeryMildDemented,0.042104613,0.930415332,0.0101969829,0.0172830839,40
+Dataset/OriginalDataset/NonDemented/nonDem1556.jpg,NonDemented,NonDemented,0.905348957,0.0577252768,0.0198697876,0.0170560181,47
+Dataset/OriginalDataset/NonDemented/nonDem1489.jpg,NonDemented,VeryMildDemented,0.456016332,0.498099595,0.0124540329,0.0334300138,49
+Dataset/OriginalDataset/NonDemented/nonDem4.jpg,NonDemented,NonDemented,0.932106674,0.0233966857,0.0187776685,0.0257189926,70
+Dataset/OriginalDataset/NonDemented/nonDem406.jpg,NonDemented,NonDemented,0.945160151,0.0166205894,0.0174015984,0.0208176617,72
+Dataset/OriginalDataset/VeryMildDemented/verymildDem600.jpg,VeryMildDemented,VeryMildDemented,0.0182416942,0.883594275,0.0720038339,0.0261601675,74
+Dataset/OriginalDataset/VeryMildDemented/verymildDem726.jpg,VeryMildDemented,VeryMildDemented,0.0121190324,0.95448488,0.0120743737,0.0213216245,78
+Dataset/OriginalDataset/VeryMildDemented/29 (12).jpg,VeryMildDemented,NonDemented,0.559693217,0.381295055,0.0292231198,0.0297886636,92
+Dataset/OriginalDataset/VeryMildDemented/verymildDem851.jpg,VeryMildDemented,VeryMildDemented,0.0629671589,0.906391919,0.00834228192,0.022298662,93
+Dataset/OriginalDataset/NonDemented/nonDem1683.jpg,NonDemented,NonDemented,0.947435677,0.012520385,0.0180062596,0.0220376402,101
+Dataset/OriginalDataset/VeryMildDemented/verymildDem655.jpg,VeryMildDemented,NonDemented,0.847783566,0.109994292,0.0151807321,0.0270414129,104
+Dataset/OriginalDataset/NonDemented/nonDem1035.jpg,NonDemented,NonDemented,0.839433253,0.120612882,0.0121900439,0.0277638976,107
+Dataset/OriginalDataset/MildDemented/mildDem199.jpg,MildDemented,MildDemented,0.012012138,0.0227951538,0.943530381,0.0216623023,115
+Dataset/OriginalDataset/MildDemented/mildDem209.jpg,MildDemented,VeryMildDemented,0.199820027,0.678740799,0.0976203457,0.023818804,125
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1656.jpg,VeryMildDemented,NonDemented,0.662816465,0.0859076753,0.22476685,0.0265090074,143
+Dataset/OriginalDataset/VeryMildDemented/verymildDem76.jpg,VeryMildDemented,VeryMildDemented,0.0127775902,0.946116447,0.0203608144,0.0207451936,145
+Dataset/OriginalDataset/NonDemented/nonDem229.jpg,NonDemented,NonDemented,0.946583569,0.0172886327,0.0149399303,0.0211878661,150
+Dataset/OriginalDataset/NonDemented/29 (33).jpg,NonDemented,NonDemented,0.929000616,0.0316700004,0.0158542674,0.0234750751,153
+Dataset/OriginalDataset/NonDemented/nonDem1714.jpg,NonDemented,NonDemented,0.912180901,0.0325445198,0.0232239123,0.0320506319,155
+Dataset/OriginalDataset/NonDemented/nonDem1300.jpg,NonDemented,NonDemented,0.610996664,0.34020552,0.0147563517,0.0340414681,156
+Dataset/OriginalDataset/NonDemented/nonDem1593.jpg,NonDemented,VeryMildDemented,0.111338653,0.846099079,0.0198093317,0.0227529574,162
+Dataset/OriginalDataset/NonDemented/nonDem2326.jpg,NonDemented,NonDemented,0.911798418,0.0473434292,0.0128198899,0.0280383024,153
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1647.jpg,VeryMildDemented,VeryMildDemented,0.328930646,0.633619487,0.0169847514,0.020465143,169
+Dataset/OriginalDataset/NonDemented/nonDem982.jpg,NonDemented,NonDemented,0.917006314,0.0453185439,0.0122960731,0.0253790189,172
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1398.jpg,VeryMildDemented,NonDemented,0.487464905,0.142361596,0.273131579,0.0970419571,192
+Dataset/OriginalDataset/NonDemented/nonDem1701.jpg,NonDemented,NonDemented,0.93821764,0.024682343,0.0145237865,0.0225761961,194
+Dataset/OriginalDataset/VeryMildDemented/verymildDem715.jpg,VeryMildDemented,VeryMildDemented,0.301206321,0.447142869,0.22955209,0.0220987201,196
+Dataset/OriginalDataset/NonDemented/nonDem329.jpg,NonDemented,NonDemented,0.937977254,0.0249695871,0.0157713387,0.0212817248,150
+Dataset/OriginalDataset/ModerateDemented/moderateDem27.jpg,ModerateDemented,ModerateDemented,0.0468427502,0.0398383699,0.0282123089,0.885106564,200
+Dataset/OriginalDataset/MildDemented/mildDem516.jpg,MildDemented,MildDemented,0.0413976386,0.0285781231,0.89753896,0.0324852429,207
+Dataset/OriginalDataset/NonDemented/nonDem2187.jpg,NonDemented,NonDemented,0.968211591,0.0211249385,0.00339422259,0.00726927025,15
+Dataset/OriginalDataset/MildDemented/mildDem544.jpg,MildDemented,MildDemented,0.0249107946,0.0239673238,0.922741234,0.028380597,207
+Dataset/OriginalDataset/NonDemented/nonDem2321.jpg,NonDemented,NonDemented,0.589963138,0.0549624413,0.332045346,0.0230291039,14
+Dataset/OriginalDataset/MildDemented/mildDem293.jpg,MildDemented,NonDemented,0.660104275,0.239137664,0.0795996115,0.0211585034,125
+Dataset/OriginalDataset/MildDemented/32 (12).jpg,MildDemented,MildDemented,0.360492319,0.0539129339,0.538841665,0.0467531793,226
+Dataset/OriginalDataset/MildDemented/mildDem192.jpg,MildDemented,MildDemented,0.0281476956,0.0300889071,0.908959448,0.032803867,236
+Dataset/OriginalDataset/NonDemented/nonDem2383.jpg,NonDemented,NonDemented,0.934579909,0.0133194299,0.0266405139,0.0254600812,101
+Dataset/OriginalDataset/NonDemented/nonDem309.jpg,NonDemented,NonDemented,0.948760569,0.0130836787,0.0158647243,0.0222909916,256
+Dataset/OriginalDataset/NonDemented/nonDem404.jpg,NonDemented,NonDemented,0.947831094,0.0121646477,0.0165151097,0.0234891716,269
+Dataset/OriginalDataset/NonDemented/nonDem882.jpg,NonDemented,NonDemented,0.897993982,0.0635396093,0.0118254758,0.0266409423,172
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1350.jpg,VeryMildDemented,NonDemented,0.890637934,0.0825229064,0.01268363,0.0141555555,27
+Dataset/OriginalDataset/VeryMildDemented/verymildDem473.jpg,VeryMildDemented,MildDemented,0.24379988,0.0428796299,0.689165831,0.024154583,278
+Dataset/OriginalDataset/VeryMildDemented/verymildDem31.jpg,VeryMildDemented,NonDemented,0.583854973,0.217530012,0.174138889,0.0244761631,280
+Dataset/OriginalDataset/VeryMildDemented/verymildDem621.jpg,VeryMildDemented,VeryMildDemented,0.0708010718,0.879626274,0.0294614434,0.0201111585,290
+Dataset/OriginalDataset/NonDemented/nonDem3.jpg,NonDemented,NonDemented,0.596502066,0.354458898,0.0161735173,0.0328655876,291
+Dataset/OriginalDataset/NonDemented/28 (8).jpg,NonDemented,NonDemented,0.488524526,0.44375512,0.029800944,0.0379194431,292
+Dataset/OriginalDataset/MildDemented/mildDem105.jpg,MildDemented,MildDemented,0.0282675847,0.0290526133,0.917735517,0.024944352,303
+Dataset/OriginalDataset/VeryMildDemented/verymildDem11.jpg,VeryMildDemented,VeryMildDemented,0.0355843194,0.935437858,0.0106822019,0.0182956103,304
+Dataset/OriginalDataset/NonDemented/nonDem1021.jpg,NonDemented,NonDemented,0.926756918,0.0351890735,0.0196021274,0.0184518546,309
+Dataset/OriginalDataset/VeryMildDemented/verymildDem831.jpg,VeryMildDemented,VeryMildDemented,0.027710719,0.93609935,0.0156126907,0.0205772631,290
+Dataset/OriginalDataset/VeryMildDemented/31 (68).jpg,VeryMildDemented,VeryMildDemented,0.0104029952,0.942564309,0.0281423833,0.0188903511,316
+Dataset/OriginalDataset/NonDemented/nonDem1895.jpg,NonDemented,NonDemented,0.926365674,0.0293769538,0.0179889295,0.0262684301,319
+Dataset/OriginalDataset/NonDemented/nonDem1814.jpg,NonDemented,NonDemented,0.902200878,0.0385214202,0.0264623817,0.0328153595,155
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1710.jpg,VeryMildDemented,MildDemented,0.0890546441,0.0262170266,0.855036914,0.0296914876,335
+Dataset/OriginalDataset/VeryMildDemented/verymildDem725.jpg,VeryMildDemented,NonDemented,0.934601009,0.0255755391,0.0173821412,0.0224413276,336
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1170.jpg,VeryMildDemented,NonDemented,0.696531951,0.253512532,0.0161805097,0.0337750763,343
+Dataset/OriginalDataset/NonDemented/nonDem1837.jpg,NonDemented,NonDemented,0.944720984,0.0164292809,0.0168833639,0.021966368,348
+Dataset/OriginalDataset/NonDemented/nonDem897.jpg,NonDemented,NonDemented,0.871235549,0.0234163795,0.0859903693,0.0193576794,349
+Dataset/OriginalDataset/VeryMildDemented/32 (22).jpg,VeryMildDemented,NonDemented,0.889992952,0.0265646968,0.0544252656,0.0290171038,355
+Dataset/OriginalDataset/NonDemented/28 (81).jpg,NonDemented,NonDemented,0.935785353,0.0208821837,0.020289043,0.0230434258,363
+Dataset/OriginalDataset/NonDemented/nonDem737.jpg,NonDemented,NonDemented,0.945563316,0.0202680826,0.0124606593,0.0217079874,348
+Dataset/OriginalDataset/NonDemented/nonDem227.jpg,NonDemented,NonDemented,0.917409241,0.0391297266,0.0160850715,0.0273758695,372
+Dataset/OriginalDataset/VeryMildDemented/27 (50).jpg,VeryMildDemented,VeryMildDemented,0.0663928539,0.890168488,0.0176412184,0.0257974043,375
+Dataset/OriginalDataset/MildDemented/mildDem712.jpg,MildDemented,NonDemented,0.643630624,0.13945742,0.186432183,0.0304797757,381
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1379.jpg,VeryMildDemented,VeryMildDemented,0.18220593,0.765790522,0.0239292216,0.0280742478,390
+Dataset/OriginalDataset/MildDemented/mildDem4.jpg,MildDemented,MildDemented,0.0302447081,0.0257781446,0.916933,0.0270442516,402
+Dataset/OriginalDataset/NonDemented/nonDem961.jpg,NonDemented,NonDemented,0.932936907,0.0184857883,0.0242383499,0.0243389029,406
+Dataset/OriginalDataset/VeryMildDemented/30 (12).jpg,VeryMildDemented,VeryMildDemented,0.33615315,0.608729839,0.0287773013,0.0263397098,92
+Dataset/OriginalDataset/NonDemented/32 (76).jpg,NonDemented,NonDemented,0.920265436,0.0322305299,0.0235761981,0.0239277799,411
+Dataset/OriginalDataset/NonDemented/nonDem582.jpg,NonDemented,NonDemented,0.79065448,0.156882703,0.0159045924,0.0365581885,172
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1617.jpg,VeryMildDemented,VeryMildDemented,0.00543109328,0.951390922,0.0189750846,0.0242028479,412
+Dataset/OriginalDataset/NonDemented/nonDem1456.jpg,NonDemented,NonDemented,0.849483013,0.1036231,0.0274219066,0.0194719452,47
+Dataset/OriginalDataset/MildDemented/mildDem610.jpg,MildDemented,MildDemented,0.211236656,0.0246229246,0.73006326,0.0340771563,381
+Dataset/OriginalDataset/NonDemented/nonDem428.jpg,NonDemented,NonDemented,0.886137545,0.0833956078,0.0122306002,0.0182362348,430
+Dataset/OriginalDataset/NonDemented/nonDem787.jpg,NonDemented,NonDemented,0.773199558,0.186348617,0.0163081829,0.0241436716,432
+Dataset/OriginalDataset/NonDemented/nonDem2107.jpg,NonDemented,NonDemented,0.92611593,0.0295846108,0.0171079282,0.0271915644,435
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1118.jpg,VeryMildDemented,VeryMildDemented,0.0481671095,0.767269433,0.150206372,0.0343570411,192
+Dataset/OriginalDataset/MildDemented/mildDem507.jpg,MildDemented,MildDemented,0.029528195,0.0626919791,0.888124645,0.0196552072,438
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1446.jpg,VeryMildDemented,NonDemented,0.799217045,0.118893355,0.0613061152,0.0205834247,143
+Dataset/OriginalDataset/VeryMildDemented/verymildDem908.jpg,VeryMildDemented,VeryMildDemented,0.0347579978,0.78867501,0.14774026,0.0288266987,192
+Dataset/OriginalDataset/VeryMildDemented/verymildDem263.jpg,VeryMildDemented,NonDemented,0.637578905,0.187231019,0.15853782,0.0166522004,278
+Dataset/OriginalDataset/VeryMildDemented/verymildDem900.jpg,VeryMildDemented,VeryMildDemented,0.0341427587,0.928625286,0.014385066,0.0228469744,451
+Dataset/OriginalDataset/NonDemented/nonDem2151.jpg,NonDemented,VeryMildDemented,0.0620048046,0.893661737,0.0179287922,0.0264046956,452
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1376.jpg,VeryMildDemented,VeryMildDemented,0.404117316,0.549234867,0.0242380034,0.0224098712,143
+Dataset/OriginalDataset/MildDemented/mildDem373.jpg,MildDemented,MildDemented,0.0226569194,0.0236144867,0.923789322,0.0299392361,453
+Dataset/OriginalDataset/VeryMildDemented/verymildDem235.jpg,VeryMildDemented,VeryMildDemented,0.240093306,0.710538805,0.0178710017,0.0314968862,459
+Dataset/OriginalDataset/NonDemented/30 (33).jpg,NonDemented,NonDemented,0.898154676,0.0657424554,0.0165863968,0.0195165072,153
+Dataset/OriginalDataset/NonDemented/nonDem1637.jpg,NonDemented,NonDemented,0.938298285,0.020614367,0.0182789192,0.0228083637,348
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1029.jpg,VeryMildDemented,VeryMildDemented,0.00933645573,0.957495451,0.01312121,0.0200468861,390
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1748.jpg,VeryMildDemented,MildDemented,0.258439392,0.0947067365,0.618154824,0.0286990833,192
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1757.jpg,VeryMildDemented,VeryMildDemented,0.00526660075,0.958303452,0.0140755093,0.022354424,412
+Dataset/OriginalDataset/NonDemented/nonDem206.jpg,NonDemented,NonDemented,0.930209458,0.0299791191,0.0170339514,0.022777468,72
+Dataset/OriginalDataset/NonDemented/27 (13).jpg,NonDemented,NonDemented,0.948696911,0.0101547828,0.0195930023,0.0215553138,481
+Dataset/OriginalDataset/NonDemented/nonDem1100.jpg,NonDemented,NonDemented,0.912823617,0.0452811532,0.0170995295,0.0247957725,156
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1704.jpg,VeryMildDemented,VeryMildDemented,0.0148639614,0.943647802,0.0203186963,0.0211696029,14
+Dataset/OriginalDataset/MildDemented/mildDem582.jpg,MildDemented,MildDemented,0.149728015,0.0288586337,0.789781392,0.0316319652,381
+Dataset/OriginalDataset/VeryMildDemented/verymildDem890.jpg,VeryMildDemented,NonDemented,0.891541481,0.0646295547,0.0168842804,0.0269446876,343
+Dataset/OriginalDataset/MildDemented/mildDem226.jpg,MildDemented,MildDemented,0.0853837207,0.0376003273,0.849935353,0.0270805862,504
+Dataset/OriginalDataset/NonDemented/nonDem485.jpg,NonDemented,NonDemented,0.952503979,0.0102997208,0.015527389,0.0216688085,512
+Dataset/OriginalDataset/NonDemented/nonDem2337.jpg,NonDemented,NonDemented,0.944713891,0.0154315159,0.0176515635,0.0222030152,348
+Dataset/OriginalDataset/NonDemented/nonDem39.jpg,NonDemented,NonDemented,0.920010984,0.0157092605,0.034318693,0.0299610104,520
+Dataset/OriginalDataset/NonDemented/nonDem1261.jpg,NonDemented,NonDemented,0.931197703,0.0252433419,0.020876715,0.0226822253,406
+Dataset/OriginalDataset/NonDemented/nonDem587.jpg,NonDemented,NonDemented,0.795201242,0.143026218,0.0285344254,0.0332380719,432
+Dataset/OriginalDataset/NonDemented/nonDem566.jpg,NonDemented,MildDemented,0.0505430959,0.0285872947,0.900697708,0.0201718863,527
+Dataset/OriginalDataset/VeryMildDemented/verymildDem978.jpg,VeryMildDemented,VeryMildDemented,0.0358414166,0.814270496,0.114676632,0.0352115072,192
+Dataset/OriginalDataset/NonDemented/nonDem431.jpg,NonDemented,NonDemented,0.904830396,0.0272918195,0.0453150459,0.0225627404,534
+Dataset/OriginalDataset/MildDemented/mildDem30.jpg,MildDemented,MildDemented,0.174478039,0.0412758663,0.758102,0.0261440352,544
+Dataset/OriginalDataset/NonDemented/nonDem2421.jpg,NonDemented,NonDemented,0.687153757,0.0484793745,0.243658289,0.0207085963,14
+Dataset/OriginalDataset/VeryMildDemented/verymildDem838.jpg,VeryMildDemented,MildDemented,0.0194261242,0.284941077,0.663430452,0.0322023891,192
+Dataset/OriginalDataset/MildDemented/mildDem660.jpg,MildDemented,VeryMildDemented,0.341302007,0.602092326,0.0351855122,0.021420164,549
+Dataset/OriginalDataset/NonDemented/nonDem1014.jpg,NonDemented,NonDemented,0.951641798,0.0103091579,0.015904665,0.0221443567,155
+Dataset/OriginalDataset/NonDemented/nonDem987.jpg,NonDemented,VeryMildDemented,0.0746891722,0.878535211,0.0274570305,0.0193186104,432
+Dataset/OriginalDataset/NonDemented/nonDem1797.jpg,NonDemented,MildDemented,0.234055519,0.0296888519,0.712563694,0.023691915,349
+Dataset/OriginalDataset/VeryMildDemented/verymildDem91.jpg,VeryMildDemented,VeryMildDemented,0.0179486405,0.881322801,0.0833478868,0.0173807777,554
+Dataset/OriginalDataset/NonDemented/nonDem1004.jpg,NonDemented,NonDemented,0.946487188,0.0140494322,0.0151497833,0.0243135914,481
+Dataset/OriginalDataset/MildDemented/mildDem153.jpg,MildDemented,MildDemented,0.0324087702,0.043048054,0.904062808,0.0204803366,555
+Dataset/OriginalDataset/NonDemented/27 (81).jpg,NonDemented,NonDemented,0.917844355,0.0322634019,0.0243284479,0.0255638417,363
+Dataset/OriginalDataset/MildDemented/29 (22).jpg,MildDemented,VeryMildDemented,0.0470571183,0.891426563,0.0368290171,0.0246873032,125
+Dataset/OriginalDataset/NonDemented/nonDem1414.jpg,NonDemented,NonDemented,0.901432335,0.0454442203,0.0206415039,0.0324819349,155
+Dataset/OriginalDataset/VeryMildDemented/27 (62).jpg,VeryMildDemented,VeryMildDemented,0.00951196346,0.938476503,0.0304394122,0.0215721652,565
+Dataset/OriginalDataset/VeryMildDemented/verymildDem230.jpg,VeryMildDemented,VeryMildDemented,0.196403623,0.738796055,0.041912172,0.022888219,569
+Dataset/OriginalDataset/VeryMildDemented/30 (62).jpg,VeryMildDemented,VeryMildDemented,0.0524207801,0.89469558,0.026968969,0.0259145331,571
+Dataset/OriginalDataset/NonDemented/29 (2).jpg,NonDemented,NonDemented,0.91461271,0.018140424,0.039325092,0.0279217195,572
+Dataset/OriginalDataset/NonDemented/nonDem2279.jpg,NonDemented,NonDemented,0.914654195,0.0418654345,0.0184959732,0.0249844138,363
+Dataset/OriginalDataset/VeryMildDemented/verymildDem88.jpg,VeryMildDemented,VeryMildDemented,0.0486686565,0.8207407,0.110118441,0.0204722788,578
+Dataset/OriginalDataset/VeryMildDemented/verymildDem960.jpg,VeryMildDemented,NonDemented,0.909926891,0.0432632752,0.0190613773,0.0277483743,343
+Dataset/OriginalDataset/NonDemented/nonDem638.jpg,NonDemented,NonDemented,0.952800512,0.0127402591,0.0144093269,0.0200499352,586
+Dataset/OriginalDataset/NonDemented/nonDem1112.jpg,NonDemented,NonDemented,0.944412768,0.0124552185,0.0199367087,0.0231953394,589
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1337.jpg,VeryMildDemented,VeryMildDemented,0.00853387546,0.941229343,0.0237898249,0.0264469534,412
+Dataset/OriginalDataset/VeryMildDemented/verymildDem970.jpg,VeryMildDemented,VeryMildDemented,0.0215166714,0.943219662,0.0100308945,0.0252328534,451
+Dataset/OriginalDataset/NonDemented/nonDem887.jpg,NonDemented,VeryMildDemented,0.333433151,0.629730046,0.0152321281,0.0216046292,432
+Dataset/OriginalDataset/NonDemented/nonDem257.jpg,NonDemented,NonDemented,0.714692891,0.24752973,0.012920565,0.0248568859,598
+Dataset/OriginalDataset/VeryMildDemented/29 (22).jpg,VeryMildDemented,NonDemented,0.77401638,0.150996059,0.0433172695,0.0316702724,355
+Dataset/OriginalDataset/NonDemented/nonDem1583.jpg,NonDemented,NonDemented,0.950402498,0.00965092797,0.0182251409,0.0217214394,101
+Dataset/OriginalDataset/NonDemented/nonDem1979.jpg,NonDemented,NonDemented,0.921759307,0.0310639832,0.0208800528,0.0262966771,363
+Dataset/OriginalDataset/NonDemented/31 (93).jpg,NonDemented,NonDemented,0.920105636,0.0408502929,0.0186057556,0.0204383973,614
+Dataset/OriginalDataset/MildDemented/28 (25).jpg,MildDemented,MildDemented,0.255868733,0.0427028947,0.676133394,0.0252950042,549
+Dataset/OriginalDataset/NonDemented/nonDem385.jpg,NonDemented,NonDemented,0.951212585,0.0106132952,0.0154966647,0.0226775408,512
+Dataset/OriginalDataset/NonDemented/nonDem304.jpg,NonDemented,NonDemented,0.940914452,0.0172657538,0.0177058801,0.0241138563,630
+Dataset/OriginalDataset/MildDemented/mildDem311.jpg,MildDemented,MildDemented,0.0247991662,0.023732096,0.923808277,0.0276604872,115
+Dataset/OriginalDataset/NonDemented/nonDem723.jpg,NonDemented,NonDemented,0.813528061,0.151041344,0.0123073617,0.0231232513,636
+Dataset/OriginalDataset/NonDemented/nonDem2488.jpg,NonDemented,NonDemented,0.937883675,0.0178643446,0.0195672065,0.0246847291,638
+Dataset/OriginalDataset/MildDemented/mildDem133.jpg,MildDemented,MildDemented,0.0325855576,0.0284649208,0.916093528,0.0228560064,303
+Dataset/OriginalDataset/NonDemented/nonDem1275.jpg,NonDemented,NonDemented,0.931390226,0.0273288172,0.0168401878,0.0244408157,647
+Dataset/OriginalDataset/NonDemented/27 (20).jpg,NonDemented,NonDemented,0.909139335,0.0477362759,0.0174366962,0.0256877076,648
+Dataset/OriginalDataset/VeryMildDemented/29 (52).jpg,VeryMildDemented,MildDemented,0.348230571,0.173758224,0.448903054,0.0291081984,143
+Dataset/OriginalDataset/NonDemented/nonDem2444.jpg,NonDemented,MildDemented,0.462167144,0.0297818538,0.484176159,0.0238748249,654
+Dataset/OriginalDataset/MildDemented/mildDem227.jpg,MildDemented,MildDemented,0.0133214174,0.0233093593,0.941434383,0.0219348669,115
+Dataset/OriginalDataset/NonDemented/nonDem895.jpg,NonDemented,NonDemented,0.941332877,0.0175036173,0.0177445132,0.0234189983,659
+Dataset/OriginalDataset/VeryMildDemented/verymildDem291.jpg,VeryMildDemented,VeryMildDemented,0.0802762955,0.890966952,0.00846585259,0.0202908609,668
+Dataset/OriginalDataset/NonDemented/nonDem687.jpg,NonDemented,NonDemented,0.745950878,0.198604718,0.025909042,0.0295353606,432
+Dataset/OriginalDataset/NonDemented/nonDem1537.jpg,NonDemented,NonDemented,0.929296196,0.0284230132,0.0176616106,0.0246191379,348
+Dataset/OriginalDataset/VeryMildDemented/verymildDem484.jpg,VeryMildDemented,VeryMildDemented,0.0566167422,0.902357101,0.0182465967,0.0227794647,671
+Dataset/OriginalDataset/MildDemented/mildDem164.jpg,MildDemented,MildDemented,0.0225855429,0.0301499572,0.917763412,0.0295010936,236
+Dataset/OriginalDataset/NonDemented/nonDem1604.jpg,NonDemented,NonDemented,0.953011751,0.0107666655,0.0143855475,0.0218359958,481
+Dataset/OriginalDataset/NonDemented/nonDem1082.jpg,NonDemented,NonDemented,0.938454092,0.0248135682,0.0139376903,0.0227947012,172
+Dataset/OriginalDataset/VeryMildDemented/30 (17).jpg,VeryMildDemented,VeryMildDemented,0.00705843046,0.962054789,0.0100351116,0.0208515581,412
+Dataset/OriginalDataset/VeryMildDemented/verymildDem193.jpg,VeryMildDemented,VeryMildDemented,0.130166963,0.827988446,0.0250186548,0.0168259386,278
+Dataset/OriginalDataset/MildDemented/mildDem479.jpg,MildDemented,MildDemented,0.0346997492,0.0698706135,0.874972582,0.0204570964,438
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1284.jpg,VeryMildDemented,VeryMildDemented,0.0172445122,0.922733486,0.0371769369,0.0228450689,14
+Dataset/OriginalDataset/VeryMildDemented/verymildDem893.jpg,VeryMildDemented,VeryMildDemented,0.0763608143,0.884630203,0.0173873417,0.0216216967,278
+Dataset/OriginalDataset/NonDemented/nonDem682.jpg,NonDemented,NonDemented,0.824891746,0.127598301,0.0144317588,0.0330781192,172
+Dataset/OriginalDataset/NonDemented/nonDem1704.jpg,NonDemented,NonDemented,0.951709569,0.0113496287,0.0148890717,0.0220516529,481
+Dataset/OriginalDataset/NonDemented/31 (50).jpg,NonDemented,VeryMildDemented,0.147192121,0.810692012,0.0164174978,0.0256983694,721
+Dataset/OriginalDataset/NonDemented/nonDem695.jpg,NonDemented,NonDemented,0.944326103,0.0134096332,0.0221011788,0.0201630779,659
+Dataset/OriginalDataset/VeryMildDemented/27 (38).jpg,VeryMildDemented,MildDemented,0.390463084,0.0284697022,0.549510837,0.0315563381,335
+Dataset/OriginalDataset/VeryMildDemented/verymildDem791.jpg,VeryMildDemented,VeryMildDemented,0.0128686549,0.935468912,0.0300666969,0.021595763,731
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1667.jpg,VeryMildDemented,VeryMildDemented,0.00746768015,0.957439959,0.0170124695,0.0180798899,732
+Dataset/OriginalDataset/VeryMildDemented/31 (38).jpg,VeryMildDemented,VeryMildDemented,0.376549333,0.573104084,0.0282123405,0.0221341997,335
+Dataset/OriginalDataset/NonDemented/nonDem821.jpg,NonDemented,NonDemented,0.941927254,0.0301057789,0.0107563613,0.0172105655,309
+Dataset/OriginalDataset/NonDemented/nonDem21.jpg,NonDemented,NonDemented,0.880119503,0.0954314992,0.0113018388,0.0131472303,738
+Dataset/OriginalDataset/VeryMildDemented/verymildDem698.jpg,VeryMildDemented,VeryMildDemented,0.0244770851,0.510028124,0.436588317,0.0289065,192
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1127.jpg,VeryMildDemented,VeryMildDemented,0.0191540085,0.926274002,0.0278051645,0.0267668683,412
+Dataset/OriginalDataset/NonDemented/nonDem1756.jpg,NonDemented,NonDemented,0.824974298,0.0981935263,0.0588917881,0.01794043,47
+Dataset/OriginalDataset/NonDemented/nonDem1314.jpg,NonDemented,NonDemented,0.922228098,0.0276501421,0.0213701669,0.0287515614,155
+Dataset/OriginalDataset/NonDemented/nonDem938.jpg,NonDemented,NonDemented,0.956097126,0.00884052087,0.0140156457,0.0210466627,586
+Dataset/OriginalDataset/NonDemented/nonDem2407.jpg,NonDemented,NonDemented,0.816486657,0.133324191,0.015559609,0.0346294641,435
+Dataset/OriginalDataset/NonDemented/nonDem490.jpg,NonDemented,NonDemented,0.956078827,0.0103466045,0.0127740167,0.0208005607,760
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1005.jpg,VeryMildDemented,NonDemented,0.92033267,0.0443825275,0.0147457095,0.0205391552,762
+Dataset/OriginalDataset/MildDemented/31 (23).jpg,MildDemented,VeryMildDemented,0.217496619,0.51719445,0.2343124,0.030996589,10
+Dataset/OriginalDataset/NonDemented/nonDem804.jpg,NonDemented,NonDemented,0.953247368,0.0118562123,0.0132795135,0.0216169599,481
+Dataset/OriginalDataset/NonDemented/nonDem2221.jpg,NonDemented,NonDemented,0.452881128,0.0763601884,0.448811144,0.0219475273,14
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1140.jpg,VeryMildDemented,VeryMildDemented,0.284288138,0.634909332,0.0537125655,0.0270899981,771
+Dataset/OriginalDataset/MildDemented/30 (5).jpg,MildDemented,NonDemented,0.441559881,0.317636907,0.217518136,0.0232850891,775
+Dataset/OriginalDataset/MildDemented/mildDem602.jpg,MildDemented,MildDemented,0.0282334089,0.0191011112,0.933288753,0.0193767194,10
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1577.jpg,VeryMildDemented,VeryMildDemented,0.38219437,0.578835726,0.0198771525,0.0190927517,169
+Dataset/OriginalDataset/NonDemented/nonDem1614.jpg,NonDemented,NonDemented,0.90740639,0.0414813086,0.0202931575,0.0308191422,155
+Dataset/OriginalDataset/NonDemented/31 (52).jpg,NonDemented,NonDemented,0.934284687,0.0303078461,0.0173375178,0.0180699583,779
+Dataset/OriginalDataset/NonDemented/29 (29).jpg,NonDemented,NonDemented,0.501481235,0.374039412,0.0926316604,0.0318477117,14
+Dataset/OriginalDataset/NonDemented/nonDem1530.jpg,NonDemented,NonDemented,0.920528471,0.0450888537,0.0131417187,0.0212410297,780
+Dataset/OriginalDataset/NonDemented/nonDem1863.jpg,NonDemented,NonDemented,0.741172016,0.204282776,0.0219475199,0.0325977318,785
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1110.jpg,VeryMildDemented,VeryMildDemented,0.0141521655,0.944031775,0.0127247199,0.0290912893,451
+Dataset/OriginalDataset/NonDemented/nonDem2558.jpg,NonDemented,NonDemented,0.512285352,0.422740668,0.0270006675,0.0379733182,292
+Dataset/OriginalDataset/NonDemented/30 (92).jpg,NonDemented,NonDemented,0.944066942,0.0331123509,0.00741688535,0.015403931,787
+Dataset/OriginalDataset/MildDemented/30 (24).jpg,MildDemented,VeryMildDemented,0.0594415627,0.470507145,0.445876628,0.0241746828,789
+Dataset/OriginalDataset/MildDemented/mildDem261.jpg,MildDemented,MildDemented,0.0199751519,0.0356381796,0.913952112,0.0304345321,792
+Dataset/OriginalDataset/VeryMildDemented/verymildDem613.jpg,VeryMildDemented,MildDemented,0.261598974,0.036578346,0.682650268,0.0191724077,278
+Dataset/OriginalDataset/VeryMildDemented/32 (5).jpg,VeryMildDemented,VeryMildDemented,0.294521034,0.628096223,0.0491003804,0.0282823127,799
+Dataset/OriginalDataset/VeryMildDemented/verymildDem673.jpg,VeryMildDemented,VeryMildDemented,0.00862648804,0.960132897,0.0123336567,0.0189068858,806
+Dataset/OriginalDataset/NonDemented/nonDem2083.jpg,NonDemented,NonDemented,0.947786093,0.0110219745,0.0200612079,0.0211307425,101
+Dataset/OriginalDataset/NonDemented/nonDem2344.jpg,NonDemented,MildDemented,0.33660984,0.0239693578,0.611025155,0.0283956174,654
+Dataset/OriginalDataset/NonDemented/nonDem1200.jpg,NonDemented,NonDemented,0.885476589,0.0723743588,0.0151873631,0.0269617289,156
+Dataset/OriginalDataset/NonDemented/nonDem1900.jpg,NonDemented,NonDemented,0.90379113,0.0532198809,0.019350173,0.0236388873,156
+Dataset/OriginalDataset/NonDemented/28 (33).jpg,NonDemented,NonDemented,0.937217951,0.0222298857,0.0164648239,0.0240872595,153
+Dataset/OriginalDataset/NonDemented/nonDem1500.jpg,NonDemented,NonDemented,0.694609642,0.261085093,0.0163761545,0.0279291403,156
+Dataset/OriginalDataset/NonDemented/28 (13).jpg,NonDemented,NonDemented,0.951698482,0.00928486325,0.018176334,0.0208402947,481
+Dataset/OriginalDataset/VeryMildDemented/verymildDem861.jpg,VeryMildDemented,VeryMildDemented,0.0136672994,0.943229496,0.0207270589,0.0223760977,731
+Dataset/OriginalDataset/NonDemented/nonDem139.jpg,NonDemented,NonDemented,0.935838223,0.0140941283,0.024527533,0.0255401749,817
+Dataset/OriginalDataset/NonDemented/nonDem12.jpg,NonDemented,NonDemented,0.93393302,0.0293933749,0.0146856653,0.0219880138,820
+Dataset/OriginalDataset/NonDemented/nonDem2237.jpg,NonDemented,NonDemented,0.936588585,0.0201981347,0.0195998419,0.0236134063,348
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1507.jpg,VeryMildDemented,VeryMildDemented,0.401153654,0.571544468,0.00877728034,0.018524617,169
+Dataset/OriginalDataset/VeryMildDemented/28 (29).jpg,VeryMildDemented,VeryMildDemented,0.018747082,0.917107165,0.0406646952,0.0234810915,27
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1424.jpg,VeryMildDemented,VeryMildDemented,0.0146906525,0.865450859,0.0984722599,0.0213862453,14
+Dataset/OriginalDataset/NonDemented/nonDem1600.jpg,NonDemented,NonDemented,0.881557882,0.0767988414,0.016685443,0.0249578357,156
+Dataset/OriginalDataset/NonDemented/nonDem1893.jpg,NonDemented,VeryMildDemented,0.178988218,0.773823261,0.0215370432,0.0256514475,162
+Dataset/OriginalDataset/VeryMildDemented/verymildDem377.jpg,VeryMildDemented,VeryMildDemented,0.0214284528,0.931049109,0.0270799827,0.0204424858,850
+Dataset/OriginalDataset/NonDemented/nonDem890.jpg,NonDemented,NonDemented,0.931497037,0.0279381443,0.0153062167,0.0252586212,760
+Dataset/OriginalDataset/NonDemented/32 (3).jpg,NonDemented,VeryMildDemented,0.251569897,0.413879156,0.30905959,0.0254913662,852
+Dataset/OriginalDataset/NonDemented/nonDem1757.jpg,NonDemented,NonDemented,0.76546365,0.179441139,0.0222278554,0.0328673311,856
+Dataset/OriginalDataset/NonDemented/nonDem609.jpg,NonDemented,NonDemented,0.645732343,0.301922411,0.0166431814,0.0357020758,862
+Dataset/OriginalDataset/NonDemented/nonDem103.jpg,NonDemented,NonDemented,0.778859437,0.171719551,0.0167642776,0.0326566882,863
+Dataset/OriginalDataset/NonDemented/nonDem790.jpg,NonDemented,NonDemented,0.93504113,0.0265188236,0.0138963955,0.0245437026,760
+Dataset/OriginalDataset/NonDemented/nonDem369.jpg,NonDemented,NonDemented,0.949973583,0.0140268179,0.0150561025,0.0209435467,870
+Dataset/OriginalDataset/NonDemented/nonDem1383.jpg,NonDemented,NonDemented,0.94786644,0.00976173952,0.0199301541,0.0224415157,101
+Dataset/OriginalDataset/VeryMildDemented/31 (22).jpg,VeryMildDemented,NonDemented,0.906124592,0.0222176034,0.0442623682,0.0273954719,355
+Dataset/OriginalDataset/NonDemented/nonDem2307.jpg,NonDemented,NonDemented,0.681146383,0.26388064,0.015937658,0.0390353501,435
+Dataset/OriginalDataset/NonDemented/nonDem1397.jpg,NonDemented,MildDemented,0.0234495308,0.0189902168,0.930060387,0.0274998415,349
+Dataset/OriginalDataset/MildDemented/26 (24).jpg,MildDemented,VeryMildDemented,0.0347024016,0.900785685,0.0426536836,0.0218582582,789
+Dataset/OriginalDataset/VeryMildDemented/verymildDem777.jpg,VeryMildDemented,VeryMildDemented,0.014038478,0.957100868,0.00802015513,0.0208404902,412
+Dataset/OriginalDataset/VeryMildDemented/verymildDem259.jpg,VeryMildDemented,VeryMildDemented,0.0161346216,0.934693038,0.0306918975,0.018480422,888
+Dataset/OriginalDataset/NonDemented/32 (72).jpg,NonDemented,NonDemented,0.890883148,0.0309491102,0.0470023751,0.0311653167,897
+Dataset/OriginalDataset/NonDemented/nonDem899.jpg,NonDemented,NonDemented,0.656148911,0.298034817,0.0153599158,0.0304563995,907
+Dataset/OriginalDataset/VeryMildDemented/verymildDem823.jpg,VeryMildDemented,VeryMildDemented,0.0467869677,0.912079811,0.0183227677,0.0228104237,278
+Dataset/OriginalDataset/NonDemented/27 (58).jpg,NonDemented,NonDemented,0.939113319,0.0169704426,0.0244935919,0.0194226224,143
+Dataset/OriginalDataset/MildDemented/mildDem10.jpg,MildDemented,MildDemented,0.0154445646,0.0176775306,0.947219551,0.0196583811,911
+Dataset/OriginalDataset/VeryMildDemented/verymildDem963.jpg,VeryMildDemented,VeryMildDemented,0.14993526,0.807510138,0.0202291999,0.0223254096,278
+Dataset/OriginalDataset/NonDemented/nonDem509.jpg,NonDemented,NonDemented,0.914284289,0.0443094224,0.0163210649,0.0250852387,862
+Dataset/OriginalDataset/NonDemented/nonDem2282.jpg,NonDemented,NonDemented,0.936389923,0.0137200421,0.0266420078,0.0232480615,918
+Dataset/OriginalDataset/VeryMildDemented/verymildDem419.jpg,VeryMildDemented,VeryMildDemented,0.307466894,0.653001845,0.0102402354,0.0292909797,921
+Dataset/OriginalDataset/NonDemented/nonDem2327.jpg,NonDemented,NonDemented,0.94413358,0.0165943708,0.0159285553,0.023343429,481
+Dataset/OriginalDataset/VeryMildDemented/verymildDem750.jpg,VeryMildDemented,NonDemented,0.628891885,0.320641607,0.0159730483,0.0344934724,343
+Dataset/OriginalDataset/NonDemented/27 (2).jpg,NonDemented,NonDemented,0.902813137,0.0254246574,0.041286964,0.0304752383,572
+Dataset/OriginalDataset/MildDemented/32 (5).jpg,MildDemented,NonDemented,0.536739886,0.0755625591,0.347353369,0.0403442569,775
+Dataset/OriginalDataset/NonDemented/nonDem1504.jpg,NonDemented,NonDemented,0.948597491,0.0134905735,0.0147659061,0.0231459606,481
+Dataset/OriginalDataset/NonDemented/nonDem2487.jpg,NonDemented,NonDemented,0.920551836,0.0606702678,0.0076841265,0.0110937618,15
+Dataset/OriginalDataset/NonDemented/nonDem861.jpg,NonDemented,NonDemented,0.938466549,0.0163933169,0.0215103403,0.0236297455,406
+Dataset/OriginalDataset/NonDemented/nonDem429.jpg,NonDemented,NonDemented,0.924901664,0.03644168,0.0162229743,0.0224337056,150
+Dataset/OriginalDataset/NonDemented/nonDem590.jpg,NonDemented,NonDemented,0.95391053,0.012591823,0.0122837946,0.0212138314,760
+Dataset/OriginalDataset/NonDemented/nonDem104.jpg,NonDemented,NonDemented,0.935476482,0.0247629713,0.0159064084,0.0238542501,70
+Dataset/OriginalDataset/MildDemented/mildDem74.jpg,MildDemented,MildDemented,0.0197329521,0.14078255,0.816064358,0.0234201085,935
+Dataset/OriginalDataset/NonDemented/nonDem1963.jpg,NonDemented,NonDemented,0.875952482,0.0786419958,0.019924676,0.0254808646,785
+Dataset/OriginalDataset/NonDemented/nonDem1416.jpg,NonDemented,NonDemented,0.56412679,0.388332576,0.0154257538,0.0321148559,12
+Dataset/OriginalDataset/NonDemented/nonDem1135.jpg,NonDemented,NonDemented,0.794920743,0.16026105,0.0148085831,0.0300096441,107
+Dataset/OriginalDataset/NonDemented/nonDem2506.jpg,NonDemented,NonDemented,0.925562561,0.0347083397,0.0143615603,0.0253675412,435
+Dataset/OriginalDataset/NonDemented/nonDem359.jpg,NonDemented,NonDemented,0.906174004,0.0570499785,0.0119313961,0.0248446073,945
+Dataset/OriginalDataset/NonDemented/nonDem1638.jpg,NonDemented,NonDemented,0.948213577,0.0124751898,0.0166141447,0.0226971526,586
+Dataset/OriginalDataset/VeryMildDemented/verymildDem938.jpg,VeryMildDemented,VeryMildDemented,0.043059472,0.93086952,0.00826990232,0.0178010426,946
+Dataset/OriginalDataset/NonDemented/nonDem1589.jpg,NonDemented,NonDemented,0.830484629,0.130333409,0.0123733999,0.0268086139,49
+Dataset/OriginalDataset/MildDemented/mildDem688.jpg,MildDemented,VeryMildDemented,0.306465358,0.639307022,0.0288173202,0.0254103262,549
+Dataset/OriginalDataset/MildDemented/mildDem84.jpg,MildDemented,MildDemented,0.01713413,0.0210985765,0.935022056,0.0267453101,948
+Dataset/OriginalDataset/MildDemented/31 (5).jpg,MildDemented,MildDemented,0.333337694,0.154887989,0.485371679,0.026402628,775
+Dataset/OriginalDataset/VeryMildDemented/27 (17).jpg,VeryMildDemented,VeryMildDemented,0.00626002857,0.959412992,0.0129228691,0.0214041471,412
+Dataset/OriginalDataset/MildDemented/mildDem255.jpg,MildDemented,MildDemented,0.0197522137,0.0201277193,0.935441077,0.0246789679,115
+Dataset/OriginalDataset/NonDemented/nonDem1957.jpg,NonDemented,NonDemented,0.905888855,0.0356428064,0.0285697281,0.0298985671,856
+Dataset/OriginalDataset/VeryMildDemented/32 (38).jpg,VeryMildDemented,VeryMildDemented,0.436918348,0.455518991,0.0880677402,0.0194948819,960
+Dataset/OriginalDataset/NonDemented/nonDem2051.jpg,NonDemented,NonDemented,0.512752116,0.441812605,0.0156403333,0.029794924,452
+Dataset/OriginalDataset/VeryMildDemented/26 (44).jpg,VeryMildDemented,NonDemented,0.959278524,0.0204059482,0.00846641511,0.0118491575,169
+Dataset/OriginalDataset/NonDemented/nonDem155.jpg,NonDemented,NonDemented,0.929970264,0.0283507314,0.0165560599,0.0251229759,964
+Dataset/OriginalDataset/NonDemented/nonDem2164.jpg,NonDemented,NonDemented,0.903490603,0.0552086234,0.0209964812,0.0203042272,966
+Dataset/OriginalDataset/MildDemented/mildDem181.jpg,MildDemented,MildDemented,0.148596361,0.279333651,0.549240053,0.0228299648,555
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1570.jpg,VeryMildDemented,MildDemented,0.386083007,0.0486992337,0.515953481,0.0492643528,335
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1580.jpg,VeryMildDemented,VeryMildDemented,0.0633518621,0.890673399,0.0153002562,0.0306744669,970
+Dataset/OriginalDataset/NonDemented/nonDem1783.jpg,NonDemented,NonDemented,0.949786186,0.0111493068,0.0170022491,0.0220622569,101
+Dataset/OriginalDataset/NonDemented/nonDem2556.jpg,NonDemented,NonDemented,0.902541161,0.0470792465,0.023383325,0.0269962791,856
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1033.jpg,VeryMildDemented,VeryMildDemented,0.0684097558,0.88892144,0.0216091648,0.0210596174,278
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1737.jpg,VeryMildDemented,VeryMildDemented,0.0121706994,0.950753987,0.0177715644,0.0193036776,732
+Dataset/OriginalDataset/NonDemented/nonDem523.jpg,NonDemented,NonDemented,0.604659617,0.346207172,0.0210423525,0.028090803,636
+Dataset/OriginalDataset/VeryMildDemented/28 (52).jpg,VeryMildDemented,VeryMildDemented,0.428903818,0.471389025,0.0758773461,0.0238297638,143
+Dataset/OriginalDataset/NonDemented/nonDem1130.jpg,NonDemented,NonDemented,0.946562588,0.0141898533,0.0166185759,0.0226288531,780
+Dataset/OriginalDataset/NonDemented/nonDem623.jpg,NonDemented,NonDemented,0.76033479,0.199630916,0.0150870914,0.0249471683,636
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1075.jpg,VeryMildDemented,NonDemented,0.923614562,0.0400369018,0.0162899289,0.020058671,762
+Dataset/OriginalDataset/VeryMildDemented/verymildDem571.jpg,VeryMildDemented,VeryMildDemented,0.23216033,0.737123013,0.00780613348,0.022910485,668
+Dataset/OriginalDataset/NonDemented/30 (50).jpg,NonDemented,NonDemented,0.806808472,0.150405124,0.0164493844,0.0263369977,721
+Dataset/OriginalDataset/NonDemented/nonDem1804.jpg,NonDemented,NonDemented,0.945298254,0.0136726433,0.0172921214,0.0237368625,481
+Dataset/OriginalDataset/VeryMildDemented/verymildDem704.jpg,VeryMildDemented,VeryMildDemented,0.288351446,0.672269583,0.0107179023,0.0286610816,989
+Dataset/OriginalDataset/NonDemented/nonDem494.jpg,NonDemented,NonDemented,0.959642649,0.00948555768,0.01303133,0.0178404637,990
+Dataset/OriginalDataset/VeryMildDemented/verymildDem347.jpg,VeryMildDemented,VeryMildDemented,0.46323207,0.484901756,0.0152196316,0.0366465338,993
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1516.jpg,VeryMildDemented,NonDemented,0.717820346,0.121558465,0.13646467,0.0241565127,143
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1440.jpg,VeryMildDemented,VeryMildDemented,0.168737099,0.779236734,0.0215336978,0.0304925349,970
+Dataset/OriginalDataset/MildDemented/mildDem170.jpg,MildDemented,MildDemented,0.167852715,0.0470345616,0.749747515,0.0353651904,504
+Dataset/OriginalDataset/NonDemented/nonDem1737.jpg,NonDemented,NonDemented,0.943691909,0.0172915682,0.0171569679,0.0218595341,348
+Dataset/OriginalDataset/MildDemented/mildDem263.jpg,MildDemented,MildDemented,0.0183580015,0.0345943309,0.919365883,0.027681835,1015
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1597.jpg,VeryMildDemented,VeryMildDemented,0.00764802238,0.949950635,0.0222303029,0.0201711096,732
+Dataset/OriginalDataset/MildDemented/mildDem339.jpg,MildDemented,MildDemented,0.0327895246,0.0318483897,0.905962646,0.029399367,115
+Dataset/OriginalDataset/VeryMildDemented/verymildDem222.jpg,VeryMildDemented,VeryMildDemented,0.0489437133,0.916950881,0.0146018853,0.0195035804,1023
+Dataset/OriginalDataset/NonDemented/nonDem1038.jpg,NonDemented,NonDemented,0.955754936,0.00859630853,0.0140734687,0.0215752888,586
+Dataset/OriginalDataset/NonDemented/nonDem2079.jpg,NonDemented,NonDemented,0.935109615,0.0219522137,0.018701762,0.0242364164,363
+Dataset/OriginalDataset/VeryMildDemented/verymildDem868.jpg,VeryMildDemented,VeryMildDemented,0.0315389708,0.943716049,0.0081300186,0.0166149642,946
+Dataset/OriginalDataset/NonDemented/nonDem667.jpg,NonDemented,NonDemented,0.930894792,0.0264714733,0.0174815599,0.0251521599,1030
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1103.jpg,VeryMildDemented,VeryMildDemented,0.0370612033,0.928084373,0.0130042201,0.0218502525,278
+Dataset/OriginalDataset/NonDemented/nonDem1656.jpg,NonDemented,NonDemented,0.792189837,0.102878869,0.0860231146,0.0189082604,47
+Dataset/OriginalDataset/NonDemented/31 (58).jpg,NonDemented,NonDemented,0.937484741,0.0269196238,0.0154939173,0.0201017037,143
+Dataset/OriginalDataset/MildDemented/29 (5).jpg,MildDemented,NonDemented,0.803270817,0.116442263,0.0548955314,0.025391357,775
+Dataset/OriginalDataset/NonDemented/nonDem1363.jpg,NonDemented,VeryMildDemented,0.131191596,0.822672606,0.014596642,0.0315391608,785
+Dataset/OriginalDataset/VeryMildDemented/27 (52).jpg,VeryMildDemented,VeryMildDemented,0.244941175,0.629121482,0.10324984,0.0226874892,143
+Dataset/OriginalDataset/VeryMildDemented/verymildDem761.jpg,VeryMildDemented,VeryMildDemented,0.0345627032,0.923434436,0.0224276353,0.0195752252,290
+Dataset/OriginalDataset/NonDemented/31 (88).jpg,NonDemented,NonDemented,0.934968531,0.0162738245,0.0233415663,0.0254160985,1040
+Dataset/OriginalDataset/MildDemented/mildDem657.jpg,MildDemented,VeryMildDemented,0.0665694699,0.51803869,0.391642094,0.0237497464,125
+Dataset/OriginalDataset/NonDemented/26 (81).jpg,NonDemented,NonDemented,0.91862601,0.0348982327,0.0210900027,0.0253857542,363
+Dataset/OriginalDataset/NonDemented/nonDem1037.jpg,NonDemented,NonDemented,0.803652227,0.141450986,0.0167080928,0.0381887816,348
+Dataset/OriginalDataset/VeryMildDemented/verymildDem152.jpg,VeryMildDemented,VeryMildDemented,0.053176716,0.910297453,0.0172039419,0.0193219185,1023
+Dataset/OriginalDataset/NonDemented/nonDem2179.jpg,NonDemented,NonDemented,0.928543031,0.0271128193,0.0198157933,0.0245284289,363
+Dataset/OriginalDataset/NonDemented/nonDem2479.jpg,NonDemented,NonDemented,0.913591325,0.0389516205,0.0217590351,0.0256980788,363
+Dataset/OriginalDataset/VeryMildDemented/29 (62).jpg,VeryMildDemented,VeryMildDemented,0.0432715081,0.894884884,0.0382073112,0.0236362573,571
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1180.jpg,VeryMildDemented,VeryMildDemented,0.019728886,0.935326755,0.0152341351,0.0297101941,451
+Dataset/OriginalDataset/VeryMildDemented/verymildDem49.jpg,VeryMildDemented,VeryMildDemented,0.460850716,0.497143894,0.0144921681,0.0275131892,888
+Dataset/OriginalDataset/NonDemented/nonDem1097.jpg,NonDemented,MildDemented,0.225405514,0.0757594556,0.667836189,0.0309988614,349
+Dataset/OriginalDataset/NonDemented/nonDem390.jpg,NonDemented,NonDemented,0.947443783,0.0133503294,0.0155308871,0.0236749407,760
+Dataset/OriginalDataset/NonDemented/27 (89).jpg,NonDemented,NonDemented,0.90421313,0.0771968812,0.00716575468,0.0114241792,15
+Dataset/OriginalDataset/NonDemented/nonDem1841.jpg,NonDemented,NonDemented,0.925516367,0.0355963223,0.0165724084,0.0223148987,1053
+Dataset/OriginalDataset/NonDemented/nonDem866.jpg,NonDemented,VeryMildDemented,0.128199816,0.824795246,0.0259984564,0.0210064817,527
+Dataset/OriginalDataset/NonDemented/nonDem767.jpg,NonDemented,NonDemented,0.93664521,0.0242311452,0.01483572,0.0242879391,1030
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1196.jpg,VeryMildDemented,VeryMildDemented,0.00553442026,0.959340394,0.0115898298,0.0235352647,1059
+Dataset/OriginalDataset/NonDemented/nonDem185.jpg,NonDemented,NonDemented,0.941629469,0.0139783425,0.018150283,0.0262418147,512
+Dataset/OriginalDataset/NonDemented/nonDem825.jpg,NonDemented,NonDemented,0.951893508,0.0105893342,0.0143276416,0.0231895223,155
+Dataset/OriginalDataset/VeryMildDemented/verymildDem402.jpg,VeryMildDemented,VeryMildDemented,0.0957417786,0.87042731,0.00961677078,0.0242141876,1060
+Dataset/OriginalDataset/NonDemented/nonDem1400.jpg,NonDemented,NonDemented,0.710887253,0.243601739,0.0157007072,0.0298102852,156
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1548.jpg,VeryMildDemented,VeryMildDemented,0.170185924,0.743408024,0.0653838739,0.0210222453,1065
+Dataset/OriginalDataset/NonDemented/nonDem466.jpg,NonDemented,MildDemented,0.0548487268,0.0254165884,0.896965802,0.0227688756,527
+Dataset/OriginalDataset/MildDemented/mildDem535.jpg,MildDemented,MildDemented,0.0167164821,0.0326588899,0.930015624,0.0206089169,438
+Dataset/OriginalDataset/NonDemented/nonDem1375.jpg,NonDemented,NonDemented,0.925150692,0.0315916426,0.0172651652,0.0259924382,647
+Dataset/OriginalDataset/NonDemented/nonDem1497.jpg,NonDemented,MildDemented,0.0148515431,0.0162418094,0.941761911,0.0271447897,349
+Dataset/OriginalDataset/NonDemented/32 (93).jpg,NonDemented,NonDemented,0.930475652,0.0311440751,0.0183270648,0.0200533029,614
+Dataset/OriginalDataset/VeryMildDemented/verymildDem921.jpg,VeryMildDemented,VeryMildDemented,0.117051654,0.850855529,0.00774013437,0.0243527759,1076
+Dataset/OriginalDataset/MildDemented/mildDem694.jpg,MildDemented,MildDemented,0.302060395,0.0312248301,0.634709775,0.0320050046,381
+Dataset/OriginalDataset/NonDemented/nonDem1193.jpg,NonDemented,VeryMildDemented,0.414473891,0.538128972,0.0255216379,0.0218754392,162
+Dataset/OriginalDataset/VeryMildDemented/32 (34).jpg,VeryMildDemented,VeryMildDemented,0.0731266961,0.775580347,0.130321473,0.0209715068,1081
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1687.jpg,VeryMildDemented,VeryMildDemented,0.00508868461,0.955304146,0.016459696,0.0231474489,412
+Dataset/OriginalDataset/NonDemented/31 (89).jpg,NonDemented,NonDemented,0.895370305,0.0780598149,0.0127739226,0.0137959123,1083
+Dataset/OriginalDataset/MildDemented/27 (25).jpg,MildDemented,NonDemented,0.481086612,0.0517585091,0.442204684,0.0249502417,549
+Dataset/OriginalDataset/NonDemented/nonDem557.jpg,NonDemented,NonDemented,0.487828165,0.465204984,0.0145778684,0.0323889926,598
+Dataset/OriginalDataset/NonDemented/nonDem2559.jpg,NonDemented,NonDemented,0.946428001,0.0148744062,0.0168563277,0.0218412261,638
+Dataset/OriginalDataset/MildDemented/mildDem28.jpg,MildDemented,MildDemented,0.0178810675,0.0143305818,0.9418661,0.0259222928,1088
+Dataset/OriginalDataset/NonDemented/nonDem55.jpg,NonDemented,NonDemented,0.920255601,0.0348364487,0.0163430218,0.0285649318,964
+Dataset/OriginalDataset/MildDemented/mildDem198.jpg,MildDemented,MildDemented,0.241557911,0.267639726,0.463422388,0.027379984,504
+Dataset/OriginalDataset/MildDemented/mildDem367.jpg,MildDemented,MildDemented,0.0311937351,0.029196186,0.911707878,0.0279022213,115
+Dataset/OriginalDataset/NonDemented/28 (2).jpg,NonDemented,NonDemented,0.904761791,0.0228974149,0.0417221598,0.0306185503,572
+Dataset/OriginalDataset/NonDemented/nonDem757.jpg,NonDemented,VeryMildDemented,0.308988899,0.64711237,0.0143737057,0.0295250118,598
+Dataset/OriginalDataset/MildDemented/mildDem161.jpg,MildDemented,MildDemented,0.0260350686,0.0236302037,0.923134148,0.0272005927,303
+Dataset/OriginalDataset/NonDemented/nonDem134.jpg,NonDemented,NonDemented,0.939428866,0.0212492049,0.0145368567,0.0247850176,1105
+Dataset/OriginalDataset/NonDemented/nonDem366.jpg,NonDemented,MildDemented,0.204312339,0.047644347,0.726347744,0.0216955543,527
+Dataset/OriginalDataset/MildDemented/mildDem630.jpg,MildDemented,MildDemented,0.0608155727,0.0215961337,0.897999942,0.0195882972,10
+Dataset/OriginalDataset/MildDemented/mildDem32.jpg,MildDemented,MildDemented,0.0222363621,0.0146006765,0.944244444,0.0189184565,1114
+Dataset/OriginalDataset/NonDemented/nonDem2357.jpg,NonDemented,NonDemented,0.928249657,0.0274617895,0.0196003746,0.0246881619,856
+Dataset/OriginalDataset/VeryMildDemented/verymildDem221.jpg,VeryMildDemented,VeryMildDemented,0.0583568774,0.914244235,0.00687306235,0.0205257311,668
+Dataset/OriginalDataset/NonDemented/nonDem2068.jpg,NonDemented,VeryMildDemented,0.281950712,0.672641039,0.0160631929,0.0293451101,1119
+Dataset/OriginalDataset/NonDemented/nonDem1700.jpg,NonDemented,NonDemented,0.902388632,0.0550862588,0.0174725149,0.0250525996,156
+Dataset/OriginalDataset/MildDemented/32 (17).jpg,MildDemented,MildDemented,0.0187251586,0.377395749,0.582670987,0.0212080833,1123
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1538.jpg,VeryMildDemented,MildDemented,0.191474378,0.09325286,0.687108517,0.0281642471,192
+Dataset/OriginalDataset/VeryMildDemented/verymildDem691.jpg,VeryMildDemented,VeryMildDemented,0.098121047,0.855306327,0.0245348196,0.0220378619,290
+Dataset/OriginalDataset/NonDemented/nonDem1195.jpg,NonDemented,NonDemented,0.947911024,0.0111341029,0.0179567896,0.0229981001,1132
+Dataset/OriginalDataset/ModerateDemented/moderateDem21.jpg,ModerateDemented,ModerateDemented,0.0296759307,0.0255375132,0.0223259032,0.922460616,200
+Dataset/OriginalDataset/MildDemented/mildDem330.jpg,MildDemented,MildDemented,0.0332795531,0.0337277539,0.901130855,0.0318618417,1135
+Dataset/OriginalDataset/VeryMildDemented/verymildDem634.jpg,VeryMildDemented,VeryMildDemented,0.0704395995,0.898968875,0.00852855109,0.0220629927,989
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1099.jpg,VeryMildDemented,VeryMildDemented,0.0076065152,0.9607355,0.0123585947,0.0192993879,390
+Dataset/OriginalDataset/VeryMildDemented/verymildDem14.jpg,VeryMildDemented,VeryMildDemented,0.124312282,0.833119154,0.0163088273,0.0262597352,1138
+Dataset/OriginalDataset/NonDemented/nonDem2121.jpg,NonDemented,MildDemented,0.195621014,0.214193568,0.568112433,0.0220730212,14
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1408.jpg,VeryMildDemented,NonDemented,0.420505911,0.376058221,0.181283429,0.0221524183,1065
+Dataset/OriginalDataset/NonDemented/nonDem1793.jpg,NonDemented,VeryMildDemented,0.147349805,0.806949139,0.0227110703,0.0229899716,162
+Dataset/OriginalDataset/NonDemented/nonDem945.jpg,NonDemented,NonDemented,0.872811079,0.0970192328,0.0109877689,0.0191819854,1146
+Dataset/OriginalDataset/VeryMildDemented/verymildDem333.jpg,VeryMildDemented,MildDemented,0.198615775,0.0334609784,0.747461379,0.0204618704,278
+Dataset/OriginalDataset/VeryMildDemented/verymildDem157.jpg,VeryMildDemented,VeryMildDemented,0.21712549,0.750893593,0.00911089964,0.0228699949,1155
+Dataset/OriginalDataset/MildDemented/mildDem433.jpg,MildDemented,VeryMildDemented,0.0710271522,0.82823807,0.0798717514,0.0208629742,125
+Dataset/OriginalDataset/VeryMildDemented/verymildDem645.jpg,VeryMildDemented,VeryMildDemented,0.0802664086,0.703048468,0.197338328,0.0193467624,196
+Dataset/OriginalDataset/NonDemented/nonDem990.jpg,NonDemented,NonDemented,0.942061901,0.0195038393,0.0152137764,0.0232205372,760
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1633.jpg,VeryMildDemented,VeryMildDemented,0.0441975109,0.833456337,0.101048194,0.0212978888,1164
+Dataset/OriginalDataset/NonDemented/nonDem1697.jpg,NonDemented,MildDemented,0.017303111,0.0165477917,0.944273651,0.021875428,349
+Dataset/OriginalDataset/VeryMildDemented/verymildDem403.jpg,VeryMildDemented,MildDemented,0.0975508094,0.058547359,0.820411921,0.0234899018,278
+Dataset/OriginalDataset/VeryMildDemented/verymildDem119.jpg,VeryMildDemented,VeryMildDemented,0.0603761524,0.909011424,0.0118557075,0.018756656,888
+Dataset/OriginalDataset/VeryMildDemented/verymildDem202.jpg,VeryMildDemented,VeryMildDemented,0.0848372206,0.873044789,0.0236138254,0.0185041204,1168
+Dataset/OriginalDataset/NonDemented/nonDem2204.jpg,NonDemented,NonDemented,0.947213888,0.0146876825,0.0156583935,0.0224400461,481
+Dataset/OriginalDataset/NonDemented/nonDem1242.jpg,NonDemented,VeryMildDemented,0.398686618,0.551888466,0.0129897064,0.0364352129,1169
+Dataset/OriginalDataset/NonDemented/nonDem255.jpg,NonDemented,NonDemented,0.935351193,0.0229595955,0.0171569437,0.0245321989,964
+Dataset/OriginalDataset/NonDemented/nonDem1093.jpg,NonDemented,VeryMildDemented,0.317494541,0.627630234,0.0320489816,0.0228262488,162
+Dataset/OriginalDataset/VeryMildDemented/verymildDem865.jpg,VeryMildDemented,NonDemented,0.790178597,0.165026173,0.018743284,0.0260519609,762
+Dataset/OriginalDataset/MildDemented/28 (24).jpg,MildDemented,VeryMildDemented,0.0784789994,0.795806408,0.10057614,0.0251384843,789
+Dataset/OriginalDataset/VeryMildDemented/29 (17).jpg,VeryMildDemented,VeryMildDemented,0.00759608857,0.960228682,0.0107908426,0.0213844478,412
+Dataset/OriginalDataset/NonDemented/31 (91).jpg,NonDemented,NonDemented,0.925890744,0.031655632,0.0174621567,0.0249914825,1177
+Dataset/OriginalDataset/NonDemented/nonDem1183.jpg,NonDemented,NonDemented,0.946059763,0.0149042383,0.0163413789,0.0226945654,101
+Dataset/OriginalDataset/NonDemented/nonDem481.jpg,NonDemented,NonDemented,0.810039461,0.137592897,0.0167343561,0.0356333368,1179
+Dataset/OriginalDataset/MildDemented/32 (23).jpg,MildDemented,NonDemented,0.513060153,0.223801062,0.229058608,0.0340802036,10
+Dataset/OriginalDataset/VeryMildDemented/verymildDem288.jpg,VeryMildDemented,VeryMildDemented,0.20723705,0.751510918,0.0131278681,0.028124243,1182
+Dataset/OriginalDataset/VeryMildDemented/verymildDem344.jpg,VeryMildDemented,VeryMildDemented,0.0497358479,0.893223286,0.0349499807,0.0220908951,671
+Dataset/OriginalDataset/NonDemented/nonDem564.jpg,NonDemented,NonDemented,0.909049332,0.0566720106,0.0153758349,0.0189027656,1185
+Dataset/OriginalDataset/VeryMildDemented/verymildDem501.jpg,VeryMildDemented,NonDemented,0.60569191,0.361818761,0.00908676255,0.0234025866,668
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1030.jpg,VeryMildDemented,NonDemented,0.891871154,0.0599549524,0.0186362807,0.0295375586,343
+Dataset/OriginalDataset/VeryMildDemented/verymildDem41.jpg,VeryMildDemented,VeryMildDemented,0.0325281657,0.869579494,0.0792978778,0.0185943842,1190
+Dataset/OriginalDataset/NonDemented/27 (33).jpg,NonDemented,NonDemented,0.939442933,0.0198794659,0.0166845266,0.0239930376,153
+Dataset/OriginalDataset/VeryMildDemented/verymildDem834.jpg,VeryMildDemented,VeryMildDemented,0.02401256,0.93718487,0.0142331226,0.0245693829,671
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1586.jpg,VeryMildDemented,NonDemented,0.5999071,0.0956037864,0.278982908,0.0255062114,143
+Dataset/OriginalDataset/VeryMildDemented/verymildDem227.jpg,VeryMildDemented,VeryMildDemented,0.182286546,0.786477029,0.00889631454,0.022340158,1155
+Dataset/OriginalDataset/NonDemented/nonDem315.jpg,NonDemented,VeryMildDemented,0.198060393,0.742827952,0.0406927355,0.0184188914,1200
+Dataset/OriginalDataset/VeryMildDemented/28 (38).jpg,VeryMildDemented,NonDemented,0.722471476,0.0663432777,0.192895457,0.0182898417,335
+Dataset/OriginalDataset/NonDemented/nonDem766.jpg,NonDemented,VeryMildDemented,0.118229471,0.788809359,0.0734353438,0.0195257924,527
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1078.jpg,VeryMildDemented,VeryMildDemented,0.0912022218,0.874040902,0.012684078,0.0220727641,946
+Dataset/OriginalDataset/VeryMildDemented/28 (32).jpg,VeryMildDemented,VeryMildDemented,0.035977494,0.918913424,0.0135711832,0.0315378122,14
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1774.jpg,VeryMildDemented,VeryMildDemented,0.0153599046,0.948248684,0.0149361594,0.0214552283,14
+Dataset/OriginalDataset/MildDemented/mildDem220.jpg,MildDemented,MildDemented,0.0272771884,0.0288653299,0.911859989,0.0319975056,236
+Dataset/OriginalDataset/NonDemented/nonDem45.jpg,NonDemented,MildDemented,0.322737426,0.0345772617,0.616241455,0.0264438987,1208
+Dataset/OriginalDataset/NonDemented/31 (2).jpg,NonDemented,NonDemented,0.8723858,0.0194221605,0.0759906471,0.0322013833,572
+Dataset/OriginalDataset/VeryMildDemented/30 (22).jpg,VeryMildDemented,NonDemented,0.888219655,0.0457572192,0.0379234068,0.028099604,355
+Dataset/OriginalDataset/VeryMildDemented/27 (12).jpg,VeryMildDemented,VeryMildDemented,0.418686181,0.521641791,0.0298800748,0.0297920089,92
+Dataset/OriginalDataset/NonDemented/nonDem2382.jpg,NonDemented,NonDemented,0.937735081,0.0152267674,0.0248368513,0.0222012047,1213
+Dataset/OriginalDataset/VeryMildDemented/31 (56).jpg,VeryMildDemented,VeryMildDemented,0.159820721,0.798684537,0.0133315213,0.0281632002,1216
+Dataset/OriginalDataset/NonDemented/nonDem157.jpg,NonDemented,NonDemented,0.486398697,0.472501129,0.0117399218,0.0293603148,1217
+Dataset/OriginalDataset/NonDemented/nonDem2251.jpg,NonDemented,VeryMildDemented,0.0849131048,0.867741883,0.0201747958,0.0271701366,452
+Dataset/OriginalDataset/VeryMildDemented/28 (22).jpg,VeryMildDemented,NonDemented,0.482043833,0.434140593,0.049153626,0.0346619524,355
+Dataset/OriginalDataset/VeryMildDemented/32 (42).jpg,VeryMildDemented,VeryMildDemented,0.0471043997,0.897637546,0.032095965,0.0231620874,1223
+Dataset/OriginalDataset/NonDemented/27 (8).jpg,NonDemented,NonDemented,0.638501406,0.294120252,0.0316870399,0.0356913805,292
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1700.jpg,VeryMildDemented,VeryMildDemented,0.204405665,0.752978802,0.0235188175,0.0190967619,27
+Dataset/OriginalDataset/MildDemented/mildDem86.jpg,MildDemented,MildDemented,0.0261180233,0.0594127811,0.884854317,0.029614808,544
+Dataset/OriginalDataset/NonDemented/nonDem1601.jpg,NonDemented,NonDemented,0.943028033,0.0201673713,0.0155487461,0.0212558415,194
+Dataset/OriginalDataset/NonDemented/27 (61).jpg,NonDemented,NonDemented,0.89037323,0.0604107417,0.0223372132,0.0268787947,856
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1323.jpg,VeryMildDemented,VeryMildDemented,0.0680603683,0.875322819,0.0249584243,0.0316583924,1234
+Dataset/OriginalDataset/MildDemented/30 (23).jpg,MildDemented,VeryMildDemented,0.0783705413,0.52601856,0.366196275,0.0294146147,10
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1468.jpg,VeryMildDemented,MildDemented,0.392631501,0.0805327669,0.447053552,0.0797822103,192
+Dataset/OriginalDataset/NonDemented/nonDem857.jpg,NonDemented,NonDemented,0.484615564,0.463416934,0.0183055364,0.0336619578,598
+Dataset/OriginalDataset/NonDemented/nonDem1121.jpg,NonDemented,NonDemented,0.898829699,0.0505428761,0.0315658934,0.019061489,309
+Dataset/OriginalDataset/NonDemented/nonDem538.jpg,NonDemented,NonDemented,0.941565454,0.0201569367,0.0166400149,0.0216376092,586
+Dataset/OriginalDataset/NonDemented/nonDem2312.jpg,NonDemented,NonDemented,0.930037975,0.0234422833,0.0199137367,0.0266059916,648
+Dataset/OriginalDataset/NonDemented/nonDem1438.jpg,NonDemented,NonDemented,0.95532459,0.00802416261,0.0154364854,0.0212147459,586
+Dataset/OriginalDataset/VeryMildDemented/verymildDem396.jpg,VeryMildDemented,VeryMildDemented,0.0637161657,0.878301084,0.0374154225,0.0205673557,1249
+Dataset/OriginalDataset/NonDemented/30 (2).jpg,NonDemented,NonDemented,0.910970867,0.0170170441,0.0429059304,0.0291061085,572
+Dataset/OriginalDataset/NonDemented/nonDem1404.jpg,NonDemented,NonDemented,0.941937923,0.016975997,0.015784286,0.0253017619,481
+Dataset/OriginalDataset/VeryMildDemented/verymildDem411.jpg,VeryMildDemented,VeryMildDemented,0.237296999,0.691436589,0.0497888029,0.0214775503,290
+Dataset/OriginalDataset/NonDemented/nonDem487.jpg,NonDemented,NonDemented,0.896335423,0.059250921,0.019978499,0.0244351719,432
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1560.jpg,VeryMildDemented,VeryMildDemented,0.394253641,0.419365883,0.168963984,0.0174164753,27
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1640.jpg,VeryMildDemented,MildDemented,0.287980169,0.0460291021,0.622757018,0.0432336926,335
+Dataset/OriginalDataset/VeryMildDemented/verymildDem682.jpg,VeryMildDemented,VeryMildDemented,0.137600943,0.826722622,0.011296127,0.0243803058,1256
+Dataset/OriginalDataset/MildDemented/mildDem377.jpg,MildDemented,VeryMildDemented,0.235689953,0.637685478,0.10539078,0.0212338176,125
+Dataset/OriginalDataset/NonDemented/nonDem1382.jpg,NonDemented,VeryMildDemented,0.17452012,0.7786057,0.0139255971,0.0329485908,172
+Dataset/OriginalDataset/NonDemented/nonDem704.jpg,NonDemented,NonDemented,0.955708981,0.0102341166,0.0128411883,0.0212156419,481
+Dataset/OriginalDataset/NonDemented/30 (88).jpg,NonDemented,NonDemented,0.938094914,0.01854329,0.0202697236,0.0230921004,1040
+Dataset/OriginalDataset/VeryMildDemented/verymildDem551.jpg,VeryMildDemented,VeryMildDemented,0.0394672826,0.714539349,0.225565255,0.0204281043,290
+Dataset/OriginalDataset/VeryMildDemented/verymildDem431.jpg,VeryMildDemented,VeryMildDemented,0.428382784,0.535349011,0.0104238102,0.0258443411,668
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1650.jpg,VeryMildDemented,VeryMildDemented,0.0599801727,0.89295578,0.0192696396,0.0277943145,970
+Dataset/OriginalDataset/VeryMildDemented/verymildDem901.jpg,VeryMildDemented,VeryMildDemented,0.0370251909,0.926273763,0.0157865752,0.0209144447,290
+Dataset/OriginalDataset/VeryMildDemented/verymildDem262.jpg,VeryMildDemented,VeryMildDemented,0.369426489,0.5813272,0.017167991,0.0320783146,1060
+Dataset/OriginalDataset/NonDemented/nonDem1938.jpg,NonDemented,NonDemented,0.948679149,0.0128084803,0.0159322489,0.0225801915,586
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1258.jpg,VeryMildDemented,NonDemented,0.595017612,0.264805079,0.105096348,0.0350809507,192
+Dataset/OriginalDataset/VeryMildDemented/verymildDem305.jpg,VeryMildDemented,NonDemented,0.493346334,0.457293838,0.0158084035,0.0335514173,459
+Dataset/OriginalDataset/MildDemented/mildDem461.jpg,MildDemented,VeryMildDemented,0.0775345042,0.523217678,0.375858933,0.0233888905,125
+Dataset/OriginalDataset/NonDemented/30 (9).jpg,NonDemented,NonDemented,0.952043533,0.00969839748,0.0180358421,0.0202222709,638
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1500.jpg,VeryMildDemented,NonDemented,0.549397171,0.133593395,0.260776877,0.0562325828,335
+Dataset/OriginalDataset/NonDemented/nonDem2287.jpg,NonDemented,NonDemented,0.957945824,0.0316316746,0.00282841455,0.00759408856,15
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1008.jpg,VeryMildDemented,VeryMildDemented,0.0711015537,0.89891237,0.0102011822,0.0197849404,946
+Dataset/OriginalDataset/VeryMildDemented/31 (32).jpg,VeryMildDemented,VeryMildDemented,0.332825035,0.610410869,0.022713026,0.0340510346,14
+Dataset/OriginalDataset/NonDemented/nonDem355.jpg,NonDemented,NonDemented,0.946406782,0.016654402,0.0144543787,0.0224845111,964
+Dataset/OriginalDataset/NonDemented/27 (84).jpg,NonDemented,NonDemented,0.936203659,0.0167504493,0.0224061515,0.0246398095,1213
+Dataset/OriginalDataset/MildDemented/mildDem77.jpg,MildDemented,MildDemented,0.0237448346,0.030912146,0.921317637,0.0240253452,1272
+Dataset/OriginalDataset/NonDemented/29 (58).jpg,NonDemented,NonDemented,0.94065541,0.0212708488,0.0177248437,0.0203489065,143
+Dataset/OriginalDataset/NonDemented/nonDem528.jpg,NonDemented,NonDemented,0.932952344,0.0412522964,0.0114495987,0.0143457437,430
+Dataset/OriginalDataset/VeryMildDemented/31 (42).jpg,VeryMildDemented,VeryMildDemented,0.0251996368,0.92964077,0.0255579296,0.0196016282,1223
+Dataset/OriginalDataset/NonDemented/nonDem1230.jpg,NonDemented,NonDemented,0.947354376,0.0154954074,0.0167548489,0.0203954335,780
+Dataset/OriginalDataset/NonDemented/nonDem2427.jpg,NonDemented,NonDemented,0.94390291,0.0159774777,0.0166080501,0.0235115737,481
+Dataset/OriginalDataset/VeryMildDemented/verymildDem554.jpg,VeryMildDemented,VeryMildDemented,0.118570335,0.842468679,0.0133681586,0.0255929176,671
+Dataset/OriginalDataset/NonDemented/nonDem2525.jpg,NonDemented,NonDemented,0.935022175,0.0232125316,0.0157105904,0.0260546785,153
+Dataset/OriginalDataset/VeryMildDemented/31 (62).jpg,VeryMildDemented,VeryMildDemented,0.0344885737,0.916324794,0.0244518686,0.024734864,571
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1240.jpg,VeryMildDemented,NonDemented,0.729447305,0.221470475,0.0158579182,0.0332242772,343
+Dataset/OriginalDataset/MildDemented/mildDem131.jpg,MildDemented,MildDemented,0.0338106528,0.0774141327,0.860325396,0.0284497887,1286
+Dataset/OriginalDataset/NonDemented/nonDem2038.jpg,NonDemented,NonDemented,0.945406616,0.0139799537,0.017330857,0.0232825857,586
+Dataset/OriginalDataset/VeryMildDemented/verymildDem351.jpg,VeryMildDemented,VeryMildDemented,0.0409845002,0.929065049,0.0106678354,0.0192826148,1293
+Dataset/OriginalDataset/VeryMildDemented/verymildDem390.jpg,VeryMildDemented,VeryMildDemented,0.0209916681,0.908116102,0.0498850197,0.0210071746,1294
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1210.jpg,VeryMildDemented,NonDemented,0.50534308,0.438848287,0.0322702155,0.0235384386,771
+Dataset/OriginalDataset/NonDemented/nonDem100.jpg,NonDemented,NonDemented,0.946417868,0.0153077738,0.015598367,0.022675924,1298
+Dataset/OriginalDataset/NonDemented/nonDem323.jpg,NonDemented,NonDemented,0.491109133,0.183835387,0.290205508,0.0348499939,1300
+Dataset/OriginalDataset/VeryMildDemented/30 (9).jpg,VeryMildDemented,MildDemented,0.0293249171,0.112248696,0.840365171,0.0180612355,192
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1280.jpg,VeryMildDemented,NonDemented,0.550313473,0.411786675,0.016513871,0.0213859919,771
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1285.jpg,VeryMildDemented,NonDemented,0.538460791,0.411585003,0.0153208524,0.034633372,762
+Dataset/OriginalDataset/VeryMildDemented/32 (56).jpg,VeryMildDemented,VeryMildDemented,0.163291141,0.796348751,0.0110050216,0.0293550547,1216
+Dataset/OriginalDataset/NonDemented/nonDem1516.jpg,NonDemented,VeryMildDemented,0.251318008,0.690830231,0.0221132692,0.0357385352,12
+Dataset/OriginalDataset/NonDemented/nonDem413.jpg,NonDemented,NonDemented,0.933842599,0.0230911281,0.0174966324,0.0255696382,1304
+Dataset/OriginalDataset/NonDemented/nonDem1025.jpg,NonDemented,NonDemented,0.93946141,0.0166304559,0.0168620832,0.0270461645,155
+Dataset/OriginalDataset/NonDemented/nonDem795.jpg,NonDemented,NonDemented,0.937449694,0.0230809357,0.0174142346,0.0220551025,659
+Dataset/OriginalDataset/MildDemented/mildDem142.jpg,MildDemented,MildDemented,0.0444356501,0.0298899766,0.887236893,0.0384374782,544
+Dataset/OriginalDataset/NonDemented/32 (50).jpg,NonDemented,VeryMildDemented,0.087698102,0.868015468,0.0207671355,0.023519339,721
+Dataset/OriginalDataset/NonDemented/nonDem783.jpg,NonDemented,NonDemented,0.952060521,0.0119350292,0.0152249569,0.0207794551,101
+Dataset/OriginalDataset/MildDemented/mildDem151.jpg,MildDemented,MildDemented,0.0110089732,0.213821471,0.739345253,0.0358242728,1015
+Dataset/OriginalDataset/NonDemented/nonDem1225.jpg,NonDemented,NonDemented,0.941969931,0.0138646523,0.017328145,0.0268372986,155
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1457.jpg,VeryMildDemented,VeryMildDemented,0.0123021035,0.934087515,0.0290350541,0.0245753061,732
+Dataset/OriginalDataset/MildDemented/mildDem545.jpg,MildDemented,VeryMildDemented,0.116374828,0.788256228,0.0717896894,0.0235792529,125
+Dataset/OriginalDataset/VeryMildDemented/31 (29).jpg,VeryMildDemented,VeryMildDemented,0.178054973,0.779927313,0.0234606918,0.018557094,27
+Dataset/OriginalDataset/VeryMildDemented/verymildDem177.jpg,VeryMildDemented,VeryMildDemented,0.0188050792,0.951851368,0.0112788351,0.018064715,1314
+Dataset/OriginalDataset/VeryMildDemented/28 (17).jpg,VeryMildDemented,VeryMildDemented,0.00639820239,0.962668896,0.0103112431,0.0206215885,412
+Dataset/OriginalDataset/NonDemented/nonDem85.jpg,NonDemented,NonDemented,0.936742842,0.015057872,0.020529164,0.0276700687,512
+Dataset/OriginalDataset/NonDemented/nonDem1807.jpg,NonDemented,NonDemented,0.944251776,0.0166314524,0.0150771253,0.0240396932,435
+Dataset/OriginalDataset/VeryMildDemented/verymildDem764.jpg,VeryMildDemented,VeryMildDemented,0.0272935629,0.933275878,0.0145991258,0.0248314645,671
+Dataset/OriginalDataset/NonDemented/nonDem2552.jpg,NonDemented,NonDemented,0.937870502,0.014336939,0.0282080974,0.0195844825,143
+Dataset/OriginalDataset/NonDemented/nonDem721.jpg,NonDemented,NonDemented,0.920390546,0.0519158654,0.00932152942,0.0183721092,309
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1493.jpg,VeryMildDemented,VeryMildDemented,0.008436515,0.949650109,0.0203095004,0.0216038544,1164
+Dataset/OriginalDataset/NonDemented/nonDem1204.jpg,NonDemented,NonDemented,0.936843574,0.0196194779,0.0164517332,0.0270851832,481
+Dataset/OriginalDataset/NonDemented/nonDem357.jpg,NonDemented,NonDemented,0.778850317,0.179145217,0.0152095398,0.026794903,598
+Dataset/OriginalDataset/NonDemented/nonDem145.jpg,NonDemented,NonDemented,0.796224773,0.0361928754,0.149834111,0.0177482795,1337
+Dataset/OriginalDataset/VeryMildDemented/verymildDem860.jpg,VeryMildDemented,NonDemented,0.70531553,0.259148747,0.0150617585,0.0204739738,771
+Dataset/OriginalDataset/NonDemented/nonDem1389.jpg,NonDemented,NonDemented,0.57552135,0.376310706,0.0135221062,0.0346457958,49
+Dataset/OriginalDataset/MildDemented/28 (23).jpg,MildDemented,NonDemented,0.667617798,0.154779419,0.141830474,0.0357723534,10
+Dataset/OriginalDataset/VeryMildDemented/verymildDem393.jpg,VeryMildDemented,VeryMildDemented,0.016192114,0.93874234,0.0236712117,0.0213943869,1343
+Dataset/OriginalDataset/VeryMildDemented/verymildDem942.jpg,VeryMildDemented,VeryMildDemented,0.0123469764,0.952927828,0.0115824072,0.0231428295,1345
+Dataset/OriginalDataset/VeryMildDemented/verymildDem116.jpg,VeryMildDemented,VeryMildDemented,0.164162576,0.73890543,0.0761700571,0.0207619537,1346
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1527.jpg,VeryMildDemented,VeryMildDemented,0.0118220784,0.947699308,0.0204598084,0.0200187806,732
+Dataset/OriginalDataset/NonDemented/nonDem2483.jpg,NonDemented,NonDemented,0.936854422,0.0130695114,0.0257333275,0.0243426654,101
+Dataset/OriginalDataset/NonDemented/nonDem837.jpg,NonDemented,NonDemented,0.905504525,0.0535301231,0.0137364492,0.0272288546,348
+Dataset/OriginalDataset/NonDemented/nonDem2004.jpg,NonDemented,NonDemented,0.94777751,0.0128435083,0.0166297816,0.0227492992,481
+Dataset/OriginalDataset/NonDemented/nonDem2304.jpg,NonDemented,NonDemented,0.943942487,0.0170705076,0.0164707638,0.0225163158,481
+Dataset/OriginalDataset/NonDemented/nonDem97.jpg,NonDemented,MildDemented,0.11686299,0.0430803113,0.809446156,0.0306106005,1348
+Dataset/OriginalDataset/NonDemented/nonDem1090.jpg,NonDemented,NonDemented,0.946345031,0.0161576346,0.0150523456,0.022444956,760
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1197.jpg,VeryMildDemented,VeryMildDemented,0.0126271518,0.937856019,0.02392078,0.0255960897,412
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1763.jpg,VeryMildDemented,VeryMildDemented,0.0458936393,0.907747686,0.0194845051,0.0268741753,355
+Dataset/OriginalDataset/NonDemented/nonDem274.jpg,NonDemented,NonDemented,0.934615135,0.0249541495,0.0166117381,0.023819007,1353
+Dataset/OriginalDataset/MildDemented/mildDem631.jpg,MildDemented,MildDemented,0.0934206173,0.153450266,0.724993229,0.0281359237,789
+Dataset/OriginalDataset/VeryMildDemented/verymildDem481.jpg,VeryMildDemented,VeryMildDemented,0.0604289174,0.902395487,0.01915434,0.0180212259,290
+Dataset/OriginalDataset/MildDemented/mildDem686.jpg,MildDemented,NonDemented,0.48367846,0.0935372189,0.389921308,0.0328630321,10
+Dataset/OriginalDataset/NonDemented/nonDem904.jpg,NonDemented,NonDemented,0.948203087,0.0131992996,0.0150717469,0.023525998,481
+Dataset/OriginalDataset/NonDemented/nonDem209.jpg,NonDemented,NonDemented,0.942931831,0.0151693411,0.0170709621,0.0248279106,256
+Dataset/OriginalDataset/VeryMildDemented/verymildDem930.jpg,VeryMildDemented,NonDemented,0.853951752,0.0848356783,0.0412102379,0.0200022925,771
+Dataset/OriginalDataset/VeryMildDemented/29 (38).jpg,VeryMildDemented,NonDemented,0.695183218,0.182047024,0.102618836,0.0201509912,335
+Dataset/OriginalDataset/MildDemented/28 (5).jpg,MildDemented,NonDemented,0.822343528,0.0724347457,0.0798989609,0.0253227726,381
+Dataset/OriginalDataset/NonDemented/nonDem187.jpg,NonDemented,NonDemented,0.853254497,0.100560069,0.027735645,0.0184498336,1363
+Dataset/OriginalDataset/NonDemented/nonDem175.jpg,NonDemented,NonDemented,0.938270867,0.0247117262,0.0143020833,0.0227152128,1364
+Dataset/OriginalDataset/NonDemented/nonDem1883.jpg,NonDemented,NonDemented,0.951426506,0.0104041183,0.0166021176,0.0215673447,101
+Dataset/OriginalDataset/NonDemented/nonDem331.jpg,NonDemented,NonDemented,0.803539276,0.0560549647,0.115612991,0.0247928146,534
+Dataset/OriginalDataset/NonDemented/nonDem1693.jpg,NonDemented,VeryMildDemented,0.216162384,0.723959863,0.0373186208,0.0225591678,162
+Dataset/OriginalDataset/NonDemented/nonDem1015.jpg,NonDemented,NonDemented,0.654551804,0.23076421,0.0930648074,0.0216191709,1369
+Dataset/OriginalDataset/NonDemented/nonDem666.jpg,NonDemented,MildDemented,0.0567327999,0.0439838581,0.879740715,0.0195425525,527
+Dataset/OriginalDataset/MildDemented/mildDem573.jpg,MildDemented,VeryMildDemented,0.0788074657,0.811325252,0.0864539742,0.0234132688,125
+Dataset/OriginalDataset/VeryMildDemented/verymildDem160.jpg,VeryMildDemented,VeryMildDemented,0.294335574,0.64204669,0.0427849777,0.0208327528,569
+Dataset/OriginalDataset/VeryMildDemented/verymildDem165.jpg,VeryMildDemented,VeryMildDemented,0.217087939,0.732932389,0.0172775984,0.032702066,459
+Dataset/OriginalDataset/NonDemented/nonDem1475.jpg,NonDemented,NonDemented,0.932471693,0.0244972203,0.0170332324,0.0259979907,647
+Dataset/OriginalDataset/VeryMildDemented/verymildDem247.jpg,VeryMildDemented,VeryMildDemented,0.0151915848,0.954266727,0.0135556832,0.0169860348,1386
+Dataset/OriginalDataset/VeryMildDemented/28 (9).jpg,VeryMildDemented,MildDemented,0.0135997916,0.0578051805,0.91073066,0.0178643465,192
+Dataset/OriginalDataset/NonDemented/nonDem252.jpg,NonDemented,NonDemented,0.940495491,0.0221294165,0.0134355947,0.0239395853,1388
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1214.jpg,VeryMildDemented,VeryMildDemented,0.0242058728,0.928234041,0.0248748306,0.022685254,14
+Dataset/OriginalDataset/NonDemented/nonDem792.jpg,NonDemented,NonDemented,0.693583727,0.255875111,0.0148867145,0.0356544442,1390
+Dataset/OriginalDataset/VeryMildDemented/verymildDem768.jpg,VeryMildDemented,MildDemented,0.0131137213,0.148349717,0.811613739,0.0269228444,192
+Dataset/OriginalDataset/MildDemented/mildDem282.jpg,MildDemented,MildDemented,0.0257720444,0.0316223539,0.910953522,0.0316521227,504
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1173.jpg,VeryMildDemented,VeryMildDemented,0.0248455945,0.939580977,0.0127431378,0.0228302479,278
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1563.jpg,VeryMildDemented,VeryMildDemented,0.0180438589,0.940605223,0.0200717151,0.0212790966,1164
+Dataset/OriginalDataset/NonDemented/nonDem1912.jpg,NonDemented,NonDemented,0.905447185,0.0599462092,0.0134255691,0.021181047,1397
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1309.jpg,VeryMildDemented,VeryMildDemented,0.105986536,0.84839505,0.0197266825,0.0258917734,390
+Dataset/OriginalDataset/VeryMildDemented/31 (23).jpg,VeryMildDemented,VeryMildDemented,0.00681333942,0.953852832,0.0208158642,0.018517971,1398
+Dataset/OriginalDataset/NonDemented/nonDem925.jpg,NonDemented,NonDemented,0.941527784,0.0156556536,0.0164080467,0.0264085159,155
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1510.jpg,VeryMildDemented,VeryMildDemented,0.0947226509,0.860952437,0.0143552376,0.0299696829,970
+Dataset/OriginalDataset/NonDemented/nonDem2212.jpg,NonDemented,NonDemented,0.930046856,0.0207288396,0.0221172515,0.0271070246,648
+Dataset/OriginalDataset/NonDemented/nonDem845.jpg,NonDemented,NonDemented,0.933782995,0.0369486846,0.0119984215,0.0172698721,1146
+Dataset/OriginalDataset/NonDemented/nonDem504.jpg,NonDemented,NonDemented,0.951318741,0.0103805782,0.0152394054,0.0230612606,481
+Dataset/OriginalDataset/NonDemented/nonDem1104.jpg,NonDemented,NonDemented,0.942173004,0.0168146659,0.015520473,0.0254918132,481
+Dataset/OriginalDataset/NonDemented/nonDem1897.jpg,NonDemented,NonDemented,0.898227394,0.0251576882,0.0601402335,0.0164747704,349
+Dataset/OriginalDataset/NonDemented/26 (89).jpg,NonDemented,NonDemented,0.8991974,0.0801978037,0.0080388356,0.0125660459,15
+Dataset/OriginalDataset/MildDemented/mildDem54.jpg,MildDemented,MildDemented,0.0172713678,0.0308570284,0.933113277,0.0187583417,1407
+Dataset/OriginalDataset/NonDemented/nonDem469.jpg,NonDemented,NonDemented,0.944556713,0.0254802089,0.0104810782,0.0194820128,870
+Dataset/OriginalDataset/VeryMildDemented/32 (23).jpg,VeryMildDemented,VeryMildDemented,0.00671000406,0.952154934,0.0213798862,0.0197551623,1398
+Dataset/OriginalDataset/NonDemented/nonDem1663.jpg,NonDemented,VeryMildDemented,0.18310225,0.759271443,0.0215152297,0.0361110382,785
+Dataset/OriginalDataset/NonDemented/nonDem1430.jpg,NonDemented,NonDemented,0.945907056,0.0197251271,0.0145519273,0.0198158938,780
+Dataset/OriginalDataset/VeryMildDemented/30 (28).jpg,VeryMildDemented,MildDemented,0.0116907498,0.304677904,0.65909344,0.0245378967,1412
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1070.jpg,VeryMildDemented,VeryMildDemented,0.289940685,0.485150248,0.197397113,0.0275119096,771
+Dataset/OriginalDataset/NonDemented/nonDem1057.jpg,NonDemented,NonDemented,0.917093039,0.0412325524,0.0162735227,0.025400864,1414
+Dataset/OriginalDataset/VeryMildDemented/verymildDem820.jpg,VeryMildDemented,NonDemented,0.839265585,0.115274519,0.016212713,0.0292472243,343
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1169.jpg,VeryMildDemented,VeryMildDemented,0.00908454228,0.958619416,0.0127970269,0.0194989275,390
+Dataset/OriginalDataset/NonDemented/nonDem823.jpg,NonDemented,NonDemented,0.68974036,0.275270075,0.00973742548,0.025252169,1417
+Dataset/OriginalDataset/NonDemented/nonDem1125.jpg,NonDemented,NonDemented,0.942712367,0.0145113505,0.0164859425,0.0262902975,155
+Dataset/OriginalDataset/VeryMildDemented/29 (32).jpg,VeryMildDemented,VeryMildDemented,0.333453059,0.616631925,0.0160180759,0.033896938,14
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1239.jpg,VeryMildDemented,VeryMildDemented,0.0140381902,0.954911709,0.0114300186,0.0196202099,390
+Dataset/OriginalDataset/VeryMildDemented/verymildDem721.jpg,VeryMildDemented,VeryMildDemented,0.0312214196,0.927222431,0.0215097461,0.0200464074,731
+Dataset/OriginalDataset/MildDemented/mildDem235.jpg,MildDemented,MildDemented,0.0188431107,0.0341947861,0.916695833,0.0302662756,1015
+Dataset/OriginalDataset/MildDemented/mildDem349.jpg,MildDemented,MildDemented,0.257464319,0.0985106155,0.621845961,0.0221790802,125
+Dataset/OriginalDataset/NonDemented/nonDem1214.jpg,NonDemented,NonDemented,0.927077591,0.0279871896,0.0183342937,0.0266008228,155
+Dataset/OriginalDataset/NonDemented/nonDem1968.jpg,NonDemented,VeryMildDemented,0.0455955565,0.91730684,0.0141819892,0.0229156315,1119
+Dataset/OriginalDataset/ModerateDemented/moderateDem33.jpg,ModerateDemented,ModerateDemented,0.0284707341,0.0316062942,0.0230118409,0.916911125,200
+Dataset/OriginalDataset/NonDemented/nonDem1293.jpg,NonDemented,VeryMildDemented,0.479025155,0.480661958,0.0183378998,0.0219749343,162
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1423.jpg,VeryMildDemented,VeryMildDemented,0.00637619523,0.947437525,0.0229185596,0.0232677367,1164
+Dataset/OriginalDataset/NonDemented/nonDem1493.jpg,NonDemented,VeryMildDemented,0.373533398,0.573670268,0.0311819967,0.0216142908,162
+Dataset/OriginalDataset/NonDemented/32 (52).jpg,NonDemented,NonDemented,0.835298538,0.0416971743,0.0868359506,0.0361683406,779
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1380.jpg,VeryMildDemented,NonDemented,0.87096411,0.0874711648,0.0142651387,0.027299583,343
+Dataset/OriginalDataset/NonDemented/nonDem2157.jpg,NonDemented,NonDemented,0.930571973,0.0194723178,0.023996681,0.0259591099,856
+Dataset/OriginalDataset/VeryMildDemented/verymildDem650.jpg,VeryMildDemented,NonDemented,0.705260098,0.266506881,0.0115245031,0.0167085323,1422
+Dataset/OriginalDataset/NonDemented/nonDem1142.jpg,NonDemented,NonDemented,0.511470318,0.444827676,0.0101070721,0.0335949659,1169
+Dataset/OriginalDataset/NonDemented/nonDem1338.jpg,NonDemented,NonDemented,0.954779208,0.00822707172,0.0154657429,0.0215279683,586
+Dataset/OriginalDataset/NonDemented/nonDem1197.jpg,NonDemented,MildDemented,0.0423391275,0.0400037058,0.888450682,0.0292064473,349
+Dataset/OriginalDataset/NonDemented/nonDem2095.jpg,NonDemented,NonDemented,0.94175458,0.0141873583,0.0186017882,0.0254562479,319
+Dataset/OriginalDataset/NonDemented/nonDem327.jpg,NonDemented,NonDemented,0.945183992,0.017870415,0.0132692428,0.0236763936,372
+Dataset/OriginalDataset/MildDemented/27 (22).jpg,MildDemented,VeryMildDemented,0.151747525,0.749355257,0.0747497156,0.0241476055,125
+Dataset/OriginalDataset/VeryMildDemented/verymildDem651.jpg,VeryMildDemented,VeryMildDemented,0.0539934076,0.899147451,0.0249670576,0.0218920577,731
+Dataset/OriginalDataset/ModerateDemented/moderateDem35.jpg,ModerateDemented,ModerateDemented,0.026218392,0.0257525202,0.0259012431,0.922127903,200
+Dataset/OriginalDataset/VeryMildDemented/verymildDem34.jpg,VeryMildDemented,MildDemented,0.0364006944,0.402823955,0.540619314,0.0201560054,1427
+Dataset/OriginalDataset/VeryMildDemented/verymildDem188.jpg,VeryMildDemented,VeryMildDemented,0.0140641676,0.956680477,0.011948429,0.0173070114,1428
+Dataset/OriginalDataset/NonDemented/26 (85).jpg,NonDemented,NonDemented,0.933136761,0.0137958108,0.0283696577,0.0246977601,101
+Dataset/OriginalDataset/VeryMildDemented/verymildDem753.jpg,VeryMildDemented,VeryMildDemented,0.341659099,0.623283446,0.012330953,0.0227264613,278
+Dataset/OriginalDataset/NonDemented/nonDem999.jpg,NonDemented,NonDemented,0.725032151,0.230927229,0.0167739,0.0272667259,907
+Dataset/OriginalDataset/NonDemented/nonDem474.jpg,NonDemented,NonDemented,0.929011405,0.0267956406,0.0196873862,0.0245054942,1353
+Dataset/OriginalDataset/VeryMildDemented/verymildDem781.jpg,VeryMildDemented,VeryMildDemented,0.107238851,0.860987186,0.00778705114,0.02398693,93
+Dataset/OriginalDataset/NonDemented/nonDem2511.jpg,NonDemented,NonDemented,0.913089573,0.0435106345,0.0179406069,0.0254592244,648
+Dataset/OriginalDataset/VeryMildDemented/30 (32).jpg,VeryMildDemented,VeryMildDemented,0.391894341,0.551979482,0.0202895775,0.0358365811,14
+Dataset/OriginalDataset/NonDemented/nonDem482.jpg,NonDemented,NonDemented,0.85262537,0.101216204,0.0151121514,0.0310462713,172
+Dataset/OriginalDataset/VeryMildDemented/32 (29).jpg,VeryMildDemented,NonDemented,0.628717542,0.26082626,0.0899319127,0.0205242801,27
+Dataset/OriginalDataset/NonDemented/nonDem235.jpg,NonDemented,NonDemented,0.765723228,0.187345818,0.0172854941,0.0296455026,1440
+Dataset/OriginalDataset/ModerateDemented/moderateDem43.jpg,ModerateDemented,ModerateDemented,0.0244335774,0.0230894089,0.0210667234,0.931410313,200
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1478.jpg,VeryMildDemented,VeryMildDemented,0.219608307,0.636850059,0.121329479,0.0222120639,1065
+Dataset/OriginalDataset/VeryMildDemented/verymildDem743.jpg,VeryMildDemented,VeryMildDemented,0.0170234125,0.953869045,0.0101302555,0.018977277,806
+Dataset/OriginalDataset/VeryMildDemented/verymildDem683.jpg,VeryMildDemented,NonDemented,0.757509172,0.209183455,0.017911965,0.0153954253,278
+Dataset/OriginalDataset/NonDemented/nonDem604.jpg,NonDemented,NonDemented,0.953239381,0.0103244064,0.0141777759,0.0222585183,481
+Dataset/OriginalDataset/NonDemented/nonDem1514.jpg,NonDemented,NonDemented,0.86605525,0.0771952346,0.0213687848,0.0353807248,155
+Dataset/OriginalDataset/NonDemented/nonDem121.jpg,NonDemented,NonDemented,0.698117733,0.246127144,0.0370085202,0.0187465567,738
+Dataset/OriginalDataset/NonDemented/nonDem231.jpg,NonDemented,NonDemented,0.667095721,0.262429148,0.044539988,0.0259351898,1461
+Dataset/OriginalDataset/NonDemented/nonDem2057.jpg,NonDemented,NonDemented,0.926942825,0.0208779704,0.0258596893,0.0263194535,856
+Dataset/OriginalDataset/NonDemented/nonDem1304.jpg,NonDemented,NonDemented,0.935013056,0.0217162762,0.0161981788,0.0270725042,481
+Dataset/OriginalDataset/NonDemented/nonDem2257.jpg,NonDemented,NonDemented,0.925247669,0.0270032138,0.0219511855,0.0257978663,856
+Dataset/OriginalDataset/VeryMildDemented/verymildDem872.jpg,VeryMildDemented,VeryMildDemented,0.00951724406,0.95090133,0.0143467793,0.0252346173,1345
+Dataset/OriginalDataset/MildDemented/mildDem102.jpg,MildDemented,MildDemented,0.0144351795,0.0789757371,0.88032037,0.0262687299,935
+Dataset/OriginalDataset/NonDemented/32 (77).jpg,NonDemented,NonDemented,0.936181486,0.0168069061,0.0237399638,0.0232716445,1467
+Dataset/OriginalDataset/VeryMildDemented/verymildDem971.jpg,VeryMildDemented,VeryMildDemented,0.0352803096,0.929526806,0.0156291835,0.0195636805,290
+Dataset/OriginalDataset/VeryMildDemented/verymildDem46.jpg,VeryMildDemented,VeryMildDemented,0.242213085,0.597192585,0.137426049,0.0231682658,1346
+Dataset/OriginalDataset/VeryMildDemented/verymildDem680.jpg,VeryMildDemented,VeryMildDemented,0.108258732,0.85458678,0.0113847787,0.0257697161,343
+Dataset/OriginalDataset/VeryMildDemented/verymildDem550.jpg,VeryMildDemented,VeryMildDemented,0.306687713,0.642548203,0.0320107602,0.0187533442,1473
+Dataset/OriginalDataset/ModerateDemented/moderateDem41.jpg,ModerateDemented,ModerateDemented,0.0241571199,0.0213691536,0.0215618331,0.932911932,200
+Dataset/OriginalDataset/NonDemented/nonDem62.jpg,NonDemented,NonDemented,0.890328825,0.071291782,0.0129189389,0.0254604891,1478
+Dataset/OriginalDataset/NonDemented/nonDem2183.jpg,NonDemented,NonDemented,0.942993343,0.0120947817,0.0222289115,0.0226830076,101
+Dataset/OriginalDataset/ModerateDemented/moderateDem23.jpg,ModerateDemented,ModerateDemented,0.0337966569,0.0260210093,0.0230204817,0.917161882,200
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1188.jpg,VeryMildDemented,VeryMildDemented,0.313392669,0.555731833,0.0963869616,0.0344885923,192
+Dataset/OriginalDataset/NonDemented/31 (13).jpg,NonDemented,NonDemented,0.948096991,0.00832949113,0.0213525835,0.0222209897,481
+Dataset/OriginalDataset/MildDemented/mildDem114.jpg,MildDemented,MildDemented,0.0297013819,0.111615278,0.824119329,0.0345640294,544
+Dataset/OriginalDataset/NonDemented/nonDem1857.jpg,NonDemented,NonDemented,0.830090344,0.109505385,0.0276520625,0.0327521674,856
+Dataset/OriginalDataset/NonDemented/nonDem131.jpg,NonDemented,NonDemented,0.756835759,0.188882053,0.0310504716,0.0232316926,1484
+Dataset/OriginalDataset/NonDemented/nonDem31.jpg,NonDemented,NonDemented,0.673323333,0.27636227,0.0246787388,0.0256356653,1487
+Dataset/OriginalDataset/MildDemented/mildDem58.jpg,MildDemented,MildDemented,0.0981040597,0.21539484,0.66064769,0.0258534104,544
+Dataset/OriginalDataset/NonDemented/nonDem1937.jpg,NonDemented,NonDemented,0.943366706,0.0151783945,0.0190407392,0.0224140864,348
+Dataset/OriginalDataset/VeryMildDemented/26 (62).jpg,VeryMildDemented,VeryMildDemented,0.00873649213,0.942658842,0.0273237731,0.0212808549,565
+Dataset/OriginalDataset/VeryMildDemented/verymildDem991.jpg,VeryMildDemented,VeryMildDemented,0.0657815337,0.906498194,0.00610471191,0.0216155592,1076
+Dataset/OriginalDataset/NonDemented/nonDem838.jpg,NonDemented,NonDemented,0.954890788,0.0100752367,0.0143861426,0.0206478219,586
+Dataset/OriginalDataset/NonDemented/nonDem1689.jpg,NonDemented,NonDemented,0.91384244,0.0498814322,0.0134446127,0.0228315145,49
+Dataset/OriginalDataset/NonDemented/nonDem1738.jpg,NonDemented,NonDemented,0.950227022,0.0116811758,0.0158734787,0.0222183038,586
+Dataset/OriginalDataset/VeryMildDemented/verymildDem603.jpg,VeryMildDemented,VeryMildDemented,0.0107937036,0.956369698,0.0138310054,0.0190055426,806
+Dataset/OriginalDataset/VeryMildDemented/verymildDem350.jpg,VeryMildDemented,VeryMildDemented,0.0208433587,0.93525058,0.0144418972,0.0294640735,1494
+Dataset/OriginalDataset/NonDemented/nonDem2453.jpg,NonDemented,NonDemented,0.934537709,0.0142480545,0.0334305204,0.0177836176,143
+Dataset/OriginalDataset/NonDemented/nonDem1356.jpg,NonDemented,NonDemented,0.88071996,0.0772622228,0.0217865873,0.0202312861,47
+Dataset/OriginalDataset/MildDemented/29 (24).jpg,MildDemented,VeryMildDemented,0.0794249773,0.477935225,0.416200429,0.0264393538,789
+Dataset/OriginalDataset/NonDemented/nonDem285.jpg,NonDemented,NonDemented,0.948828161,0.0112220617,0.0166147482,0.0233350024,512
+Dataset/OriginalDataset/VeryMildDemented/verymildDem341.jpg,VeryMildDemented,VeryMildDemented,0.260012835,0.639831424,0.0751939341,0.0249618758,290
+Dataset/OriginalDataset/VeryMildDemented/28 (12).jpg,VeryMildDemented,NonDemented,0.594985247,0.345795423,0.0289697591,0.0302495714,92
+Dataset/OriginalDataset/MildDemented/mildDem658.jpg,MildDemented,MildDemented,0.219431207,0.0810945705,0.673892021,0.0255821887,10
+Dataset/OriginalDataset/VeryMildDemented/verymildDem543.jpg,VeryMildDemented,MildDemented,0.164993569,0.023588337,0.787700653,0.0237174388,278
+Dataset/OriginalDataset/MildDemented/mildDem666.jpg,MildDemented,MildDemented,0.311134964,0.0235000085,0.628792107,0.0365729146,381
+Dataset/OriginalDataset/MildDemented/30 (22).jpg,MildDemented,VeryMildDemented,0.0195544455,0.883262336,0.0696640536,0.0275191385,125
+Dataset/OriginalDataset/NonDemented/nonDem2510.jpg,NonDemented,NonDemented,0.933889329,0.0132825812,0.0272798482,0.0255481992,572
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1717.jpg,VeryMildDemented,NonDemented,0.882562339,0.0681652203,0.03350861,0.015763836,169
+Dataset/OriginalDataset/MildDemented/mildDem207.jpg,MildDemented,MildDemented,0.0161166992,0.0606263727,0.896419704,0.0268372353,1015
+Dataset/OriginalDataset/MildDemented/mildDem632.jpg,MildDemented,MildDemented,0.138345599,0.167894676,0.669541538,0.024218211,549
+Dataset/OriginalDataset/VeryMildDemented/verymildDem97.jpg,VeryMildDemented,VeryMildDemented,0.180418834,0.564941049,0.226732612,0.0279075429,1510
+Dataset/OriginalDataset/NonDemented/nonDem1563.jpg,NonDemented,VeryMildDemented,0.224392757,0.721365392,0.0189837702,0.0352580696,785
+Dataset/OriginalDataset/VeryMildDemented/verymildDem73.jpg,VeryMildDemented,VeryMildDemented,0.0624729954,0.886304557,0.0284396913,0.0227827523,1514
+Dataset/OriginalDataset/NonDemented/nonDem983.jpg,NonDemented,NonDemented,0.952147067,0.0122253969,0.0144279711,0.0211995244,101
+Dataset/OriginalDataset/NonDemented/nonDem1282.jpg,NonDemented,VeryMildDemented,0.29471305,0.653805435,0.0139891813,0.0374922864,172
+Dataset/OriginalDataset/VeryMildDemented/verymildDem414.jpg,VeryMildDemented,VeryMildDemented,0.0211701393,0.938393056,0.0188749712,0.0215618536,671
+Dataset/OriginalDataset/MildDemented/mildDem395.jpg,MildDemented,MildDemented,0.0309147444,0.0276655033,0.917783737,0.0236360561,115
+Dataset/OriginalDataset/NonDemented/nonDem325.jpg,NonDemented,NonDemented,0.95587796,0.00980586652,0.012735635,0.0215805527,0
+Dataset/OriginalDataset/NonDemented/nonDem0.jpg,NonDemented,NonDemented,0.943853319,0.0148110799,0.0172865186,0.0240490567,1298
+Dataset/OriginalDataset/VeryMildDemented/verymildDem332.jpg,VeryMildDemented,VeryMildDemented,0.273780614,0.684871137,0.0126182912,0.0287299287,1060
+Dataset/OriginalDataset/MildDemented/mildDem321.jpg,MildDemented,MildDemented,0.38962689,0.0918538198,0.492975563,0.0255437419,125
+Dataset/OriginalDataset/NonDemented/nonDem2000.jpg,NonDemented,NonDemented,0.892821312,0.0643898994,0.0181473009,0.0246414188,156
+Dataset/OriginalDataset/NonDemented/nonDem2207.jpg,NonDemented,NonDemented,0.888339579,0.0633312985,0.0168087594,0.0315203331,435
+Dataset/OriginalDataset/NonDemented/32 (33).jpg,NonDemented,NonDemented,0.488138646,0.450573355,0.028021479,0.0332665704,153
+Dataset/OriginalDataset/NonDemented/nonDem162.jpg,NonDemented,NonDemented,0.939299166,0.0248703565,0.0131649422,0.0226655249,1478
+Dataset/OriginalDataset/MildDemented/mildDem451.jpg,MildDemented,MildDemented,0.0317268781,0.0359462388,0.909975111,0.0223518331,115
+Dataset/OriginalDataset/NonDemented/30 (13).jpg,NonDemented,NonDemented,0.95213145,0.00869964901,0.0183055457,0.0208633393,481
+Dataset/OriginalDataset/VeryMildDemented/verymildDem585.jpg,VeryMildDemented,NonDemented,0.586912811,0.358482331,0.0203276109,0.0342771672,104
+Dataset/OriginalDataset/NonDemented/32 (55).jpg,NonDemented,VeryMildDemented,0.0535309128,0.890984118,0.0319897011,0.0234952364,1530
+Dataset/OriginalDataset/MildDemented/26 (22).jpg,MildDemented,VeryMildDemented,0.107154787,0.606985271,0.261793822,0.024066085,125
+Dataset/OriginalDataset/NonDemented/nonDem2137.jpg,NonDemented,NonDemented,0.934333742,0.01993756,0.0223409478,0.0233877525,348
+Dataset/OriginalDataset/NonDemented/nonDem637.jpg,NonDemented,NonDemented,0.952287734,0.0138732493,0.0132689616,0.0205699764,348
+Dataset/OriginalDataset/VeryMildDemented/27 (29).jpg,VeryMildDemented,VeryMildDemented,0.0224398002,0.90058583,0.0533855669,0.0235888381,27
+Dataset/OriginalDataset/VeryMildDemented/27 (32).jpg,VeryMildDemented,VeryMildDemented,0.0148608508,0.94894439,0.0136716915,0.0225230511,14
+Dataset/OriginalDataset/NonDemented/nonDem1914.jpg,NonDemented,NonDemented,0.892766654,0.0476338305,0.0264205094,0.0331790708,155
+Dataset/OriginalDataset/NonDemented/nonDem262.jpg,NonDemented,NonDemented,0.950851381,0.0137165636,0.0135222496,0.0219098255,1478
+Dataset/OriginalDataset/NonDemented/29 (13).jpg,NonDemented,NonDemented,0.95505929,0.00872727856,0.0167001579,0.0195133295,481
+Dataset/OriginalDataset/VeryMildDemented/verymildDem281.jpg,VeryMildDemented,VeryMildDemented,0.0341750123,0.934547901,0.0122387083,0.0190383624,1293
+Dataset/OriginalDataset/VeryMildDemented/32 (32).jpg,VeryMildDemented,VeryMildDemented,0.130570054,0.810753047,0.0284670088,0.0302098468,14
+Dataset/OriginalDataset/NonDemented/nonDem1838.jpg,NonDemented,NonDemented,0.952754915,0.0110455779,0.0150986686,0.0211008396,586
+Dataset/OriginalDataset/NonDemented/nonDem2520.jpg,NonDemented,NonDemented,0.648417532,0.0725743547,0.256500512,0.0225076061,14
+Dataset/OriginalDataset/MildDemented/mildDem253.jpg,MildDemented,MildDemented,0.0143176774,0.0143271936,0.94700712,0.0243479908,1539
+Dataset/OriginalDataset/NonDemented/nonDem248.jpg,NonDemented,NonDemented,0.917721987,0.0448592454,0.0139159299,0.0235028658,13
+Dataset/OriginalDataset/NonDemented/nonDem1393.jpg,NonDemented,VeryMildDemented,0.428719848,0.534894884,0.0139139937,0.0224713553,162
+Dataset/OriginalDataset/MildDemented/mildDem629.jpg,MildDemented,MildDemented,0.0764198527,0.386505991,0.513827622,0.0232465416,125
+Dataset/OriginalDataset/VeryMildDemented/verymildDem18.jpg,VeryMildDemented,VeryMildDemented,0.0880029798,0.808481276,0.0826080814,0.0209076703,578
+Dataset/OriginalDataset/ModerateDemented/moderateDem37.jpg,ModerateDemented,ModerateDemented,0.0331585295,0.0311458018,0.0579052381,0.877790391,200
+Dataset/OriginalDataset/NonDemented/nonDem782.jpg,NonDemented,NonDemented,0.864531577,0.0954323113,0.0116538806,0.0283821747,172
+Dataset/OriginalDataset/VeryMildDemented/verymildDem317.jpg,VeryMildDemented,VeryMildDemented,0.0233110618,0.943774998,0.0154575733,0.0174563508,1548
+Dataset/OriginalDataset/VeryMildDemented/31 (11).jpg,VeryMildDemented,VeryMildDemented,0.0910996869,0.865553856,0.0176633764,0.0256830472,1551
+Dataset/OriginalDataset/NonDemented/32 (32).jpg,NonDemented,NonDemented,0.928274632,0.0239366461,0.0238944758,0.0238942262,1552
+Dataset/OriginalDataset/VeryMildDemented/32 (11).jpg,VeryMildDemented,VeryMildDemented,0.108747303,0.850405753,0.0125644393,0.028282389,1551
+Dataset/OriginalDataset/NonDemented/nonDem168.jpg,NonDemented,NonDemented,0.859875202,0.0580496192,0.0595806986,0.0224945005,1553
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1100.jpg,VeryMildDemented,NonDemented,0.837322533,0.109928571,0.0191288479,0.0336199068,343
+Dataset/OriginalDataset/VeryMildDemented/verymildDem830.jpg,VeryMildDemented,VeryMildDemented,0.0519367643,0.911965847,0.0145816831,0.0215157177,451
+Dataset/OriginalDataset/MildDemented/28 (22).jpg,MildDemented,VeryMildDemented,0.133380294,0.778538048,0.0638259724,0.0242556017,125
+Dataset/OriginalDataset/NonDemented/nonDem921.jpg,NonDemented,NonDemented,0.928308547,0.0397173315,0.0133812241,0.0185929146,309
+Dataset/OriginalDataset/VeryMildDemented/29 (29).jpg,VeryMildDemented,VeryMildDemented,0.0237831399,0.919343948,0.0342709571,0.0226019491,27
+Dataset/OriginalDataset/NonDemented/nonDem1463.jpg,NonDemented,VeryMildDemented,0.104012959,0.853208303,0.0133350296,0.0294437204,785
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1061.jpg,VeryMildDemented,VeryMildDemented,0.124274559,0.844893932,0.00598911382,0.0248423573,1076
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1000.jpg,VeryMildDemented,NonDemented,0.610300601,0.242779717,0.121005617,0.0259140078,771
+Dataset/OriginalDataset/NonDemented/nonDem1216.jpg,NonDemented,NonDemented,0.835049868,0.128103599,0.0182497539,0.0185967889,12
+Dataset/OriginalDataset/MildDemented/26 (23).jpg,MildDemented,NonDemented,0.659884393,0.12040019,0.185064316,0.0346511044,10
+Dataset/OriginalDataset/NonDemented/nonDem457.jpg,NonDemented,NonDemented,0.799162924,0.156574592,0.0153381824,0.0289242789,598
+Dataset/OriginalDataset/NonDemented/nonDem2195.jpg,NonDemented,NonDemented,0.943365514,0.0149988225,0.0168092772,0.0248263758,319
+Dataset/OriginalDataset/NonDemented/29 (67).jpg,NonDemented,NonDemented,0.946624219,0.0168346129,0.0170970093,0.0194441602,1567
+Dataset/OriginalDataset/VeryMildDemented/32 (28).jpg,VeryMildDemented,MildDemented,0.00794204604,0.0202471744,0.949770033,0.0220407043,1412
+Dataset/OriginalDataset/MildDemented/27 (5).jpg,MildDemented,NonDemented,0.763259172,0.141638279,0.0689695403,0.0261329934,381
+Dataset/OriginalDataset/NonDemented/nonDem25.jpg,NonDemented,NonDemented,0.948277295,0.0116539029,0.0158582237,0.0242104996,0
+Dataset/OriginalDataset/NonDemented/28 (9).jpg,NonDemented,NonDemented,0.948264539,0.0129479812,0.018100854,0.02068666,638
+Dataset/OriginalDataset/MildDemented/26 (25).jpg,MildDemented,NonDemented,0.575137556,0.361428052,0.0425439589,0.020890465,549
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1267.jpg,VeryMildDemented,VeryMildDemented,0.01118048,0.93771857,0.0244228598,0.0266781021,412
+Dataset/OriginalDataset/NonDemented/nonDem70.jpg,NonDemented,NonDemented,0.880239308,0.0853149816,0.0132176531,0.0212281104,1576
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1407.jpg,VeryMildDemented,VeryMildDemented,0.00555614149,0.950587034,0.0182810631,0.0255757738,412
+Dataset/OriginalDataset/VeryMildDemented/verymildDem189.jpg,VeryMildDemented,VeryMildDemented,0.0260876026,0.938143969,0.0165711008,0.0191973206,888
+Dataset/OriginalDataset/NonDemented/nonDem1983.jpg,NonDemented,NonDemented,0.94826746,0.0117634125,0.0178843234,0.0220847894,101
+Dataset/OriginalDataset/NonDemented/32 (87).jpg,NonDemented,NonDemented,0.948416412,0.0112539092,0.0190668013,0.0212628711,1578
+Dataset/OriginalDataset/MildDemented/mildDem20.jpg,MildDemented,MildDemented,0.0666004345,0.0790674761,0.836295664,0.0180364437,1579
+Dataset/OriginalDataset/NonDemented/nonDem2412.jpg,NonDemented,NonDemented,0.92597717,0.0307156835,0.0184178315,0.0248892885,648
+Dataset/OriginalDataset/NonDemented/nonDem459.jpg,NonDemented,NonDemented,0.919837773,0.0438486151,0.012147109,0.0241665002,945
+Dataset/OriginalDataset/MildDemented/mildDem687.jpg,MildDemented,VeryMildDemented,0.0376002938,0.922256947,0.0200827252,0.0200600754,789
+Dataset/OriginalDataset/NonDemented/nonDem2021.jpg,NonDemented,NonDemented,0.575140834,0.257635266,0.145465061,0.0217588674,14
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1420.jpg,VeryMildDemented,NonDemented,0.882828534,0.0350645147,0.0645265579,0.017580362,27
+Dataset/OriginalDataset/MildDemented/mildDem601.jpg,MildDemented,VeryMildDemented,0.113950513,0.461384296,0.399803996,0.0248611737,125
+Dataset/OriginalDataset/NonDemented/nonDem1237.jpg,NonDemented,NonDemented,0.933129251,0.0283206403,0.0144336373,0.0241164938,348
+Dataset/OriginalDataset/VeryMildDemented/verymildDem847.jpg,VeryMildDemented,VeryMildDemented,0.0526540875,0.916083753,0.010635335,0.0206268523,412
+Dataset/OriginalDataset/MildDemented/mildDem563.jpg,MildDemented,MildDemented,0.018177066,0.026987588,0.932379186,0.0224562157,438
+Dataset/OriginalDataset/MildDemented/mildDem254.jpg,MildDemented,MildDemented,0.0343524776,0.0333365239,0.902058601,0.030252343,504
+Dataset/OriginalDataset/NonDemented/nonDem1904.jpg,NonDemented,NonDemented,0.945415974,0.0138028478,0.0175663661,0.0232147891,481
+Dataset/OriginalDataset/MildDemented/mildDem405.jpg,MildDemented,VeryMildDemented,0.123566203,0.832944334,0.0229843482,0.0205051396,125
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1215.jpg,VeryMildDemented,NonDemented,0.733750343,0.218425855,0.0153788859,0.0324449241,762
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1726.jpg,VeryMildDemented,MildDemented,0.255163938,0.340728015,0.377494097,0.0266139805,143
+Dataset/OriginalDataset/NonDemented/nonDem200.jpg,NonDemented,NonDemented,0.943723679,0.0205693673,0.0141361998,0.0215708297,1298
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1048.jpg,VeryMildDemented,VeryMildDemented,0.0279616788,0.491190076,0.450436801,0.0304114316,192
+Dataset/OriginalDataset/NonDemented/nonDem1256.jpg,NonDemented,NonDemented,0.67464453,0.280863494,0.0166570526,0.0278348979,47
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1057.jpg,VeryMildDemented,VeryMildDemented,0.0374814309,0.921821773,0.0162609946,0.0244359095,412
+Dataset/OriginalDataset/NonDemented/32 (41).jpg,NonDemented,NonDemented,0.879128218,0.0684782788,0.0230647698,0.0293287169,1592
+Dataset/OriginalDataset/NonDemented/nonDem1538.jpg,NonDemented,NonDemented,0.950842202,0.00980438013,0.0166529715,0.0227004644,586
+Dataset/OriginalDataset/VeryMildDemented/verymildDem694.jpg,VeryMildDemented,VeryMildDemented,0.0240394752,0.940317571,0.0130747007,0.0225683395,671
+Dataset/OriginalDataset/VeryMildDemented/verymildDem348.jpg,VeryMildDemented,VeryMildDemented,0.171606943,0.799898326,0.0078582773,0.0206365157,40
+Dataset/OriginalDataset/NonDemented/nonDem2037.jpg,NonDemented,NonDemented,0.940328419,0.0150889894,0.0221111253,0.0224714205,348
+Dataset/OriginalDataset/VeryMildDemented/30 (42).jpg,VeryMildDemented,VeryMildDemented,0.0231520012,0.926262438,0.030835161,0.0197503995,1223
+Dataset/OriginalDataset/NonDemented/nonDem2457.jpg,NonDemented,NonDemented,0.924540997,0.0278799552,0.0226877704,0.024891248,856
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1780.jpg,VeryMildDemented,MildDemented,0.288963675,0.0276417602,0.651540279,0.0318542868,335
+Dataset/OriginalDataset/NonDemented/nonDem2379.jpg,NonDemented,NonDemented,0.909963787,0.0470176078,0.0182486083,0.0247700661,363
+Dataset/OriginalDataset/NonDemented/nonDem1795.jpg,NonDemented,NonDemented,0.899404585,0.0527129062,0.0190126691,0.0288697705,1597
+Dataset/OriginalDataset/NonDemented/nonDem410.jpg,NonDemented,NonDemented,0.952146292,0.0108197592,0.0144764818,0.0225574672,1598
+Dataset/OriginalDataset/NonDemented/nonDem57.jpg,NonDemented,NonDemented,0.794640779,0.16204308,0.0134082548,0.0299078729,1217
+Dataset/OriginalDataset/NonDemented/nonDem1184.jpg,NonDemented,NonDemented,0.953293979,0.00981165376,0.0156864729,0.0212079287,1599
+Dataset/OriginalDataset/NonDemented/nonDem1114.jpg,NonDemented,NonDemented,0.947839558,0.0142873405,0.0150331296,0.0228398461,155
+Dataset/OriginalDataset/VeryMildDemented/verymildDem795.jpg,VeryMildDemented,NonDemented,0.935830057,0.0261505116,0.0160668772,0.0219525862,762
+Dataset/OriginalDataset/NonDemented/nonDem348.jpg,NonDemented,NonDemented,0.880935729,0.0767477304,0.0169128049,0.025403725,13
+Dataset/OriginalDataset/VeryMildDemented/32 (44).jpg,VeryMildDemented,VeryMildDemented,0.0263367388,0.621452987,0.324428082,0.0277822167,1601
+Dataset/OriginalDataset/ModerateDemented/moderateDem29.jpg,ModerateDemented,ModerateDemented,0.0347186625,0.0268777981,0.0260342434,0.912369251,200
+Dataset/OriginalDataset/VeryMildDemented/30 (38).jpg,VeryMildDemented,NonDemented,0.553414643,0.387864918,0.038913656,0.019806793,335
+Dataset/OriginalDataset/VeryMildDemented/verymildDem917.jpg,VeryMildDemented,VeryMildDemented,0.0346898362,0.928750694,0.0137679502,0.022791585,412
+Dataset/OriginalDataset/NonDemented/nonDem1175.jpg,NonDemented,NonDemented,0.937285602,0.0235770419,0.0158964638,0.0232408643,647
+Dataset/OriginalDataset/NonDemented/28 (58).jpg,NonDemented,NonDemented,0.945329607,0.0165483598,0.0186654534,0.0194566268,143
+Dataset/OriginalDataset/VeryMildDemented/verymildDem987.jpg,VeryMildDemented,VeryMildDemented,0.0372565575,0.925671875,0.0144472504,0.022624271,412
+Dataset/OriginalDataset/VeryMildDemented/31 (28).jpg,VeryMildDemented,MildDemented,0.00903318543,0.0229355823,0.947566688,0.0204646271,1412
+Dataset/OriginalDataset/MildDemented/mildDem237.jpg,MildDemented,VeryMildDemented,0.148564428,0.810062885,0.0196837131,0.02168894,125
+Dataset/OriginalDataset/MildDemented/mildDem604.jpg,MildDemented,MildDemented,0.236103833,0.0907647535,0.645403683,0.0277276356,549
+Dataset/OriginalDataset/MildDemented/mildDem489.jpg,MildDemented,VeryMildDemented,0.0735908076,0.721748173,0.180281594,0.0243794117,125
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1547.jpg,VeryMildDemented,VeryMildDemented,0.00569115533,0.950230062,0.019049488,0.0250293091,412
+Dataset/OriginalDataset/NonDemented/nonDem1763.jpg,NonDemented,VeryMildDemented,0.253714532,0.690112889,0.019096965,0.0370755382,785
+Dataset/OriginalDataset/NonDemented/27 (29).jpg,NonDemented,NonDemented,0.550562322,0.24417758,0.177348271,0.0279118177,14
+Dataset/OriginalDataset/NonDemented/nonDem1695.jpg,NonDemented,NonDemented,0.881030262,0.0686988607,0.0198557284,0.0304151699,1613
+Dataset/OriginalDataset/NonDemented/nonDem1297.jpg,NonDemented,MildDemented,0.0284050796,0.0306170732,0.913906872,0.0270709246,349
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1450.jpg,VeryMildDemented,NonDemented,0.803043902,0.148533329,0.0155645944,0.0328581482,343
+Dataset/OriginalDataset/NonDemented/nonDem2007.jpg,NonDemented,NonDemented,0.937147677,0.0212867353,0.0166755449,0.0248899888,435
+Dataset/OriginalDataset/NonDemented/nonDem170.jpg,NonDemented,NonDemented,0.93078655,0.0326685868,0.0177658256,0.0187790543,1616
+Dataset/OriginalDataset/NonDemented/26 (84).jpg,NonDemented,NonDemented,0.936781347,0.0169431139,0.0218561795,0.0244194698,1213
+Dataset/OriginalDataset/NonDemented/nonDem225.jpg,NonDemented,NonDemented,0.953649342,0.0106818648,0.0134061174,0.0222626776,0
+Dataset/OriginalDataset/VeryMildDemented/verymildDem123.jpg,VeryMildDemented,VeryMildDemented,0.096995987,0.816064537,0.0696178451,0.0173216164,278
+Dataset/OriginalDataset/MildDemented/32 (18).jpg,MildDemented,NonDemented,0.810224056,0.0286283698,0.130983189,0.0301643778,28
+Dataset/OriginalDataset/NonDemented/nonDem1156.jpg,NonDemented,NonDemented,0.846824884,0.118147798,0.0145150535,0.0205122847,47
+Dataset/OriginalDataset/NonDemented/nonDem1437.jpg,NonDemented,NonDemented,0.933829367,0.0258593783,0.0165526755,0.0237585101,348
+Dataset/OriginalDataset/NonDemented/nonDem1337.jpg,NonDemented,NonDemented,0.938304901,0.0230569299,0.0156684835,0.0229696706,348
+Dataset/OriginalDataset/NonDemented/nonDem738.jpg,NonDemented,NonDemented,0.95362395,0.0121730268,0.0142333908,0.0199696384,586
+Dataset/OriginalDataset/NonDemented/nonDem657.jpg,NonDemented,VeryMildDemented,0.205251381,0.754386663,0.0126457075,0.0277162939,598
+Dataset/OriginalDataset/NonDemented/29 (20).jpg,NonDemented,NonDemented,0.895086467,0.0543913059,0.0221806336,0.0283416435,648
+Dataset/OriginalDataset/MildDemented/mildDem265.jpg,MildDemented,VeryMildDemented,0.449997425,0.506019533,0.0216513667,0.022331709,125
+Dataset/OriginalDataset/NonDemented/nonDem1161.jpg,NonDemented,NonDemented,0.923135817,0.024648279,0.0283477064,0.0238681883,406
+Dataset/OriginalDataset/NonDemented/nonDem268.jpg,NonDemented,NonDemented,0.807795942,0.136963144,0.0344129317,0.0208280105,1553
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1678.jpg,VeryMildDemented,MildDemented,0.140893802,0.175184175,0.657628417,0.0262936,192
+Dataset/OriginalDataset/NonDemented/32 (13).jpg,NonDemented,NonDemented,0.940126479,0.00974277407,0.025903007,0.0242276937,481
+Dataset/OriginalDataset/NonDemented/nonDem2283.jpg,NonDemented,NonDemented,0.935880184,0.0128168911,0.0269192774,0.0243836436,101
+Dataset/OriginalDataset/MildDemented/mildDem36.jpg,MildDemented,MildDemented,0.168208718,0.0351727419,0.762976468,0.0336421132,1637
+Dataset/OriginalDataset/MildDemented/mildDem274.jpg,MildDemented,MildDemented,0.059055049,0.0362974666,0.869611263,0.0350362509,1135
+Dataset/OriginalDataset/VeryMildDemented/30 (52).jpg,VeryMildDemented,MildDemented,0.119540848,0.173809275,0.678351402,0.0282985214,143
+Dataset/OriginalDataset/ModerateDemented/moderateDem39.jpg,ModerateDemented,ModerateDemented,0.0248550344,0.0234039333,0.0236828253,0.928058207,200
+Dataset/OriginalDataset/VeryMildDemented/verymildDem935.jpg,VeryMildDemented,NonDemented,0.707060039,0.249758974,0.0155139035,0.0276671182,762
+Dataset/OriginalDataset/NonDemented/nonDem2477.jpg,NonDemented,NonDemented,0.729044855,0.210060939,0.0262709875,0.0346232802,292
+Dataset/OriginalDataset/MildDemented/31 (22).jpg,MildDemented,VeryMildDemented,0.0101500582,0.636014044,0.320240766,0.0335950851,125
+Dataset/OriginalDataset/VeryMildDemented/verymildDem790.jpg,VeryMildDemented,VeryMildDemented,0.318421125,0.650503397,0.00975914393,0.0213163439,771
+Dataset/OriginalDataset/NonDemented/nonDem1330.jpg,NonDemented,NonDemented,0.950977385,0.0160747766,0.013944746,0.0190030951,780
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1770.jpg,VeryMildDemented,VeryMildDemented,0.0300265942,0.919958055,0.0258908626,0.0241245534,27
+Dataset/OriginalDataset/NonDemented/nonDem1856.jpg,NonDemented,NonDemented,0.833735764,0.136056766,0.0136463074,0.016561145,47
+Dataset/OriginalDataset/NonDemented/nonDem2426.jpg,NonDemented,NonDemented,0.923879147,0.0326567478,0.0153459134,0.0281182472,153
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1494.jpg,VeryMildDemented,VeryMildDemented,0.0164747331,0.921261787,0.0426443368,0.0196191538,14
+Dataset/OriginalDataset/ModerateDemented/moderateDem31.jpg,ModerateDemented,ModerateDemented,0.0295855645,0.0309793819,0.0237728376,0.915662229,200
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1608.jpg,VeryMildDemented,MildDemented,0.138852134,0.138740972,0.698515594,0.0238912683,192
+Dataset/OriginalDataset/NonDemented/nonDem1061.jpg,NonDemented,NonDemented,0.928532302,0.0165452044,0.0308347642,0.0240877625,406
+Dataset/OriginalDataset/NonDemented/nonDem1138.jpg,NonDemented,NonDemented,0.956163585,0.00796663109,0.0140649118,0.0218049008,586
+Dataset/OriginalDataset/NonDemented/nonDem306.jpg,NonDemented,NonDemented,0.937888801,0.021300314,0.0187780615,0.0220328551,72
+Dataset/OriginalDataset/VeryMildDemented/verymildDem274.jpg,VeryMildDemented,VeryMildDemented,0.122041576,0.791302979,0.0629685149,0.0236869138,671
+Dataset/OriginalDataset/NonDemented/nonDem1137.jpg,NonDemented,NonDemented,0.868086874,0.0845121443,0.0148199545,0.0325809605,348
+Dataset/OriginalDataset/NonDemented/28 (20).jpg,NonDemented,NonDemented,0.885605276,0.067434065,0.0188702773,0.0280904397,648
+Dataset/OriginalDataset/NonDemented/nonDem2295.jpg,NonDemented,NonDemented,0.946588695,0.0128227109,0.016991796,0.0235967766,319
+Dataset/OriginalDataset/NonDemented/29 (92).jpg,NonDemented,NonDemented,0.955137908,0.0183683317,0.0105416253,0.0159520768,787
+Dataset/OriginalDataset/NonDemented/nonDem1657.jpg,NonDemented,NonDemented,0.693832219,0.250201404,0.0206000619,0.0353663526,856
+Dataset/OriginalDataset/VeryMildDemented/verymildDem774.jpg,VeryMildDemented,VeryMildDemented,0.347890139,0.609295607,0.0137010934,0.0291132238,989
+Dataset/OriginalDataset/MildDemented/mildDem517.jpg,MildDemented,VeryMildDemented,0.122056372,0.74047333,0.113114811,0.024355432,125
+Dataset/OriginalDataset/VeryMildDemented/verymildDem60.jpg,VeryMildDemented,VeryMildDemented,0.0886197388,0.864324093,0.0278355088,0.0192206576,1653
+Dataset/OriginalDataset/NonDemented/nonDem1182.jpg,NonDemented,NonDemented,0.82924217,0.125247926,0.0138615146,0.0316483825,172
+Dataset/OriginalDataset/MildDemented/29 (23).jpg,MildDemented,NonDemented,0.522052228,0.280985028,0.160516515,0.0364462472,10
+Dataset/OriginalDataset/MildDemented/mildDem574.jpg,MildDemented,MildDemented,0.0353565477,0.0436193384,0.89970988,0.0213141646,10
+Dataset/OriginalDataset/NonDemented/nonDem1283.jpg,NonDemented,NonDemented,0.944923103,0.0126163727,0.0195538756,0.0229067132,101
+Dataset/OriginalDataset/NonDemented/nonDem510.jpg,NonDemented,NonDemented,0.953973949,0.0104931146,0.0133289462,0.0222039986,1598
+Dataset/OriginalDataset/NonDemented/nonDem2404.jpg,NonDemented,NonDemented,0.946218073,0.0138404043,0.0177324209,0.0222090334,481
+Dataset/OriginalDataset/MildDemented/mildDem685.jpg,MildDemented,VeryMildDemented,0.0669331774,0.626034081,0.283584595,0.0234481692,125
+Dataset/OriginalDataset/NonDemented/nonDem937.jpg,NonDemented,NonDemented,0.862025738,0.0930473432,0.0141745312,0.0307523906,348
+Dataset/OriginalDataset/NonDemented/nonDem1597.jpg,NonDemented,MildDemented,0.0144571075,0.0160332955,0.942920148,0.0265894476,349
+Dataset/OriginalDataset/VeryMildDemented/31 (12).jpg,VeryMildDemented,NonDemented,0.484182149,0.464845926,0.0258472785,0.02512463,92
+Dataset/OriginalDataset/NonDemented/nonDem2503.jpg,NonDemented,NonDemented,0.948478401,0.0109461965,0.0186921041,0.0218833443,481
+Dataset/OriginalDataset/NonDemented/nonDem2104.jpg,NonDemented,NonDemented,0.946111679,0.0139704049,0.0165474769,0.0233704653,481
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1564.jpg,VeryMildDemented,VeryMildDemented,0.0124304146,0.927602828,0.0398438685,0.0201228727,14
+Dataset/OriginalDataset/MildDemented/mildDem179.jpg,MildDemented,MildDemented,0.0100710383,0.0513835661,0.914062977,0.0244824141,1015
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1145.jpg,VeryMildDemented,NonDemented,0.871221721,0.0745505095,0.0272399578,0.0269878209,762
+Dataset/OriginalDataset/NonDemented/nonDem522.jpg,NonDemented,MildDemented,0.07086391,0.0256113764,0.881080866,0.0224439111,1662
+Dataset/OriginalDataset/NonDemented/nonDem382.jpg,NonDemented,NonDemented,0.792931497,0.159624085,0.0150617957,0.0323826559,172
+Dataset/OriginalDataset/NonDemented/nonDem883.jpg,NonDemented,NonDemented,0.954763353,0.0109059168,0.0141776018,0.0201531351,101
+Dataset/OriginalDataset/NonDemented/nonDem809.jpg,NonDemented,NonDemented,0.885270536,0.0671998188,0.0155437915,0.0319858864,862
+Dataset/OriginalDataset/NonDemented/28 (29).jpg,NonDemented,NonDemented,0.419468075,0.379987091,0.169126213,0.0314186253,14
+Dataset/OriginalDataset/NonDemented/nonDem997.jpg,NonDemented,NonDemented,0.789353788,0.0616099872,0.128745347,0.020290941,349
+Dataset/OriginalDataset/NonDemented/nonDem1907.jpg,NonDemented,NonDemented,0.946835339,0.0154275373,0.0149373114,0.0227996875,435
+Dataset/OriginalDataset/NonDemented/nonDem567.jpg,NonDemented,NonDemented,0.935049713,0.0210180879,0.0196017027,0.0243304595,1030
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1630.jpg,VeryMildDemented,VeryMildDemented,0.238603041,0.656711161,0.0863449275,0.0183408987,27
+Dataset/OriginalDataset/VeryMildDemented/31 (52).jpg,VeryMildDemented,MildDemented,0.0924213529,0.386547834,0.495293528,0.0257372949,143
+Dataset/OriginalDataset/NonDemented/nonDem909.jpg,NonDemented,NonDemented,0.868882477,0.0830531344,0.0152226007,0.0328416713,862
+Dataset/OriginalDataset/NonDemented/nonDem709.jpg,NonDemented,NonDemented,0.67561388,0.269036382,0.0170862991,0.0382634513,862
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1040.jpg,VeryMildDemented,VeryMildDemented,0.0307157412,0.93390131,0.00925066322,0.0261322726,451
+Dataset/OriginalDataset/NonDemented/29 (9).jpg,NonDemented,NonDemented,0.947867334,0.0125261275,0.0188331287,0.0207733531,638
+Dataset/OriginalDataset/VeryMildDemented/verymildDem511.jpg,VeryMildDemented,VeryMildDemented,0.0297610704,0.94436878,0.00900309999,0.0168670192,731
+Dataset/OriginalDataset/MildDemented/mildDem2.jpg,MildDemented,MildDemented,0.105913438,0.0347092934,0.830512047,0.0288651939,544
+Dataset/OriginalDataset/NonDemented/nonDem581.jpg,NonDemented,NonDemented,0.843504131,0.101720802,0.0189562496,0.0358187892,1179
+Dataset/OriginalDataset/NonDemented/nonDem316.jpg,NonDemented,NonDemented,0.916857779,0.0455320328,0.0215243772,0.0160858557,1673
+Dataset/OriginalDataset/NonDemented/30 (58).jpg,NonDemented,NonDemented,0.930590451,0.0327577032,0.0154503314,0.0212015118,143
+Dataset/OriginalDataset/NonDemented/nonDem1083.jpg,NonDemented,NonDemented,0.949893773,0.012129128,0.0158534031,0.0221236944,101
+Dataset/OriginalDataset/NonDemented/nonDem1087.jpg,NonDemented,VeryMildDemented,0.155704603,0.796199977,0.0278058592,0.0202895757,432
+Dataset/OriginalDataset/VeryMildDemented/27 (9).jpg,VeryMildDemented,MildDemented,0.0390045047,0.129520357,0.810389042,0.0210861582,192
+Dataset/OriginalDataset/ModerateDemented/moderateDem25.jpg,ModerateDemented,ModerateDemented,0.04196015,0.0331522711,0.0240576118,0.900829971,200
+Dataset/OriginalDataset/MildDemented/mildDem38.jpg,MildDemented,MildDemented,0.0211741179,0.0235662535,0.934902608,0.0203569811,911
+Dataset/OriginalDataset/NonDemented/27 (9).jpg,NonDemented,NonDemented,0.944320202,0.015820222,0.0180639345,0.0217956807,638
+Dataset/OriginalDataset/NonDemented/28 (89).jpg,NonDemented,NonDemented,0.869255483,0.108948894,0.00605824916,0.0157374088,15
+Dataset/OriginalDataset/MildDemented/mildDem283.jpg,MildDemented,MildDemented,0.0185987987,0.018434165,0.93914777,0.0238192976,115
+Dataset/OriginalDataset/NonDemented/nonDem1995.jpg,NonDemented,NonDemented,0.941689968,0.0157974605,0.0176026504,0.0249098595,319
+Dataset/OriginalDataset/MildDemented/mildDem554.jpg,MildDemented,MildDemented,0.054660514,0.0320701711,0.886050045,0.0272192564,381
+Dataset/OriginalDataset/MildDemented/mildDem423.jpg,MildDemented,MildDemented,0.0294668134,0.0274673868,0.918236017,0.0248297527,115
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1618.jpg,VeryMildDemented,VeryMildDemented,0.168953076,0.78936547,0.0238521714,0.0178292599,1065
+Dataset/OriginalDataset/VeryMildDemented/26 (52).jpg,VeryMildDemented,VeryMildDemented,0.139897749,0.467175215,0.368505746,0.0244212672,143
+Dataset/OriginalDataset/NonDemented/nonDem2526.jpg,NonDemented,NonDemented,0.94325,0.0172143895,0.0167065002,0.0228291284,481
+Dataset/OriginalDataset/VeryMildDemented/verymildDem361.jpg,VeryMildDemented,VeryMildDemented,0.109715872,0.85929966,0.00905683171,0.0219276529,668
+Dataset/OriginalDataset/NonDemented/31 (55).jpg,NonDemented,VeryMildDemented,0.263868749,0.645116866,0.0653919354,0.0256224368,1530
+Dataset/OriginalDataset/VeryMildDemented/29 (9).jpg,VeryMildDemented,MildDemented,0.0120688947,0.099513866,0.871574581,0.0168426614,192
+Dataset/OriginalDataset/VeryMildDemented/verymildDem624.jpg,VeryMildDemented,VeryMildDemented,0.0285250191,0.935351908,0.0137409717,0.0223821234,671
+Dataset/OriginalDataset/NonDemented/nonDem374.jpg,NonDemented,NonDemented,0.9403193,0.0193739906,0.017174257,0.0231325384,1353
+Dataset/OriginalDataset/VeryMildDemented/verymildDem408.jpg,VeryMildDemented,NonDemented,0.924517632,0.032462094,0.0179337151,0.0250866059,1690
+Dataset/OriginalDataset/VeryMildDemented/verymildDem447.jpg,VeryMildDemented,VeryMildDemented,0.0409028493,0.914160967,0.0259652343,0.0189709999,850
+Dataset/OriginalDataset/NonDemented/nonDem1997.jpg,NonDemented,NonDemented,0.898055971,0.0158533547,0.0684802011,0.0176105145,349
+Dataset/OriginalDataset/VeryMildDemented/30 (29).jpg,VeryMildDemented,VeryMildDemented,0.0411787517,0.907826364,0.0315741971,0.0194207821,27
+Dataset/OriginalDataset/MildDemented/27 (24).jpg,MildDemented,VeryMildDemented,0.0459828489,0.873446882,0.0562814064,0.0242888182,789
+Dataset/OriginalDataset/NonDemented/nonDem1800.jpg,NonDemented,NonDemented,0.917276859,0.0402929895,0.0188819077,0.0235481989,156
+Dataset/OriginalDataset/VeryMildDemented/32 (62).jpg,VeryMildDemented,VeryMildDemented,0.0675581321,0.869599402,0.0293407533,0.0335016251,571
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1328.jpg,VeryMildDemented,NonDemented,0.713839531,0.0565581471,0.196750283,0.0328520425,192
+Dataset/OriginalDataset/VeryMildDemented/verymildDem729.jpg,VeryMildDemented,VeryMildDemented,0.175414726,0.652705133,0.149333552,0.0225466099,1697
+Dataset/OriginalDataset/VeryMildDemented/31 (17).jpg,VeryMildDemented,VeryMildDemented,0.0112593817,0.957881272,0.00935686287,0.0215024818,412
+Dataset/OriginalDataset/VeryMildDemented/27 (22).jpg,VeryMildDemented,VeryMildDemented,0.0810602233,0.860026121,0.0326635502,0.0262501016,355
+Dataset/OriginalDataset/NonDemented/nonDem368.jpg,NonDemented,VeryMildDemented,0.179142252,0.757876217,0.037996877,0.0249846261,1553
+Dataset/OriginalDataset/NonDemented/nonDem526.jpg,NonDemented,NonDemented,0.89977026,0.0648211241,0.0108071594,0.0246014167,1701
+Dataset/OriginalDataset/VeryMildDemented/verymildDem151.jpg,VeryMildDemented,VeryMildDemented,0.0294637084,0.944850385,0.00654355763,0.0191424135,1702
+Dataset/OriginalDataset/VeryMildDemented/verymildDem208.jpg,VeryMildDemented,VeryMildDemented,0.0493933447,0.917669475,0.0152652375,0.0176719669,1703
+Dataset/OriginalDataset/MildDemented/mildDem302.jpg,MildDemented,MildDemented,0.0641743466,0.0401759297,0.863642931,0.032006789,1135
+Dataset/OriginalDataset/NonDemented/nonDem957.jpg,NonDemented,NonDemented,0.726565361,0.224139154,0.0182753149,0.031020185,598
+Dataset/OriginalDataset/NonDemented/nonDem690.jpg,NonDemented,NonDemented,0.95031929,0.0151507491,0.0127421925,0.0217878073,760
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1310.jpg,VeryMildDemented,NonDemented,0.923107684,0.0379662775,0.0148226572,0.0241034012,343
+Dataset/OriginalDataset/NonDemented/nonDem1238.jpg,NonDemented,NonDemented,0.953633964,0.00819845404,0.0156180514,0.0225495175,586
+Dataset/OriginalDataset/NonDemented/nonDem1009.jpg,NonDemented,NonDemented,0.925739467,0.0344614387,0.0139113963,0.0258877072,1709
+Dataset/OriginalDataset/MildDemented/mildDem659.jpg,MildDemented,VeryMildDemented,0.0351468362,0.887277305,0.0555918217,0.0219840538,789
+Dataset/OriginalDataset/MildDemented/mildDem0.jpg,MildDemented,MildDemented,0.0173095502,0.0207800437,0.932790756,0.0291196797,1088
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1791.jpg,VeryMildDemented,MildDemented,0.148636907,0.221964791,0.603297591,0.0261007342,192
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1477.jpg,VeryMildDemented,VeryMildDemented,0.00630872697,0.942057669,0.025049435,0.0265841261,412
+Dataset/OriginalDataset/VeryMildDemented/verymildDem480.jpg,VeryMildDemented,VeryMildDemented,0.097889863,0.821317255,0.0594891123,0.0213038158,1473
+Dataset/OriginalDataset/NonDemented/nonDem2482.jpg,NonDemented,NonDemented,0.932810605,0.0172070544,0.0258888211,0.0240935404,1213
+Dataset/OriginalDataset/NonDemented/nonDem1483.jpg,NonDemented,NonDemented,0.950608253,0.00955984648,0.0184303317,0.0214015692,101
+Dataset/OriginalDataset/VeryMildDemented/verymildDem1354.jpg,VeryMildDemented,VeryMildDemented,0.0151485419,0.932373941,0.0309175272,0.0215600822,14
+Dataset/OriginalDataset/VeryMildDemented/verymildDem581.jpg,VeryMildDemented,VeryMildDemented,0.0302879754,0.919566333,0.0293643568,0.020781355,731
+Dataset/OriginalDataset/NonDemented/31 (33).jpg,NonDemented,NonDemented,0.823383033,0.134096548,0.0175371971,0.0249832328,153
+Dataset/OriginalDataset/NonDemented/nonDem282.jpg,NonDemented,NonDemented,0.640865743,0.309341401,0.0177915785,0.0320012867,172
+Dataset/OriginalDataset/MildDemented/mildDem638.jpg,MildDemented,MildDemented,0.161610916,0.0212162882,0.783852816,0.0333199315,381
+Dataset/OriginalDataset/VeryMildDemented/verymildDem37.jpg,VeryMildDemented,VeryMildDemented,0.0148423379,0.949611127,0.0160353277,0.0195112396,1719
+Dataset/OriginalDataset/VeryMildDemented/verymildDem802.jpg,VeryMildDemented,VeryMildDemented,0.00918961223,0.950704753,0.0161766354,0.023928998,1345
