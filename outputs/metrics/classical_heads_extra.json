@@ -1,6 +1,6 @@
 [
   {
-    "embedding": "Frozen ImageNet ResNet-18 audit embeddings",
+    "embedding": "EXTRA | Frozen ImageNet ResNet-18 audit embeddings",
     "head": "Logistic regression",
     "protocol": "5-fold StratifiedGroupKFold on all originals",
     "n": 6400,
@@ -10,7 +10,7 @@
     "moderate_recall": 0.21875
   },
   {
-    "embedding": "Frozen ImageNet ResNet-18 audit embeddings",
+    "embedding": "EXTRA | Frozen ImageNet ResNet-18 audit embeddings",
     "head": "SVM",
     "protocol": "5-fold StratifiedGroupKFold on all originals",
     "n": 6400,
@@ -20,7 +20,7 @@
     "moderate_recall": 0.125
   },
   {
-    "embedding": "Frozen ImageNet ResNet-18 audit embeddings",
+    "embedding": "EXTRA | Frozen ImageNet ResNet-18 audit embeddings",
     "head": "HistGradientBoosting",
     "protocol": "5-fold StratifiedGroupKFold on all originals",
     "n": 6400,
@@ -30,7 +30,7 @@
     "moderate_recall": 0.0
   },
   {
-    "embedding": "Fine-tuned model1 pooled branch features",
+    "embedding": "EXTRA | Fine-tuned model1 pooled branch features",
     "head": "Logistic regression",
     "protocol": "fixed group-isolated split",
     "split": "train",
@@ -41,7 +41,7 @@
     "moderate_recall": 1.0
   },
   {
-    "embedding": "Fine-tuned model1 pooled branch features",
+    "embedding": "EXTRA | Fine-tuned model1 pooled branch features",
     "head": "Logistic regression",
     "protocol": "fixed group-isolated split",
     "split": "val",
@@ -52,7 +52,7 @@
     "moderate_recall": 1.0
   },
   {
-    "embedding": "Fine-tuned model1 pooled branch features",
+    "embedding": "EXTRA | Fine-tuned model1 pooled branch features",
     "head": "Logistic regression",
     "protocol": "fixed group-isolated split",
     "split": "test",
@@ -63,7 +63,7 @@
     "moderate_recall": 1.0
   },
   {
-    "embedding": "Fine-tuned model1 pooled branch features",
+    "embedding": "EXTRA | Fine-tuned model1 pooled branch features",
     "head": "SVM",
     "protocol": "fixed group-isolated split",
     "split": "train",
@@ -74,7 +74,7 @@
     "moderate_recall": 1.0
   },
   {
-    "embedding": "Fine-tuned model1 pooled branch features",
+    "embedding": "EXTRA | Fine-tuned model1 pooled branch features",
     "head": "SVM",
     "protocol": "fixed group-isolated split",
     "split": "val",
@@ -85,7 +85,7 @@
     "moderate_recall": 0.9166666666666666
   },
   {
-    "embedding": "Fine-tuned model1 pooled branch features",
+    "embedding": "EXTRA | Fine-tuned model1 pooled branch features",
     "head": "SVM",
     "protocol": "fixed group-isolated split",
     "split": "test",
@@ -96,7 +96,7 @@
     "moderate_recall": 1.0
   },
   {
-    "embedding": "Fine-tuned model1 pooled branch features",
+    "embedding": "EXTRA | Fine-tuned model1 pooled branch features",
     "head": "HistGradientBoosting",
     "protocol": "fixed group-isolated split",
     "split": "train",
@@ -107,7 +107,7 @@
     "moderate_recall": 1.0
   },
   {
-    "embedding": "Fine-tuned model1 pooled branch features",
+    "embedding": "EXTRA | Fine-tuned model1 pooled branch features",
     "head": "HistGradientBoosting",
     "protocol": "fixed group-isolated split",
     "split": "val",
@@ -118,7 +118,7 @@
     "moderate_recall": 1.0
   },
   {
-    "embedding": "Fine-tuned model1 pooled branch features",
+    "embedding": "EXTRA | Fine-tuned model1 pooled branch features",
     "head": "HistGradientBoosting",
     "protocol": "fixed group-isolated split",
     "split": "test",
@@ -129,7 +129,7 @@
     "moderate_recall": 1.0
   },
   {
-    "embedding": "Fine-tuned model2 pooled branch features",
+    "embedding": "EXTRA | Fine-tuned model2 pooled branch features",
     "head": "Logistic regression",
     "protocol": "fixed group-isolated split",
     "split": "train",
@@ -140,7 +140,7 @@
     "moderate_recall": 1.0
   },
   {
-    "embedding": "Fine-tuned model2 pooled branch features",
+    "embedding": "EXTRA | Fine-tuned model2 pooled branch features",
     "head": "Logistic regression",
     "protocol": "fixed group-isolated split",
     "split": "val",
@@ -151,7 +151,7 @@
     "moderate_recall": 1.0
   },
   {
-    "embedding": "Fine-tuned model2 pooled branch features",
+    "embedding": "EXTRA | Fine-tuned model2 pooled branch features",
     "head": "Logistic regression",
     "protocol": "fixed group-isolated split",
     "split": "test",
@@ -162,7 +162,7 @@
     "moderate_recall": 1.0
   },
   {
-    "embedding": "Fine-tuned model2 pooled branch features",
+    "embedding": "EXTRA | Fine-tuned model2 pooled branch features",
     "head": "SVM",
     "protocol": "fixed group-isolated split",
     "split": "train",
@@ -173,7 +173,7 @@
     "moderate_recall": 1.0
   },
   {
-    "embedding": "Fine-tuned model2 pooled branch features",
+    "embedding": "EXTRA | Fine-tuned model2 pooled branch features",
     "head": "SVM",
     "protocol": "fixed group-isolated split",
     "split": "val",
@@ -184,7 +184,7 @@
     "moderate_recall": 0.3333333333333333
   },
   {
-    "embedding": "Fine-tuned model2 pooled branch features",
+    "embedding": "EXTRA | Fine-tuned model2 pooled branch features",
     "head": "SVM",
     "protocol": "fixed group-isolated split",
     "split": "test",
@@ -195,7 +195,7 @@
     "moderate_recall": 0.5
   },
   {
-    "embedding": "Fine-tuned model2 pooled branch features",
+    "embedding": "EXTRA | Fine-tuned model2 pooled branch features",
     "head": "HistGradientBoosting",
     "protocol": "fixed group-isolated split",
     "split": "train",
@@ -206,7 +206,7 @@
     "moderate_recall": 1.0
   },
   {
-    "embedding": "Fine-tuned model2 pooled branch features",
+    "embedding": "EXTRA | Fine-tuned model2 pooled branch features",
     "head": "HistGradientBoosting",
     "protocol": "fixed group-isolated split",
     "split": "val",
@@ -217,7 +217,7 @@
     "moderate_recall": 0.75
   },
   {
-    "embedding": "Fine-tuned model2 pooled branch features",
+    "embedding": "EXTRA | Fine-tuned model2 pooled branch features",
     "head": "HistGradientBoosting",
     "protocol": "fixed group-isolated split",
     "split": "test",

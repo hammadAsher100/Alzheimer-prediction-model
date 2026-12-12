@@ -70,7 +70,7 @@ def main():
         for tr,va in cv.split(x,y,groups):
             fit=heads()[name]
             fit.fit(x[tr],y[tr]); pred[va]=fit.predict(x[va])
-        results.append({"embedding":"Frozen ImageNet ResNet-18 audit embeddings","head":name,"protocol":"5-fold StratifiedGroupKFold on all originals","n":len(y),**score(y,pred)})
+        results.append({"embedding":"EXTRA | Frozen ImageNet ResNet-18 audit embeddings","head":name,"protocol":"5-fold StratifiedGroupKFold on all originals","n":len(y),**score(y,pred)})
     outdir=config.OUTPUT_DIR/"metrics"
     outdir.mkdir(parents=True,exist_ok=True)
     def save_current():
@@ -86,7 +86,7 @@ def main():
             est=heads()[name]; est.fit(feats["train"],ys["train"])
             for split in ("train","val","test"):
                 pred=est.predict(feats[split])
-                results.append({"embedding":f"Fine-tuned {key} pooled branch features","head":name,"protocol":"fixed group-isolated split","split":split,"n":len(pred),**score(ys[split],pred)})
+                results.append({"embedding":f"EXTRA | Fine-tuned {key} pooled branch features","head":name,"protocol":"fixed group-isolated split","split":split,"n":len(pred),**score(ys[split],pred)})
     save_current()
     for r in results: print(r)
 
