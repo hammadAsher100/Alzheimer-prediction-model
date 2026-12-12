@@ -6,12 +6,11 @@ import argparse
 import csv
 import shutil
 from collections import defaultdict
-from pathlib import Path
 
 import numpy as np
 
 import config
-from common.preprocess import load_pil_grayscale_rgb, resize_uint8_hwc
+from common.preprocess import image_size_tag, load_pil_grayscale_rgb, parse_image_size, resize_uint8_hwc
 from common.utils import (
     assert_original_dataset_only,
     ensure_dirs,
@@ -19,7 +18,6 @@ from common.utils import (
     seed_everything,
     setup_logger,
 )
-
 
 DEMO_PREFIX = {
     "NonDemented": "non",
@@ -31,7 +29,12 @@ DEMO_PREFIX = {
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Cache resized uint8 .npy images per split.")
-    parser.add_argument("--image-size", type=int, default=config.IMAGE_SIZE, help="Target square size (e.g. 128 or 160).")
+    parser.add_argument(
+        "--image-size",
+        type=str,
+        default=str(config.IMAGE_SIZE),
+        help="Target size: e.g. '128', '160', or '208x176' (HxW).",
+    )
     parser.add_argument("--smoke", action="store_true", help="Cache at most 16 images per split.")
     return parser.parse_args()
 
@@ -51,27 +54,28 @@ def main() -> int:
             assert_original_dataset_only(config.PROJECT_ROOT / row["filepath"])
             by_split[row["split"]].append(row)
 
-    img_size = args.image_size
-    cache_meta = {"image_size": img_size, "smoke": args.smoke, "splits": {}}
+    h, w = parse_image_size(args.image_size)
+    tag = image_size_tag((h, w))
+    cache_meta = {"image_size": [h, w], "tag": tag, "smoke": args.smoke, "splits": {}}
 
     for sp in ("train", "val", "test"):
         rows = by_split[sp]
         if args.smoke:
             rows = rows[:16]
         n = len(rows)
-        arr = np.zeros((n, 3, img_size, img_size), dtype=np.uint8)
+        arr = np.zeros((n, 3, h, w), dtype=np.uint8)
         labels = np.zeros((n,), dtype=np.int64)
 
         for idx, r in enumerate(rows):
             src_path = config.PROJECT_ROOT / r["filepath"]
             pil_img = load_pil_grayscale_rgb(src_path)
-            hwc = resize_uint8_hwc(pil_img, image_size=img_size)
+            hwc = resize_uint8_hwc(pil_img, image_size=(h, w))
             arr[idx] = np.transpose(hwc, (2, 0, 1))
             labels[idx] = int(r["class_idx"])
 
         suffix = "_smoke" if args.smoke else ""
-        img_out = config.CACHE_DIR / f"{sp}_images_{img_size}{suffix}.npy"
-        lbl_out = config.CACHE_DIR / f"{sp}_labels_{img_size}{suffix}.npy"
+        img_out = config.CACHE_DIR / f"{sp}_images_{tag}{suffix}.npy"
+        lbl_out = config.CACHE_DIR / f"{sp}_labels_{tag}{suffix}.npy"
         np.save(img_out, arr)
         np.save(lbl_out, labels)
 
@@ -86,9 +90,8 @@ def main() -> int:
         }
 
     if not args.smoke:
-        save_json(cache_meta, config.CACHE_DIR / f"cache_meta_{img_size}.json")
+        save_json(cache_meta, config.CACHE_DIR / f"cache_meta_{tag}.json")
 
-        # Export 2 clean test samples per class to demo_images/
         test_by_cls: dict[str, list[dict]] = defaultdict(list)
         for r in by_split["test"]:
             test_by_cls[r["label"]].append(r)

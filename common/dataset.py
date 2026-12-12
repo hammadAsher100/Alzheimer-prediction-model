@@ -10,6 +10,7 @@ import torch
 from torch.utils.data import DataLoader, Dataset, Subset, WeightedRandomSampler
 
 import config
+from common.preprocess import ImageSizeType, image_size_tag, parse_image_size
 
 
 class CachedMRIDataset(Dataset):
@@ -18,21 +19,22 @@ class CachedMRIDataset(Dataset):
     def __init__(
         self,
         split: str,
-        image_size: int = config.IMAGE_SIZE,
+        image_size: ImageSizeType = config.IMAGE_SIZE,
         smoke: bool = False,
         cache_dir: Path = config.CACHE_DIR,
     ) -> None:
+        tag = image_size_tag(image_size)
         suffix = "_smoke" if smoke else ""
-        img_path = cache_dir / f"{split}_images_{image_size}{suffix}.npy"
-        lbl_path = cache_dir / f"{split}_labels_{image_size}{suffix}.npy"
+        img_path = cache_dir / f"{split}_images_{tag}{suffix}.npy"
+        lbl_path = cache_dir / f"{split}_labels_{tag}{suffix}.npy"
         if not img_path.exists() or not lbl_path.exists():
             raise FileNotFoundError(
-                f"Missing cache files {img_path} / {lbl_path}. Run cache_dataset.py first."
+                f"Missing cache files {img_path} / {lbl_path}. Run cache_dataset.py --image-size {tag} first."
             )
         self.images = np.load(img_path)  # (N, 3, H, W) uint8
         self.labels = np.load(lbl_path)  # (N,) int64
         self.split = split
-        self.image_size = image_size
+        self.image_size = parse_image_size(image_size)
 
     def __len__(self) -> int:
         return int(len(self.labels))

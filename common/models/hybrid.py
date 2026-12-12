@@ -38,6 +38,7 @@ class HybridConvNeXtResNet(nn.Module):
         self,
         num_classes: int = 4,
         convnext_variant: str = "femto",
+        branch_b_name: str = "resnet18",
         drop_path_rate: float = 0.1,
         dropout: float = 0.3,
         proj_channels: int = 256,
@@ -46,6 +47,7 @@ class HybridConvNeXtResNet(nn.Module):
     ) -> None:
         super().__init__()
         self.num_classes = num_classes
+        self.branch_b_name = branch_b_name
         self.use_aux_heads = use_aux_heads
 
         self.branch_a: ConvNeXtV2 = build_convnextv2(
@@ -54,10 +56,19 @@ class HybridConvNeXtResNet(nn.Module):
             drop_path_rate=drop_path_rate,
             pretrained=pretrained_branches,
         )
-        self.branch_b = ResNet18Classifier(
-            num_classes=num_classes,
-            pretrained=pretrained_branches,
-        )
+        if branch_b_name == "resnet18":
+            self.branch_b = ResNet18Classifier(
+                num_classes=num_classes,
+                pretrained=pretrained_branches,
+            )
+        else:
+            from common.models.radimagenet import build_radimagenet_branch
+
+            self.branch_b = build_radimagenet_branch(
+                arch=branch_b_name,
+                num_classes=num_classes,
+                pretrained=pretrained_branches,
+            )
 
         ch_a = self.branch_a.num_features  # 384 for Femto
         ch_b = self.branch_b.num_features  # 512 for ResNet-18
@@ -138,6 +149,7 @@ class HybridConvNeXtResNet(nn.Module):
 def build_hybrid(
     num_classes: int = 4,
     convnext_variant: str = "femto",
+    branch_b_name: str = "resnet18",
     drop_path_rate: float = 0.1,
     dropout: float = 0.3,
     use_aux_heads: bool = True,
@@ -147,6 +159,7 @@ def build_hybrid(
     model = HybridConvNeXtResNet(
         num_classes=num_classes,
         convnext_variant=convnext_variant,
+        branch_b_name=branch_b_name,
         drop_path_rate=drop_path_rate,
         dropout=dropout,
         use_aux_heads=use_aux_heads,
