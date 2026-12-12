@@ -23,8 +23,9 @@ def make_warmup_cosine_scheduler(
     optimizer: torch.optim.Optimizer,
     total_steps: int,
     warmup_steps: int = 0,
+    min_lr_ratio: float = 0.01,
 ) -> torch.optim.lr_scheduler.LambdaLR:
-    """Per-step linear warmup followed by cosine decay down to 1% of initial LR."""
+    """Per-step linear warmup followed by cosine decay down to min_lr_ratio of initial LR."""
     warmup = min(warmup_steps, max(0, total_steps - 1))
 
     def lr_lambda(step_idx: int) -> float:
@@ -33,7 +34,7 @@ def make_warmup_cosine_scheduler(
         denom = max(1, total_steps - warmup)
         progress = float(step_idx - warmup) / float(denom)
         progress = min(max(progress, 0.0), 1.0)
-        return 0.01 + 0.99 * 0.5 * (1.0 + math.cos(math.pi * progress))
+        return min_lr_ratio + (1.0 - min_lr_ratio) * 0.5 * (1.0 + math.cos(math.pi * progress))
 
     return torch.optim.lr_scheduler.LambdaLR(optimizer, lr_lambda)
 
@@ -100,6 +101,8 @@ def train_model(
     logger,
     image_size: int = config.IMAGE_SIZE,
     resume: bool = False,
+    continue_from_ckpt: Path | None = None,
+    min_best_val_f1: float | None = None,
     patience: int = config.EARLY_STOP_PATIENCE,
     grad_clip_norm: float = config.GRAD_CLIP_NORM,
     augmentor: BatchedTrainAugment | None = None,
@@ -112,7 +115,8 @@ def train_model(
         augmentor = BatchedTrainAugment().to(device)
 
     start_epoch = 1
-    best_val_f1 = -1.0
+    end_epoch = epochs
+    best_val_f1 = -1.0 if min_best_val_f1 is None else float(min_best_val_f1)
     best_epoch = 0
     epochs_no_improve = 0
     history: list[dict[str, Any]] = []
@@ -124,21 +128,46 @@ def train_model(
         if scheduler is not None and ckpt.get("scheduler_state_dict") is not None:
             scheduler.load_state_dict(ckpt["scheduler_state_dict"])
         start_epoch = int(ckpt["epoch"]) + 1
-        best_val_f1 = float(ckpt.get("best_val_macro_f1", -1.0))
+        best_val_f1 = max(best_val_f1, float(ckpt.get("best_val_macro_f1", -1.0)))
         best_epoch = int(ckpt.get("best_epoch", 0))
         epochs_no_improve = int(ckpt.get("epochs_no_improve", 0))
         history = list(ckpt.get("history", []))
+        if continue_from_ckpt is not None:
+            # Continuing from an earlier run with a fresh schedule length = `epochs`
+            base_ep = int(load_checkpoint(continue_from_ckpt, map_location="cpu").get("epoch", 0))
+            end_epoch = base_ep + epochs
         logger.info(
-            "Resumed from %s at epoch %d (best_val_macro_f1=%.5f at epoch %d).",
+            "Resumed from %s at epoch %d/%d (best_val_macro_f1=%.5f at epoch %d).",
             last_ckpt_path.name,
             start_epoch,
+            end_epoch,
             best_val_f1,
             best_epoch,
+        )
+    elif continue_from_ckpt is not None:
+        ckpt = load_checkpoint(continue_from_ckpt, map_location=device)
+        model.load_state_dict(ckpt["model_state_dict"], strict=True)
+        base_epoch = int(ckpt["epoch"])
+        start_epoch = base_epoch + 1
+        end_epoch = base_epoch + epochs
+        best_val_f1 = max(best_val_f1, float(ckpt.get("best_val_macro_f1", -1.0)))
+        best_epoch = int(ckpt.get("best_epoch", base_epoch))
+        epochs_no_improve = 0
+        history = list(ckpt.get("history", []))
+        logger.info(
+            "Continuing from %s (epoch %d) for %d more epochs (%d..%d) with fresh optimizer/schedule; "
+            "will only replace best checkpoint if val_macro_f1 > %.5f.",
+            continue_from_ckpt.name,
+            base_epoch,
+            epochs,
+            start_epoch,
+            end_epoch,
+            best_val_f1,
         )
 
     epoch_times: list[float] = []
 
-    for epoch in range(start_epoch, epochs + 1):
+    for epoch in range(start_epoch, end_epoch + 1):
         t0 = time.perf_counter()
         model.train()
         if on_epoch_start is not None:
@@ -229,7 +258,7 @@ def train_model(
             "Epoch %02d/%02d | %.1fs | tr_loss=%.4f tr_acc=%.3f | val_loss=%.4f val_f1=%.4f "
             "val_bal=%.4f mod_rec=%.3f%s",
             epoch,
-            epochs,
+            end_epoch,
             dt,
             train_loss,
             train_acc,

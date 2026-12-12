@@ -26,6 +26,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--imbalance", choices=["plain", "class_weight", "sampler"], default=config.IMBALANCE_STRATEGY)
     parser.add_argument("--epochs", type=int, default=None)
     parser.add_argument("--lr", type=float, default=None)
+    parser.add_argument("--min-lr", type=float, default=1e-6)
+    parser.add_argument("--warmup-epochs", type=float, default=None)
+    parser.add_argument("--continue-from", type=Path, default=None, help="Continue training from checkpoint with fresh schedule.")
+    parser.add_argument("--min-best-f1", type=float, default=None, help="Only overwrite best checkpoint above this val macro-F1.")
     parser.add_argument("--batch-size", type=int, default=config.BATCH_SIZE)
     parser.add_argument("--image-size", type=int, default=config.IMAGE_SIZE)
     parser.add_argument("--patience", type=int, default=config.EARLY_STOP_PATIENCE)
@@ -281,11 +285,14 @@ def main() -> int:
         pretrained_tag=config.CONVNEXT_PRETRAINED_TAG,
     ).to(device)
 
+    warmup_epochs = args.warmup_epochs if args.warmup_epochs is not None else float(min(config.WARMUP_EPOCHS, max(0, epochs - 1)))
+    min_lr_ratio = max(1e-4, min(1.0, args.min_lr / lr))
     optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=config.WEIGHT_DECAY)
     scheduler = make_warmup_cosine_scheduler(
         optimizer,
         total_steps=epochs * len(train_loader),
-        warmup_steps=min(config.WARMUP_EPOCHS, max(0, epochs - 1)) * len(train_loader),
+        warmup_steps=int(round(warmup_epochs * len(train_loader))),
+        min_lr_ratio=min_lr_ratio,
     )
 
     if args.smoke:
@@ -330,6 +337,8 @@ def main() -> int:
         logger=logger,
         image_size=args.image_size,
         resume=args.resume,
+        continue_from_ckpt=args.continue_from,
+        min_best_val_f1=args.min_best_f1,
         patience=0 if args.smoke else args.patience,
         title=f"Model 1 (ConvNeXt V2-Femto, {args.mode})",
     )

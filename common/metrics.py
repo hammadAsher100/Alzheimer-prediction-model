@@ -200,7 +200,7 @@ def plot_training_curves(history: list[dict[str, Any]], title: str, out_path: Pa
     axes[0].plot(epochs, va_loss, marker="s", label="Val Loss", color="#f58518")
     axes[0].set_xlabel("Epoch")
     axes[0].set_ylabel("Cross-Entropy Loss")
-    axes[0].set_title(f"{title}: Loss")
+    axes[0].set_title("Loss")
     axes[0].legend()
     axes[0].grid(alpha=0.25)
 
@@ -209,11 +209,12 @@ def plot_training_curves(history: list[dict[str, Any]], title: str, out_path: Pa
     axes[1].set_xlabel("Epoch")
     axes[1].set_ylabel("Score")
     axes[1].set_ylim(0.0, 1.0)
-    axes[1].set_title(f"{title}: Validation Macro-F1 & Balanced Acc")
+    axes[1].set_title("Validation Macro-F1 & Balanced Acc")
     axes[1].legend()
     axes[1].grid(alpha=0.25)
 
-    fig.tight_layout()
+    fig.suptitle(title, fontsize=11)
+    fig.tight_layout(rect=[0, 0, 1, 0.94])
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path)
     plt.close(fig)
