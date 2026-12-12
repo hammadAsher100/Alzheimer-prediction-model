@@ -1,0 +1,22 @@
+accuracy,balanced_accuracy,embedding,head,macro_f1,moderate_recall,n,protocol,split
+0.56703125,0.4607589285714285,Frozen ImageNet ResNet-18 audit embeddings,Logistic regression,0.4666361067476644,0.21875,6400,5-fold StratifiedGroupKFold on all originals,
+0.62296875,0.4831026785714285,Frozen ImageNet ResNet-18 audit embeddings,SVM,0.49778504353899894,0.125,6400,5-fold StratifiedGroupKFold on all originals,
+0.6034375,0.3796316964285715,Frozen ImageNet ResNet-18 audit embeddings,HistGradientBoosting,0.38366986917892876,0.0,6400,5-fold StratifiedGroupKFold on all originals,
+0.9862144420131291,0.9921255741469817,Fine-tuned model1 pooled branch features,Logistic regression,0.9915303975214793,1.0,4570,fixed group-isolated split,train
+0.787350054525627,0.7871786105032823,Fine-tuned model1 pooled branch features,Logistic regression,0.798444158892599,1.0,917,fixed group-isolated split,val
+0.7612267250821467,0.794285079321663,Fine-tuned model1 pooled branch features,Logistic regression,0.7897573434926846,1.0,913,fixed group-isolated split,test
+0.9590809628008753,0.9769705544619423,Fine-tuned model1 pooled branch features,SVM,0.9745618003612819,1.0,4570,fixed group-isolated split,train
+0.7786259541984732,0.7601722055069292,Fine-tuned model1 pooled branch features,SVM,0.7837875577046305,0.9166666666666666,917,fixed group-isolated split,val
+0.7568455640744798,0.7998299028993435,Fine-tuned model1 pooled branch features,SVM,0.7935155853097777,1.0,913,fixed group-isolated split,test
+1.0,1.0,Fine-tuned model1 pooled branch features,HistGradientBoosting,1.0,1.0,4570,fixed group-isolated split,train
+0.7840785169029444,0.7794447483588621,Fine-tuned model1 pooled branch features,HistGradientBoosting,0.7945968815304789,1.0,917,fixed group-isolated split,val
+0.7513691128148959,0.7933465536105033,Fine-tuned model1 pooled branch features,HistGradientBoosting,0.7891418642755541,1.0,913,fixed group-isolated split,test
+1.0,1.0,Fine-tuned model2 pooled branch features,Logistic regression,1.0,1.0,4570,fixed group-isolated split,train
+0.7993456924754635,0.7990554909737417,Fine-tuned model2 pooled branch features,Logistic regression,0.8109577302941148,1.0,917,fixed group-isolated split,val
+0.7820372398685652,0.8072569064551423,Fine-tuned model2 pooled branch features,Logistic regression,0.8091652467790995,1.0,913,fixed group-isolated split,test
+0.9789934354485776,0.9883290955818023,Fine-tuned model2 pooled branch features,SVM,0.9869226707620682,1.0,4570,fixed group-isolated split,train
+0.7797164667393675,0.6222300100291758,Fine-tuned model2 pooled branch features,SVM,0.671398250672606,0.3333333333333333,917,fixed group-isolated split,val
+0.7667031763417306,0.6817064414660832,Fine-tuned model2 pooled branch features,SVM,0.7197551681673083,0.5,913,fixed group-isolated split,test
+1.0,1.0,Fine-tuned model2 pooled branch features,HistGradientBoosting,1.0,1.0,4570,fixed group-isolated split,train
+0.7928026172300982,0.731398728118162,Fine-tuned model2 pooled branch features,HistGradientBoosting,0.7721009845405981,0.75,917,fixed group-isolated split,val
+0.755750273822563,0.6045208219365427,Fine-tuned model2 pooled branch features,HistGradientBoosting,0.6403568240654267,0.25,913,fixed group-isolated split,test

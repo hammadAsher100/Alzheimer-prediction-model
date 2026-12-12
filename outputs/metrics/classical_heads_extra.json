@@ -1,0 +1,230 @@
+[
+  {
+    "embedding": "Frozen ImageNet ResNet-18 audit embeddings",
+    "head": "Logistic regression",
+    "protocol": "5-fold StratifiedGroupKFold on all originals",
+    "n": 6400,
+    "accuracy": 0.56703125,
+    "balanced_accuracy": 0.4607589285714285,
+    "macro_f1": 0.4666361067476644,
+    "moderate_recall": 0.21875
+  },
+  {
+    "embedding": "Frozen ImageNet ResNet-18 audit embeddings",
+    "head": "SVM",
+    "protocol": "5-fold StratifiedGroupKFold on all originals",
+    "n": 6400,
+    "accuracy": 0.62296875,
+    "balanced_accuracy": 0.4831026785714285,
+    "macro_f1": 0.49778504353899894,
+    "moderate_recall": 0.125
+  },
+  {
+    "embedding": "Frozen ImageNet ResNet-18 audit embeddings",
+    "head": "HistGradientBoosting",
+    "protocol": "5-fold StratifiedGroupKFold on all originals",
+    "n": 6400,
+    "accuracy": 0.6034375,
+    "balanced_accuracy": 0.3796316964285715,
+    "macro_f1": 0.38366986917892876,
+    "moderate_recall": 0.0
+  },
+  {
+    "embedding": "Fine-tuned model1 pooled branch features",
+    "head": "Logistic regression",
+    "protocol": "fixed group-isolated split",
+    "split": "train",
+    "n": 4570,
+    "accuracy": 0.9862144420131291,
+    "balanced_accuracy": 0.9921255741469817,
+    "macro_f1": 0.9915303975214793,
+    "moderate_recall": 1.0
+  },
+  {
+    "embedding": "Fine-tuned model1 pooled branch features",
+    "head": "Logistic regression",
+    "protocol": "fixed group-isolated split",
+    "split": "val",
+    "n": 917,
+    "accuracy": 0.787350054525627,
+    "balanced_accuracy": 0.7871786105032823,
+    "macro_f1": 0.798444158892599,
+    "moderate_recall": 1.0
+  },
+  {
+    "embedding": "Fine-tuned model1 pooled branch features",
+    "head": "Logistic regression",
+    "protocol": "fixed group-isolated split",
+    "split": "test",
+    "n": 913,
+    "accuracy": 0.7612267250821467,
+    "balanced_accuracy": 0.794285079321663,
+    "macro_f1": 0.7897573434926846,
+    "moderate_recall": 1.0
+  },
+  {
+    "embedding": "Fine-tuned model1 pooled branch features",
+    "head": "SVM",
+    "protocol": "fixed group-isolated split",
+    "split": "train",
+    "n": 4570,
+    "accuracy": 0.9590809628008753,
+    "balanced_accuracy": 0.9769705544619423,
+    "macro_f1": 0.9745618003612819,
+    "moderate_recall": 1.0
+  },
+  {
+    "embedding": "Fine-tuned model1 pooled branch features",
+    "head": "SVM",
+    "protocol": "fixed group-isolated split",
+    "split": "val",
+    "n": 917,
+    "accuracy": 0.7786259541984732,
+    "balanced_accuracy": 0.7601722055069292,
+    "macro_f1": 0.7837875577046305,
+    "moderate_recall": 0.9166666666666666
+  },
+  {
+    "embedding": "Fine-tuned model1 pooled branch features",
+    "head": "SVM",
+    "protocol": "fixed group-isolated split",
+    "split": "test",
+    "n": 913,
+    "accuracy": 0.7568455640744798,
+    "balanced_accuracy": 0.7998299028993435,
+    "macro_f1": 0.7935155853097777,
+    "moderate_recall": 1.0
+  },
+  {
+    "embedding": "Fine-tuned model1 pooled branch features",
+    "head": "HistGradientBoosting",
+    "protocol": "fixed group-isolated split",
+    "split": "train",
+    "n": 4570,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "macro_f1": 1.0,
+    "moderate_recall": 1.0
+  },
+  {
+    "embedding": "Fine-tuned model1 pooled branch features",
+    "head": "HistGradientBoosting",
+    "protocol": "fixed group-isolated split",
+    "split": "val",
+    "n": 917,
+    "accuracy": 0.7840785169029444,
+    "balanced_accuracy": 0.7794447483588621,
+    "macro_f1": 0.7945968815304789,
+    "moderate_recall": 1.0
+  },
+  {
+    "embedding": "Fine-tuned model1 pooled branch features",
+    "head": "HistGradientBoosting",
+    "protocol": "fixed group-isolated split",
+    "split": "test",
+    "n": 913,
+    "accuracy": 0.7513691128148959,
+    "balanced_accuracy": 0.7933465536105033,
+    "macro_f1": 0.7891418642755541,
+    "moderate_recall": 1.0
+  },
+  {
+    "embedding": "Fine-tuned model2 pooled branch features",
+    "head": "Logistic regression",
+    "protocol": "fixed group-isolated split",
+    "split": "train",
+    "n": 4570,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "macro_f1": 1.0,
+    "moderate_recall": 1.0
+  },
+  {
+    "embedding": "Fine-tuned model2 pooled branch features",
+    "head": "Logistic regression",
+    "protocol": "fixed group-isolated split",
+    "split": "val",
+    "n": 917,
+    "accuracy": 0.7993456924754635,
+    "balanced_accuracy": 0.7990554909737417,
+    "macro_f1": 0.8109577302941148,
+    "moderate_recall": 1.0
+  },
+  {
+    "embedding": "Fine-tuned model2 pooled branch features",
+    "head": "Logistic regression",
+    "protocol": "fixed group-isolated split",
+    "split": "test",
+    "n": 913,
+    "accuracy": 0.7820372398685652,
+    "balanced_accuracy": 0.8072569064551423,
+    "macro_f1": 0.8091652467790995,
+    "moderate_recall": 1.0
+  },
+  {
+    "embedding": "Fine-tuned model2 pooled branch features",
+    "head": "SVM",
+    "protocol": "fixed group-isolated split",
+    "split": "train",
+    "n": 4570,
+    "accuracy": 0.9789934354485776,
+    "balanced_accuracy": 0.9883290955818023,
+    "macro_f1": 0.9869226707620682,
+    "moderate_recall": 1.0
+  },
+  {
+    "embedding": "Fine-tuned model2 pooled branch features",
+    "head": "SVM",
+    "protocol": "fixed group-isolated split",
+    "split": "val",
+    "n": 917,
+    "accuracy": 0.7797164667393675,
+    "balanced_accuracy": 0.6222300100291758,
+    "macro_f1": 0.671398250672606,
+    "moderate_recall": 0.3333333333333333
+  },
+  {
+    "embedding": "Fine-tuned model2 pooled branch features",
+    "head": "SVM",
+    "protocol": "fixed group-isolated split",
+    "split": "test",
+    "n": 913,
+    "accuracy": 0.7667031763417306,
+    "balanced_accuracy": 0.6817064414660832,
+    "macro_f1": 0.7197551681673083,
+    "moderate_recall": 0.5
+  },
+  {
+    "embedding": "Fine-tuned model2 pooled branch features",
+    "head": "HistGradientBoosting",
+    "protocol": "fixed group-isolated split",
+    "split": "train",
+    "n": 4570,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "macro_f1": 1.0,
+    "moderate_recall": 1.0
+  },
+  {
+    "embedding": "Fine-tuned model2 pooled branch features",
+    "head": "HistGradientBoosting",
+    "protocol": "fixed group-isolated split",
+    "split": "val",
+    "n": 917,
+    "accuracy": 0.7928026172300982,
+    "balanced_accuracy": 0.731398728118162,
+    "macro_f1": 0.7721009845405981,
+    "moderate_recall": 0.75
+  },
+  {
+    "embedding": "Fine-tuned model2 pooled branch features",
+    "head": "HistGradientBoosting",
+    "protocol": "fixed group-isolated split",
+    "split": "test",
+    "n": 913,
+    "accuracy": 0.755750273822563,
+    "balanced_accuracy": 0.6045208219365427,
+    "macro_f1": 0.6403568240654267,
+    "moderate_recall": 0.25
+  }
+]
