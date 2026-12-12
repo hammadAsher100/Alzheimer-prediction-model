@@ -1,0 +1,33 @@
+split,model,dimension,bucket,n,errors,error_rate,accuracy
+val,Model 1 (v1),brain_area_quartile,"Q1 [0.469, 0.499]",228,83,0.364,0.636
+val,Model 1 (v1),brain_area_quartile,"Q2 [0.499, 0.516]",230,51,0.2217,0.7783
+val,Model 1 (v1),brain_area_quartile,"Q3 [0.516, 0.519]",229,52,0.2271,0.7729
+val,Model 1 (v1),brain_area_quartile,"Q4 [0.519, 0.523]",230,54,0.2348,0.7652
+val,Model 1 (v1),group_size_bucket,size=1 (singleton),106,22,0.2075,0.7925
+val,Model 1 (v1),group_size_bucket,size=2-4,219,50,0.2283,0.7717
+val,Model 1 (v1),group_size_bucket,size=5-15,385,109,0.2831,0.7169
+val,Model 1 (v1),group_size_bucket,size=16+,207,59,0.285,0.715
+val,Model 2 (v1),brain_area_quartile,"Q1 [0.469, 0.499]",228,77,0.3377,0.6623
+val,Model 2 (v1),brain_area_quartile,"Q2 [0.499, 0.516]",230,43,0.187,0.813
+val,Model 2 (v1),brain_area_quartile,"Q3 [0.516, 0.519]",229,50,0.2183,0.7817
+val,Model 2 (v1),brain_area_quartile,"Q4 [0.519, 0.523]",230,49,0.213,0.787
+val,Model 2 (v1),group_size_bucket,size=1 (singleton),106,21,0.1981,0.8019
+val,Model 2 (v1),group_size_bucket,size=2-4,219,48,0.2192,0.7808
+val,Model 2 (v1),group_size_bucket,size=5-15,385,103,0.2675,0.7325
+val,Model 2 (v1),group_size_bucket,size=16+,207,47,0.2271,0.7729
+test,Model 1 (v1),brain_area_quartile,"Q1 [0.469, 0.501]",228,67,0.2939,0.7061
+test,Model 1 (v1),brain_area_quartile,"Q2 [0.501, 0.516]",226,58,0.2566,0.7434
+test,Model 1 (v1),brain_area_quartile,"Q3 [0.516, 0.519]",230,58,0.2522,0.7478
+test,Model 1 (v1),brain_area_quartile,"Q4 [0.519, 0.523]",229,41,0.179,0.821
+test,Model 1 (v1),group_size_bucket,size=1 (singleton),108,20,0.1852,0.8148
+test,Model 1 (v1),group_size_bucket,size=2-4,220,44,0.2,0.8
+test,Model 1 (v1),group_size_bucket,size=5-15,420,116,0.2762,0.7238
+test,Model 1 (v1),group_size_bucket,size=16+,165,44,0.2667,0.7333
+test,Model 2 (v1),brain_area_quartile,"Q1 [0.469, 0.501]",228,59,0.2588,0.7412
+test,Model 2 (v1),brain_area_quartile,"Q2 [0.501, 0.516]",226,55,0.2434,0.7566
+test,Model 2 (v1),brain_area_quartile,"Q3 [0.516, 0.519]",230,51,0.2217,0.7783
+test,Model 2 (v1),brain_area_quartile,"Q4 [0.519, 0.523]",229,44,0.1921,0.8079
+test,Model 2 (v1),group_size_bucket,size=1 (singleton),108,17,0.1574,0.8426
+test,Model 2 (v1),group_size_bucket,size=2-4,220,41,0.1864,0.8136
+test,Model 2 (v1),group_size_bucket,size=5-15,420,110,0.2619,0.7381
+test,Model 2 (v1),group_size_bucket,size=16+,165,41,0.2485,0.7515

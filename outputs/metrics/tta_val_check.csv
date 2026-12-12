@@ -1,0 +1,5 @@
+model,split,tta,val_accuracy,val_balanced_acc,val_macro_f1,val_macro_ovr_auc,eval_sec
+Model 1 (v1),val,False,0.73828,0.77733,0.76888,0.90967,4.84
+Model 1 (v1),val,True,0.75027,0.79295,0.78249,0.91543,32.89
+Model 2 (v1),val,False,0.76118,0.79022,0.79094,0.92929,12.98
+Model 2 (v1),val,True,0.7699,0.80514,0.80246,0.93368,73.48
