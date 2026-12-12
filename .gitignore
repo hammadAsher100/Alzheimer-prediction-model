@@ -1,0 +1,39 @@
+# Datasets (strictly excluded from git)
+Dataset/
+
+# Working agent notes / scratch
+artifacts/
+
+# Cached numpy/feature arrays and temporary splits
+data/cache/
+*.npy
+*.npz
+outputs/audit/splits_smoke.csv
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+ENV/
+.pytest_cache/
+
+# Secrets & environment
+.env
+.env.*
+.streamlit/secrets.toml
+
+# Logs
+outputs/logs/
+*.log
+
+# Training, smoke, stage-1, and ablation checkpoints
+# (Exported float16 inference weights will live in models/ after Gate 4 approval)
+outputs/*.pt
+outputs/**/*.pt
+*.pt.tmp
+
+# Frontend tooling if any
+node_modules/
