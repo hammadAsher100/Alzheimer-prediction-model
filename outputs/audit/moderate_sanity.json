@@ -1,0 +1,92 @@
+{
+  "checkpoint": "D:\\Projects\\Assignment_Project\\Assignment3\\outputs\\model1_best.pt",
+  "moderate_groups_by_split": {
+    "train": {
+      "moderate_images": 44,
+      "distinct_moderate_groups": 13,
+      "group_ids": [
+        271,
+        426,
+        428,
+        457,
+        575,
+        617,
+        739,
+        740,
+        837,
+        971,
+        1480,
+        1626,
+        1707
+      ]
+    },
+    "val": {
+      "moderate_images": 12,
+      "distinct_moderate_groups": 1,
+      "group_ids": [
+        200
+      ]
+    },
+    "test": {
+      "moderate_images": 8,
+      "distinct_moderate_groups": 3,
+      "group_ids": [
+        523,
+        1623,
+        1641
+      ]
+    }
+  },
+  "model1_moderate_probabilities": {
+    "val": {
+      "n_moderate": 12,
+      "moderate_p_min": 0.92369,
+      "moderate_p_mean": 0.93165,
+      "moderate_p_max": 0.94292,
+      "highest_non_moderate_p": 0.28945,
+      "highest_non_moderate_file": "Dataset/OriginalDataset/VeryMildDemented/verymildDem1398.jpg",
+      "highest_non_moderate_true_label": "VeryMildDemented",
+      "highest_non_moderate_pred_label": "MildDemented"
+    },
+    "test": {
+      "n_moderate": 8,
+      "moderate_p_min": 0.77927,
+      "moderate_p_mean": 0.89263,
+      "moderate_p_max": 0.94103,
+      "highest_non_moderate_p": 0.06997,
+      "highest_non_moderate_file": "Dataset/OriginalDataset/VeryMildDemented/verymildDem706.jpg",
+      "highest_non_moderate_true_label": "VeryMildDemented",
+      "highest_non_moderate_pred_label": "VeryMildDemented"
+    }
+  },
+  "gradcam_spatial_focus": {
+    "n_images": 20,
+    "mean_brain_interior_cam_fraction": 0.6712,
+    "min_brain_interior_cam_fraction": 0.4631,
+    "mean_outer10pct_border_cam_fraction": 0.2709
+  },
+  "shortcut_baseline": [
+    {
+      "split": "val",
+      "n_total": 917,
+      "n_moderate": 12,
+      "tp": 2,
+      "fp": 268,
+      "precision": 0.00741,
+      "recall": 0.16667,
+      "f1": 0.01418,
+      "roc_auc": 0.65672
+    },
+    {
+      "split": "test",
+      "n_total": 913,
+      "n_moderate": 8,
+      "tp": 7,
+      "fp": 319,
+      "precision": 0.02147,
+      "recall": 0.875,
+      "f1": 0.04192,
+      "roc_auc": 0.89102
+    }
+  ]
+}
