@@ -1,0 +1,1 @@
+"""Radiology Lightbox Streamlit application."""
