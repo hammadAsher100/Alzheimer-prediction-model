@@ -33,6 +33,7 @@ outputs/logs/
 # (Exported float16 inference weights will live in models/ after Gate 4 approval)
 outputs/*.pt
 outputs/**/*.pt
+outputs/smoke_*
 *.pt.tmp
 
 # Frontend tooling if any
