@@ -20,11 +20,24 @@
   background: var(--lightbox-bg);
   border-bottom: 1px solid var(--lightbox-line);
 }
-[data-testid='stToolbar'] { justify-content: center; }
-[data-testid='stToolbar'] > :has([data-testid='stTopNavLinkContainer']) { width: auto; flex: 0 1 auto; }
-[data-testid='stTopNavLink'][aria-current='page'] { background: #312719 !important; }
-[data-testid='stTopNavLink'][aria-current='page'] span { color: var(--lightbox-amber) !important; }
+.stApp [data-testid='stToolbar'] { display: none !important; }
+.st-key-desktop-nav, .st-key-mobile-nav {
+  position: fixed;
+  z-index: 1000000;
+  top: 0;
+  height: 3.75rem;
+  flex-wrap: nowrap !important;
+  align-items: center;
+}
+.st-key-desktop-nav {
+  right: clamp(1rem, 4vw, 3.5rem);
+  width: min(44rem, calc(100% - 17rem)) !important;
+}
+.st-key-desktop-nav a, .st-key-mobile-nav a { white-space: nowrap; }
+:is(.st-key-desktop-nav, .st-key-mobile-nav) a:has(strong) { background: #312719 !important; }
+:is(.st-key-desktop-nav, .st-key-mobile-nav) a strong { color: var(--lightbox-amber) !important; }
 .st-key-mobile-nav { display: none !important; }
+[data-testid='stLayoutWrapper']:has(> .st-key-desktop-nav),
 [data-testid='stLayoutWrapper']:has(> .st-key-mobile-nav),
 [data-testid='stElementContainer']:has(.lightbox-brand) { position: absolute; width: 0; height: 0; }
 [data-testid='stMainBlockContainer'] {
@@ -305,17 +318,13 @@
 .agreement-banner p { margin: 0.25rem 0 0; color: var(--lightbox-muted); font: 0.78rem/1.45 var(--lightbox-body); }
 
 @media (max-width: 880px) {
-  [data-testid='stHeader'] :has(> [data-testid='stTopNavLinkContainer']) { display: none; }
+  .st-key-desktop-nav { display: none !important; }
   .lightbox-brand { left: 1rem; }
   .lightbox-brand span:last-child { display: none; }
   .st-key-mobile-nav[data-testid='stHorizontalBlock'] {
     display: flex !important;
-    position: fixed;
-    z-index: 1000000;
+    align-items: center !important;
     flex-direction: row !important;
-    flex-wrap: nowrap !important;
-    align-items: center;
-    top: 0.64rem;
     right: 1rem;
     width: calc(100% - 4.2rem) !important;
     max-width: 28rem;

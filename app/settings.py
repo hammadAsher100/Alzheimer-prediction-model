@@ -18,7 +18,7 @@ DEMO_OPTIONS = {
 }
 
 MODEL_KEYS = ("model1", "model2")
-MODEL_NAMES = {"model1": "Model 1", "model2": "Model 2", "resnet18": "ResNet-18 baseline", "logit_average": "Logit-Average"}
+MODEL_NAMES = {"model1": "Model A", "model2": "Model B", "resnet18": "ResNet-18 baseline", "logit_average": "Logit-Average"}
 MODEL_ARCHITECTURES = {"model1": "ConvNeXt V2-Femto", "model2": "ConvNeXt V2-Femto + ResNet-18"}
 MODEL_COLORS = {"model1": "#D8D4CC", "model2": "#F5A623", "resnet18": "#87B6AA", "logit_average": "#D5917E"}
 SPLITS = ("train", "val", "test")

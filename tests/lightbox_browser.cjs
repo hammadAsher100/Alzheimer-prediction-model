@@ -24,11 +24,18 @@ const demos = {
   verymild_1: 'Very mild 1', verymild_2: 'Very mild 2',
   mild_1: 'Mild 1', mild_2: 'Mild 2', moderate_1: 'Moderate 1', moderate_2: 'Moderate 2',
 };
-const titles = {model1: 'Predict with Model 1', model2: 'Predict with Model 2', both: 'Predict with Both', compare: 'Compare Models'};
-const mobile = {model1: 'Model 1', model2: 'Model 2', both: 'Both', compare: 'Compare'};
+const titles = {model1: 'Predict with Model A', model2: 'Predict with Model B', both: 'Predict with Both', compare: 'Compare Models'};
+const mobile = {model1: 'Model A', model2: 'Model B', both: 'Both', compare: 'Compare'};
 const findings = {full, widths: []};
 
 async function assertLayout(page) {
+  const tabs = page.locator('.st-key-desktop-nav a:visible, .st-key-mobile-nav a:visible');
+  const rects = await tabs.evaluateAll(links => links.map(link => link.getBoundingClientRect().toJSON()));
+  assert.equal(rects.length, 4);
+  for (const [i, rect] of rects.entries()) {
+    assert.ok(rect.top >= 0 && Math.abs(rect.top - rects[0].top) < 2 && rect.right <= page.viewportSize().width);
+    assert.ok(rect.left >= (rects[i - 1]?.right ?? 0));
+  }
   const widths = await page.evaluate(() => ({
     viewport: innerWidth, document: document.documentElement.scrollWidth,
     main: document.querySelector('[data-testid="stMain"]').scrollWidth,
@@ -48,11 +55,8 @@ async function auditContrast(page) {
 }
 
 async function openTab(page, width, key) {
-  if (width > 600) {
-    await page.getByTestId('stTopNavLink').getByText(titles[key], {exact: true}).click();
-  } else {
-    await page.locator('.st-key-mobile-nav').getByRole('link', {name: mobile[key], exact: true}).click();
-  }
+  const label = width > 880 ? titles[key] : mobile[key];
+  await page.locator('.st-key-desktop-nav a:visible, .st-key-mobile-nav a:visible').getByText(label, {exact: true}).click();
   await page.getByRole('heading', {name: titles[key], exact: true}).waitFor({timeout: 45000});
 }
 
@@ -113,7 +117,7 @@ async function compareInteractions(page, width) {
   await assertLayout(page);
   await screenshotAtTop(page, `compare_${width}.png`);
   const checks = [
-    'Test-set performance', 'Confusion matrices', 'ROC and precision–recall', 'Overfitting and training history',
+    'Test-set performance', 'Confusion matrices', 'ROC and precisionÃ¢â‚¬â€œrecall', 'Overfitting and training history',
     'Calibration', 'Agreement and statistical significance', 'Misclassified scans', 'Efficiency frontier',
   ];
   for (const name of checks) await page.getByRole('heading', {name, exact:true}).waitFor();
@@ -126,7 +130,7 @@ async function compareInteractions(page, width) {
   await page.getByRole('combobox', {name: 'Class filter'}).click();
   await page.getByRole('option', {name: 'Moderate', exact: true}).click();
   await page.locator('.st-key-panel-compare-recall').getByText(/Moderate \(n=\d+/).waitFor();
-  await page.getByRole('button', {name: 'Precision–recall', exact: true}).click();
+  await page.getByRole('button', {name: 'PrecisionÃ¢â‚¬â€œrecall', exact: true}).click();
   await page.getByText('The macro curve averages precision', {exact: false}).waitFor();
   await page.getByRole('button', {name: 'Train', exact: true}).click();
   await page.getByText('Train split.', {exact: false}).first().waitFor();
@@ -161,6 +165,12 @@ async function compareInteractions(page, width) {
       await page.getByRole('heading', {name: 'Load a scan to begin'}).waitFor();
       await page.getByText('educational project, not a diagnostic tool', {exact: true}).waitFor();
       await assertLayout(page);
+      if (width === 1440) {
+        for (const w of [1242, 880, 320, 1440]) {
+          await page.setViewportSize({width: w, height: 950});
+          await assertLayout(page);
+        }
+      }
       await screenshotAtTop(page, `empty_${width}.png`);
       let current = 'model1';
       const snapshots = [];

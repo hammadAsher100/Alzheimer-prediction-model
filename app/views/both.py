@@ -17,7 +17,7 @@ from app.settings import MODEL_ARCHITECTURES, MODEL_KEYS, MODEL_NAMES, STAGES, s
 def _agreement(first: str, second: str) -> None:
     agree = first == second
     label = "Models agree" if agree else "Models disagree"
-    description = f"Model 1 predicts {stage_name(first)}. Model 2 predicts {stage_name(second)}."
+    description = f"Model A predicts {stage_name(first)}. Model B predicts {stage_name(second)}."
     st.html(
         f'<div class="agreement-banner {"agreement-match" if agree else "agreement-diverge"}">'
         '<span class="agreement-mark" aria-hidden="true"></span>'
@@ -46,7 +46,7 @@ def _live_comparison(results: dict, result_area) -> None:
         series = {MODEL_NAMES[key]: item["probabilities"] for key, item in predictions.items()}
         plot(grouped_probabilities(series, classes), "both_probabilities")
     with chart_right, st.container(border=True, key="panel-probability-shift", height="stretch"):
-        card_heading("Probability shift", "Model 2 minus Model 1")
+        card_heading("Probability shift", "Model B minus Model A")
         plot(probability_shift(first["probabilities"], second["probabilities"], classes), "both_shift")
     for column, (field, display, title) in zip(st.columns(2), (
         ("confidence", ".2%", "Confidence"), ("latency_ms", ".1f", "Inference latency"),
@@ -74,7 +74,7 @@ def _test_comparison(evaluation: Evaluation) -> None:
         st.info("Test comparison is unavailable in the current evaluation export.", icon=":material/info:")
         return
     with st.container(border=True, key="panel-both-roc"):
-        card_heading("One-vs-rest ROC", "Solid lines show Model 1. Dashed lines show Model 2.")
+        card_heading("One-vs-rest ROC", "Solid lines show Model A. Dashed lines show Model B.")
         roc = curve_comparison(evaluation, "test", STAGES)
         if roc.data:
             plot(roc, "both_roc")

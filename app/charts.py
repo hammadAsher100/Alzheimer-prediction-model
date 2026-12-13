@@ -87,7 +87,7 @@ def probability_shift(first: Mapping[str, float], second: Mapping[str, float], s
     chart.add_bar(
         y=[stage_name(stage) for stage in classes], x=shift, orientation="h",
         marker={"color": [MODEL_COLORS["model2"] if value >= 0 else MODEL_COLORS["model1"] for value in shift], "cornerradius": 2},
-        hovertemplate="%{y}<br>Model 2 − Model 1 %{x:+.2%}<extra></extra>",
+        hovertemplate="%{y}<br>Model B − Model A %{x:+.2%}<extra></extra>",
     )
     limit = min(1.05, max(max(map(abs, shift), default=0) * 1.24, 0.02))
     chart.update_xaxes(range=[-limit, limit], tickformat="+.0%", zeroline=True, title_text="Probability shift")

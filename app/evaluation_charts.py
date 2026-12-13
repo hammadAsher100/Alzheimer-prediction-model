@@ -244,7 +244,7 @@ def agreement_chart(data: dict) -> go.Figure:
     chart = figure(225, bargap=0.5)
     chart.add_bar(
         x=[data.get(key) for key in ("both_right", "only_model1_right", "only_model2_right", "both_wrong")],
-        y=["Both right", "Only Model 1 right", "Only Model 2 right", "Both wrong"], orientation="h",
+        y=["Both right", "Only Model A right", "Only Model B right", "Both wrong"], orientation="h",
         marker_color=["#87B6AA", MODEL_COLORS["model1"], MODEL_COLORS["model2"], "#D5917E"],
         hovertemplate="%{y}<br>%{x:,} scans<extra></extra>",
     )

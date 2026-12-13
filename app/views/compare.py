@@ -30,17 +30,17 @@ def show_chart(chart, key: str) -> None:
 
 def kpis(evaluation: Evaluation) -> None:
     model1, model2 = (evaluation.split(model, "test") for model in MODEL_KEYS)
-    section("Test-set performance", "Model 2 results and percentage-point changes from Model 1.")
+    section("Test-set performance", "Model B results and percentage-point changes from Model A.")
     with st.container(key="compare-kpis"):
         for column, (key, label) in zip(st.columns(4), HEADLINES.items()):
             with column, st.container(border=True, key=f"panel-kpi-{key}", height="stretch"):
                 baseline, result = model1.get(key), model2.get(key)
                 st.metric(label, percent(result), delta=points(difference(baseline, result)), delta_color="off")
-                st.caption(f"Model 1  {percent(baseline)}")
+                st.caption(f"Model A  {percent(baseline)}")
     if model2:
         components.html((APP_DIR / "countup.html").read_text(encoding="utf-8"), height=0, scrolling=False)
     else:
-        st.info("Model 2 test metrics are unavailable in this export.", icon=":material/info:")
+        st.info("Model B test metrics are unavailable in this export.", icon=":material/info:")
 
 
 def controls(evaluation: Evaluation) -> tuple[str, list[str], bool]:
@@ -119,7 +119,7 @@ def confusion_matrices(evaluation: Evaluation, split: str, normalised: bool, sta
     diff_limit = max(float(change.abs().max().max()), 0.01 if normalised else 1) if not change.empty else None
     for column, (key, data, title) in zip(st.columns(3), (
         ("model1", first, MODEL_NAMES["model1"]), ("model2", second, MODEL_NAMES["model2"]),
-        ("delta", change, "Model 2 minus Model 1"),
+        ("delta", change, "Model B minus Model A"),
     )):
         with column, st.container(border=True, key=f"panel-compare-confusion-{key}", height="stretch"):
             card_heading(title)
@@ -143,7 +143,7 @@ def confusion_matrices(evaluation: Evaluation, split: str, normalised: bool, sta
 
 
 def curves(evaluation: Evaluation, split: str, stages: Sequence[str]) -> None:
-    section("ROC and precision–recall", "Solid lines show Model 1. Dashed lines show Model 2. Hover over a per-stage curve for the classification threshold.")
+    section("ROC and precision–recall", "Solid lines show Model A. Dashed lines show Model B. Hover over a per-stage curve for the classification threshold.")
     with st.container(border=True, key="panel-compare-curves"):
         choice = st.pills("Curve type", ("ROC", "Precision–recall"), default="ROC", key="compare_curve_kind")
         kind = "pr" if choice == "Precision–recall" else "roc"
@@ -207,7 +207,7 @@ def agreement_statistics(evaluation: Evaluation) -> None:
         low, high = number(bootstrap.get("ci95_low")), number(bootstrap.get("ci95_high"))
         if low is not None and high is not None:
             st.metric("Macro F1 change", points(bootstrap.get("observed_diff")) or "—")
-            st.caption(f"Resampling pseudo-patient groups puts the 95% interval for Model 2 minus Model 1 macro F1 at {points(low)} to {points(high)}.")
+            st.caption(f"Resampling pseudo-patient groups puts the 95% interval for Model B minus Model A macro F1 at {points(low)} to {points(high)}.")
 
 
 def gallery(evaluation: Evaluation) -> None:
@@ -270,7 +270,7 @@ def compare() -> None:
         st.write("Groups are estimated from image similarity because patient identifiers are unavailable. Related slices may still cross splits.")
         moderate = evaluation.split("model1", "test").get("per_class", {}).get("ModerateDemented", {})
         if moderate:
-            st.write(f"The Moderate class has only {moderate['support']} test scans. Model 1’s recall of {percent(moderate['recall'])} has a Wilson 95% interval of {percent(moderate['recall_ci95_low'])} to {percent(moderate['recall_ci95_high'])}. The interval treats scans as independent, even though several may come from the same group.")
+            st.write(f"The Moderate class has only {moderate['support']} test scans. Model A’s recall of {percent(moderate['recall'])} has a Wilson 95% interval of {percent(moderate['recall_ci95_low'])} to {percent(moderate['recall_ci95_high'])}. The interval treats scans as independent, even though several may come from the same group.")
 
 
 compare()
