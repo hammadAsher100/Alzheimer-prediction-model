@@ -1,0 +1,3 @@
+split,candidate,reference,groups,gained,lost,accuracy_delta,ci95_low,ci95_high
+val,B_DINO_balanced,B,248,44,32,0.013086150490730643,-0.01403067491215141,0.04241085773962541
+val,B_DINO_balanced,B_balanced,248,26,23,0.003271537622682661,-0.013713804961597131,0.020112294252184016
