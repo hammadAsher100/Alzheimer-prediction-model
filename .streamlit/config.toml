@@ -1,0 +1,43 @@
+[server]
+enableStaticServing = true
+maxUploadSize = 20
+
+[browser]
+gatherUsageStats = false
+
+[client]
+showSidebarNavigation = false
+toolbarMode = "minimal"
+showErrorDetails = "none"
+
+[theme]
+base = "dark"
+primaryColor = "#F5A623"
+backgroundColor = "#090B0E"
+secondaryBackgroundColor = "#11151B"
+textColor = "#F2EFE9"
+borderColor = "#232A35"
+showWidgetBorder = true
+baseRadius = "0.55rem"
+buttonRadius = "0.4rem"
+font = 'Inter, system-ui, sans-serif'
+headingFont = 'Instrument Serif, Georgia, serif'
+codeFont = 'IBM Plex Mono, Consolas, monospace'
+headingFontSizes = ["3.75rem", "2.25rem", "1.65rem", "1.30rem", "1.10rem", "1rem"]
+headingFontWeights = [400, 400, 400, 400, 400, 400]
+chartCategoricalColors = ["#D8D4CC", "#F5A623", "#77AAA0", "#D5917E"]
+
+[[theme.fontFaces]]
+family = "Instrument Serif"
+url = "app/static/fonts/instrument-serif-latin-400-normal.woff2"
+weight = 400
+
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/fonts/inter-latin-wght-normal.woff2"
+weight = "100 900"
+
+[[theme.fontFaces]]
+family = "IBM Plex Mono"
+url = "app/static/fonts/ibm-plex-mono-latin-400-normal.woff2"
+weight = 400

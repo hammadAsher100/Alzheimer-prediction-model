@@ -17,7 +17,7 @@ python -m unittest discover -s tests -p "test_*.py"
 python predict.py --image demo_images/moderate_1.jpg --tta
 ```
 
-## Streamlit on the ui branch
+## Streamlit
 
 ```powershell
 python -m pip install -r requirements-ui.txt

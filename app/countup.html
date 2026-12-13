@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Animate test metric values</title></head>
+<body>
+<script>
+try {
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const parentDocument = window.parent.document;
+    for (const element of parentDocument.querySelectorAll('.st-key-compare-kpis [data-testid="stMetricValue"]')) {
+      if (element.dataset.lightboxCountup) continue;
+      const texts = parentDocument.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+      while (texts.nextNode()) {
+        const leaf = texts.currentNode;
+        const original = leaf.data;
+        const target = original.match(/^\s*(\d+(?:\.\d+)?)%\s*$/);
+        if (!target) continue;
+        element.dataset.lightboxCountup = 'true';
+        const start = performance.now();
+        function step(now) {
+          if (!element.isConnected) return;
+          const progress = Math.max(0, Math.min(1, (now - start) / 420));
+          if (progress === 1) {
+            leaf.data = original;
+          } else {
+            leaf.data = (Number(target[1]) * (1 - (1 - progress) ** 3)).toFixed(1) + '%';
+            requestAnimationFrame(step);
+          }
+        }
+        requestAnimationFrame(step);
+        break;
+      }
+    }
+  }
+} catch (_) {
+  // The final native metrics remain visible if frame permissions disallow animation.
+}
+</script>
+</body>
+</html>

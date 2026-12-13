@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive Grad-CAM overlay</title>
+<style>
+@font-face { font-family: Inter; src: url('app/static/fonts/inter-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'IBM Plex Mono'; src: url('app/static/fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2'); font-display: swap; }
+:root { color-scheme: dark; --accent: #f5a623; --line: #2b333e; --muted: #b7bbc0; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #f2efe9; font: 13px/1.4 Inter, system-ui, sans-serif; }
+section { display: grid; gap: 10px; min-width: 0; }
+.film { min-width: 0; padding: 9px; display: grid; place-items: center; background: #07090c; border: 1px solid var(--line); border-radius: 7px; }
+canvas { display: block; max-width: 100%; width: min(100%, 275px); height: auto; max-height: 275px; object-fit: contain; aspect-ratio: 1; touch-action: none; cursor: crosshair; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
+.opacity { display: flex; align-items: center; gap: 8px; flex: 1 1 176px; }
+.opacity input { flex: 1 1 42px; min-width: 40px; margin: 0; }
+label { white-space: nowrap; }
+input { accent-color: var(--accent); }
+output { font: 12px 'IBM Plex Mono', Consolas, monospace; min-width: 3.1ch; text-align: right; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+p { color: var(--muted); margin: 0; font-size: 11px; }
+</style>
+</head>
+<body>
+<section aria-label="Grad-CAM viewer">
+  <div class="film"><canvas id="scan" tabindex="0" role="img" aria-label="MRI activation overlay with a movable Grad-CAM lens" aria-describedby="lens-help"></canvas></div>
+  <div class="toolbar">
+    <label class="opacity" for="opacity">Opacity <input id="opacity" type="range" min="0" max="100" value="58"><output for="opacity">58%</output></label>
+    <label for="lens"><input id="lens" type="checkbox" checked> Lens</label>
+  </div>
+  <p id="lens-help">Drag the lens, or focus the image and use the arrow keys. Turn off Lens for the full overlay.</p>
+</section>
+<script>
+const assets = $assets;
+const canvas = document.getElementById('scan');
+const context = canvas.getContext('2d');
+const opacity = document.getElementById('opacity');
+const lens = document.getElementById('lens');
+const value = document.querySelector('output');
+const base = new Image();
+const heat = new Image();
+let position = { x: 0.5, y: 0.5 };
+let activePointer;
+let ready = false;
+
+function draw() {
+  if (!ready) return;
+  const width = canvas.width, height = canvas.height;
+  const x = position.x * width, y = position.y * height;
+  const radius = 0.24 * Math.min(width, height);
+  context.clearRect(0, 0, width, height);
+  context.drawImage(base, 0, 0, width, height);
+  context.save();
+  if (lens.checked) {
+    context.beginPath();
+    context.arc(x, y, radius, 0, Math.PI * 2);
+    context.clip();
+  }
+  context.globalAlpha = Number(opacity.value) / 100;
+  context.drawImage(heat, 0, 0, width, height);
+  context.restore();
+  if (lens.checked) {
+    context.beginPath();
+    context.arc(x, y, radius, 0, Math.PI * 2);
+    context.lineWidth = Math.max(1.3, width / 135);
+    context.strokeStyle = '#f5a623';
+    context.stroke();
+  }
+}
+
+function positionLens(x, y) {
+  position = { x: Math.min(1, Math.max(0, x)), y: Math.min(1, Math.max(0, y)) };
+  draw();
+}
+
+function movePointer(event) {
+  const bounds = canvas.getBoundingClientRect();
+  positionLens((event.clientX - bounds.left) / bounds.width, (event.clientY - bounds.top) / bounds.height);
+}
+
+canvas.addEventListener('pointerdown', (event) => {
+  if (!lens.checked || !event.isPrimary) return;
+  activePointer = event.pointerId;
+  canvas.setPointerCapture(activePointer);
+  movePointer(event);
+});
+canvas.addEventListener('pointermove', (event) => {
+  if (event.pointerId === activePointer) movePointer(event);
+});
+canvas.addEventListener('lostpointercapture', () => { activePointer = undefined; });
+canvas.addEventListener('keydown', (event) => {
+  const step = { ArrowLeft: [-0.04, 0], ArrowRight: [0.04, 0], ArrowUp: [0, -0.04], ArrowDown: [0, 0.04] }[event.key];
+  if (!lens.checked || !step) return;
+  event.preventDefault();
+  positionLens(position.x + step[0], position.y + step[1]);
+});
+opacity.addEventListener('input', () => { value.value = opacity.value + '%'; draw(); });
+lens.addEventListener('change', draw);
+base.src = assets.base;
+heat.src = assets.heat;
+Promise.all([base.decode(), heat.decode()]).then(() => {
+  canvas.width = base.naturalWidth;
+  canvas.height = base.naturalHeight;
+  canvas.style.width = 'min(100%, ' + Math.round(275 * Math.min(1, canvas.width / canvas.height)) + 'px)';
+  canvas.style.aspectRatio = canvas.width + ' / ' + canvas.height;
+  ready = true;
+  draw();
+}).catch(() => {
+  document.getElementById('lens-help').textContent = 'The activation overlay could not be displayed.';
+});
+</script>
+</body>
+</html>
