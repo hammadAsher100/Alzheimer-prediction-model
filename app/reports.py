@@ -27,6 +27,7 @@ def report_recall_table(table: pd.DataFrame) -> None:
     st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
 
 
+
 def model_report(evaluation: Evaluation, model: str) -> None:
     metrics = evaluation.split(model, "test")
     metadata = evaluation.metadata(model)
@@ -79,4 +80,5 @@ def runtime_table(evaluation: Evaluation) -> None:
             "Weights (MiB)": display(meta.get("model_size_mb"), "{:.2f}"),
         })
     st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
-
+    if any(row["Evaluation export"] == "Unavailable" for row in rows):
+        st.caption("The v2 run measured only Model 1 and Model 2. The standalone ResNet-18 and logit average have no comparable v2 timings.")

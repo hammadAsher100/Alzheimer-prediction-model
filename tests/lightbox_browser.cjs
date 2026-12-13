@@ -108,8 +108,8 @@ async function screenshotAtTop(page, filename) {
 }
 
 async function compareInteractions(page, width) {
-  await openTab(page, width, 'compare');
-  await page.getByRole('heading', { name: 'Evaluation caveats' }).waitFor(undefined, {timeout: 45000});
+  // The final demo leaves the dashboard open.
+  await page.getByRole('heading', { name: 'Evaluation caveats' }).waitFor({timeout: 45000});
   await assertLayout(page);
   await screenshotAtTop(page, `compare_${width}.png`);
   const checks = [
@@ -172,6 +172,10 @@ async function compareInteractions(page, width) {
           await assertSample(page, demo);
           await waitForPrediction(page, tab);
           snapshots.push({demo, tab, metrics: (await page.getByTestId('stMetricValue').allInnerTexts()).slice(0, tab === 'both' ? 8 : 3)});
+          if (tab === 'both') {
+            const [one, two, pair] = snapshots.slice(-3).map(item => item.metrics);
+            assert.deepEqual([pair[0], pair[1], pair[4], pair[5]], [one[0], one[1], two[0], two[1]]);
+          }
           if (demo === 'moderate_1') {
             await screenshotAtTop(page, `${tab}_${width}.png`);
             await inspectLens(page, tab, width);
@@ -179,7 +183,13 @@ async function compareInteractions(page, width) {
           }
           current = tab;
         }
-        console.log(`Passed ${width}px ${demo} across three prediction views`);
+        await openTab(page, width, 'compare');
+        await page.getByRole('heading', {name: 'Evaluation caveats'}).waitFor({timeout: 45000});
+        await page.waitForURL(url => url.searchParams.get('sample') === demo);
+        await assertLayout(page);
+        assert.equal(await page.getByTestId('stSidebar').filter({visible: true}).count(), 0);
+        current = 'compare';
+        console.log(`Passed ${width}px ${demo} across all four views`);
       }
       if (full && width === 1440) await page.emulateMedia({reducedMotion: 'no-preference'});
       await compareInteractions(page, width);
@@ -219,4 +229,3 @@ async function compareInteractions(page, width) {
     await browser.close();
   }
 })().catch(error => { console.error(error); process.exitCode = 1; });
-

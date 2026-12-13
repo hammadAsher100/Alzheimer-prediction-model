@@ -57,7 +57,8 @@ def comparison_table(evaluation: Evaluation, split: str) -> None:
     section("Metric comparison")
     with st.container(border=True, key="evaluation-table"):
         models = {key: evaluation.split(key, split) for key in MODEL_NAMES}
-        columns = ["Metric", *(MODEL_NAMES[key] for key in MODEL_NAMES)]
+        models = {key: data for key, data in models.items() if data}
+        columns = ["Metric", *(MODEL_NAMES[key] for key in models)]
         rows = []
         styled_best = {}
         for code, label in TABLE_METRICS.items():
@@ -86,9 +87,7 @@ def comparison_table(evaluation: Evaluation, split: str) -> None:
             st.download_button("Download metrics CSV", table.to_csv(index=False), f"model_comparison_{split}.csv", mime="text/csv", icon=":material/download:")
         else:
             st.info(f"No metrics were exported for the {SPLIT_NAMES[split]} split.")
-        missing = [MODEL_NAMES[key] for key, value in models.items() if not value]
-        if missing:
-            st.caption(f"Unavailable for {SPLIT_NAMES[split]} · {', '.join(missing)}")
+
 
 
 def class_metrics(evaluation: Evaluation, split: str, stages: Sequence[str]) -> None:
@@ -164,6 +163,8 @@ def fit_and_history(evaluation: Evaluation) -> None:
         card_heading("Training history")
         metric = st.pills("Epoch metric", ("Loss", "Accuracy", "Macro F1"), default="Loss", key="compare_history_metric") or "Loss"
         show_chart(training_history(evaluation, metric), "compare_history")
+        if metric == "Macro F1" and all("train_macro_f1" not in evaluation.csv("history", key) for key in MODEL_KEYS):
+            st.caption("The training logs record macro F1 on validation scans only.")
 
 
 def calibration(evaluation: Evaluation, split: str) -> None:
@@ -266,8 +267,10 @@ def compare() -> None:
         show_chart(efficiency(evaluation, split), "compare_efficiency")
     with st.container(border=True, key="caveat"):
         card_heading("Evaluation caveats")
-        st.write("The evaluation split keeps related MRI slices together in pseudo-patient groups. The Moderate stage includes few groups and a small test set, so its Wilson recall interval is wide. Interpret that stage’s result with the support count and interval in view.")
+        st.write("Groups are estimated from image similarity because patient identifiers are unavailable. Related slices may still cross splits.")
+        moderate = evaluation.split("model1", "test").get("per_class", {}).get("ModerateDemented", {})
+        if moderate:
+            st.write(f"The Moderate class has only {moderate['support']} test scans. Model 1’s recall of {percent(moderate['recall'])} has a Wilson 95% interval of {percent(moderate['recall_ci95_low'])} to {percent(moderate['recall_ci95_high'])}. The interval treats scans as independent, even though several may come from the same group.")
 
 
 compare()
-
