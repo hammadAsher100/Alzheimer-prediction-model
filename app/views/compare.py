@@ -1,4 +1,4 @@
-"""Offline evaluation dashboard. This view never imports inference."""
+"""Compare aggregate model metrics and CPU efficiency from saved evaluation tables."""
 
 from __future__ import annotations
 

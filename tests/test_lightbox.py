@@ -69,6 +69,10 @@ def test_compare_runs_without_the_model_module(monkeypatch, tmp_path):
     assert not app.exception
     assert app.metric[0].value == "79.0%"
     assert app.metric[0].delta == "+6.0 pp"
+    html = "\n".join(element.proto.body for element in app.get("html"))
+    assert "Efficiency frontier" in html
+    assert "Evaluation caveats" not in html
+    assert "Misclassified scans" not in html
 
 
 def test_tta_uses_checkpoint_metadata_and_cache_scan(monkeypatch):
