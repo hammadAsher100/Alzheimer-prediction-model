@@ -148,7 +148,7 @@
 
 [data-testid='stVerticalBlockBorderWrapper'] { border-color: var(--lightbox-line); }
 [class*='st-key-panel-'], [class*='st-key-result-'], .st-key-scan-controls,
-.st-key-empty-lightbox, .st-key-evaluation-table, .st-key-compare-controls, .st-key-caveat {
+.st-key-empty-lightbox, .st-key-evaluation-table, .st-key-compare-controls {
   background-color: var(--lightbox-panel);
   border-radius: 0.62rem;
   animation: lightbox-enter 270ms ease-out both;

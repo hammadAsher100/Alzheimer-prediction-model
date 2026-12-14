@@ -125,18 +125,3 @@ class Evaluation:
             return pd.DataFrame(values, index=STAGES, columns=STAGES, dtype=float) if values is not None else pd.DataFrame()
         except (TypeError, ValueError):
             return pd.DataFrame()
-
-    def gallery(self) -> pd.DataFrame:
-        """Find only the test thumbnails recorded by this evaluation."""
-        if not self.summary.get("misclassified_thumbs_count") or not self.results.get("test"):
-            return pd.DataFrame()
-        return self.read_csv(self.directory / "thumbs" / "thumbs_manifest.csv", ("thumb", "true_label"))
-
-    def thumbnail(self, name: str) -> Path | None:
-        directory = self.directory / "thumbs"
-        path = directory / name
-        if Path(name).name == name and path.is_file() and path.resolve().is_relative_to(directory.resolve()):
-            return path
-        return None
-
-

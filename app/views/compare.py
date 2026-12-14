@@ -210,41 +210,6 @@ def agreement_statistics(evaluation: Evaluation) -> None:
             st.caption(f"Resampling pseudo-patient groups puts the 95% interval for Model B minus Model A macro F1 at {points(low)} to {points(high)}.")
 
 
-def gallery(evaluation: Evaluation) -> None:
-    section("Misclassified scans", "Thumbnails of exported test-set errors.")
-    table = evaluation.gallery()
-    if table.empty:
-        st.info("Misclassified test thumbnails are unavailable.", icon=":material/info:")
-        return
-    available = [model for model in MODEL_KEYS if f"{model}_pred" in table]
-    if not available:
-        st.info("The thumbnail manifest is missing model predictions.", icon=":material/info:")
-        return
-    with st.container(border=True, key="panel-compare-gallery"):
-        a, b, c = st.columns(3)
-        model = a.selectbox("Gallery model", available, format_func=MODEL_NAMES.__getitem__, key="compare_gallery_model")
-        true = b.selectbox("True stage", ("All stages", *STAGES), format_func=stage_name, key="compare_gallery_true")
-        pred = c.selectbox("Predicted stage", ("All stages", *STAGES), format_func=stage_name, key="compare_gallery_pred")
-        field = f"{model}_pred"
-        matches = table.loc[table[field].isin(STAGES) & (table[field] != table["true_label"])]
-        if true != "All stages":
-            matches = matches.loc[matches["true_label"] == true]
-        if pred != "All stages":
-            matches = matches.loc[matches[field] == pred]
-        thumbnails = [(path, row) for _, row in matches.iterrows() if (path := evaluation.thumbnail(str(row["thumb"])))]
-        if not thumbnails:
-            st.info("No exported errors match these filters.")
-            return
-        size = 8
-        pages = (len(thumbnails) + size - 1) // size
-        page = st.slider("Gallery page", 1, pages, 1, key="compare_gallery_page") if pages > 1 else 1
-        st.caption(f"{len(thumbnails)} matching scans")
-        for start in range((page - 1) * size, min(page * size, len(thumbnails)), 4):
-            for column, (path, row) in zip(st.columns(4), thumbnails[start : start + 4]):
-                caption = f"{stage_name(row['true_label'])} → {stage_name(row[field])}"
-                column.image(str(path), caption=caption, width="stretch")
-
-
 def compare() -> None:
     evaluation = Evaluation()
     hero("Compare Models", "Review how the models performed across the evaluation splits.", "Offline evaluation")
@@ -265,17 +230,10 @@ def compare() -> None:
     fit_and_history(evaluation)
     calibration(evaluation, split)
     agreement_statistics(evaluation)
-    gallery(evaluation)
     section("Efficiency frontier")
     with st.container(border=True, key="panel-compare-efficiency"):
         card_heading("Accuracy and CPU latency", "Bubble area represents parameter count. CPU latency is the median from the evaluation export.")
         show_chart(efficiency(evaluation, split), "compare_efficiency")
-    with st.container(border=True, key="caveat"):
-        card_heading("Evaluation caveats")
-        st.write("Groups are estimated from image similarity because patient identifiers are unavailable. Related slices may still cross splits.")
-        moderate = evaluation.split("model1", "test").get("per_class", {}).get("ModerateDemented", {})
-        if moderate:
-            st.write(f"The Moderate class has only {moderate['support']} test scans. Model A’s recall of {percent(moderate['recall'])} has a Wilson 95% interval of {percent(moderate['recall_ci95_low'])} to {percent(moderate['recall_ci95_high'])}. The interval treats scans as independent, even though several may come from the same group.")
 
 
 compare()

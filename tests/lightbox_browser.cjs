@@ -94,14 +94,15 @@ async function screenshotAtTop(page, filename) {
 
 async function compareInteractions(page, width) {
   // The final demo leaves the dashboard open.
-  await page.getByRole('heading', { name: 'Evaluation caveats' }).waitFor({timeout: 45000});
+  await page.getByRole('heading', { name: 'Efficiency frontier' }).waitFor({timeout: 45000});
+  assert.equal(await page.getByText(/^(Evaluation caveats|Misclassified scans)$/).count(), 0);
   await assertLayout(page);
   await page.getByText('Confusion matrices across Train, Val and Test', {exact:true}).click();
   await verifyCharts(page);
   await screenshotAtTop(page, `compare_${width}.png`);
   const checks = [
     'Test-set performance', 'Confusion matrices', 'ROC and precision–recall', 'Overfitting and training history',
-    'Calibration', 'Agreement and statistical significance', 'Misclassified scans', 'Efficiency frontier',
+    'Calibration', 'Agreement and statistical significance', 'Efficiency frontier',
   ];
   for (const name of checks) await page.getByRole('heading', {name, exact:true}).waitFor();
   if (!full) return;
@@ -177,7 +178,7 @@ async function compareInteractions(page, width) {
           current = tab;
         }
         await openTab(page, width, 'compare');
-        await page.getByRole('heading', {name: 'Evaluation caveats'}).waitFor({timeout: 45000});
+        await page.getByRole('heading', {name: 'Efficiency frontier'}).waitFor({timeout: 45000});
         await page.waitForURL(url => url.searchParams.get('sample') === demo);
         await assertLayout(page);
         assert.equal(await page.getByTestId('stSidebar').filter({visible: true}).count(), 0);
