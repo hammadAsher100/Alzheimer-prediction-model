@@ -58,5 +58,65 @@
       160
     ],
     "csv_sha256": "12ff28612bd585187559b1ee096f229387e021ca56a8b15de631fa27e40c6651"
+  },
+  "predictions_model1_v3_train.csv": {
+    "weights_sha256": "14f43719f20acea39da12c946a5baa30e0794019db13984b801149cc944025e0",
+    "split_sha256": "e0886c7307cb648aac31e8441a9235689aac65ff71c8dfec16496e080fd98733",
+    "tta": true,
+    "image_size": [
+      224,
+      224
+    ],
+    "csv_sha256": "9b1012cf675abff02695d449458212e05ea6ae16eabb4b66dc44b1e8ea6da3e0"
+  },
+  "predictions_model2_v3_train.csv": {
+    "weights_sha256": "f9242f1b7b67137c272d302f94353d2e5e2e7c9316edc3d934d6b7b7758c984c",
+    "split_sha256": "e0886c7307cb648aac31e8441a9235689aac65ff71c8dfec16496e080fd98733",
+    "tta": true,
+    "image_size": [
+      224,
+      224
+    ],
+    "csv_sha256": "c9c1f1444da4bde0e417d90850193d822dd14976239f7a8834f6760ce50be47d"
+  },
+  "predictions_model1_v3_val.csv": {
+    "weights_sha256": "14f43719f20acea39da12c946a5baa30e0794019db13984b801149cc944025e0",
+    "split_sha256": "e0886c7307cb648aac31e8441a9235689aac65ff71c8dfec16496e080fd98733",
+    "tta": true,
+    "image_size": [
+      224,
+      224
+    ],
+    "csv_sha256": "432be1d2c6965abb87dce7b98eefc62bcaf43bc606e7a09b9fb21bca5cff943e"
+  },
+  "predictions_model2_v3_val.csv": {
+    "weights_sha256": "f9242f1b7b67137c272d302f94353d2e5e2e7c9316edc3d934d6b7b7758c984c",
+    "split_sha256": "e0886c7307cb648aac31e8441a9235689aac65ff71c8dfec16496e080fd98733",
+    "tta": true,
+    "image_size": [
+      224,
+      224
+    ],
+    "csv_sha256": "ecc65a28e765fbe11321a9808dd14db7e69da1fe59fb787d29e370c8a249f60a"
+  },
+  "predictions_model1_v3_test.csv": {
+    "weights_sha256": "14f43719f20acea39da12c946a5baa30e0794019db13984b801149cc944025e0",
+    "split_sha256": "e0886c7307cb648aac31e8441a9235689aac65ff71c8dfec16496e080fd98733",
+    "tta": true,
+    "image_size": [
+      224,
+      224
+    ],
+    "csv_sha256": "81c03c62320ff92204883025760c4be4bc88413860252ec419c16b0870f99e80"
+  },
+  "predictions_model2_v3_test.csv": {
+    "weights_sha256": "f9242f1b7b67137c272d302f94353d2e5e2e7c9316edc3d934d6b7b7758c984c",
+    "split_sha256": "e0886c7307cb648aac31e8441a9235689aac65ff71c8dfec16496e080fd98733",
+    "tta": true,
+    "image_size": [
+      224,
+      224
+    ],
+    "csv_sha256": "52e6684dac08141097adf7fd677ac12c4afb772ba62fa4e45bfa6e8afe745bdb"
   }
 }

@@ -1,0 +1,62 @@
+{
+  "predictions_model1_v2_train.csv": {
+    "weights_sha256": "0a8310c08bc84c81caff49cf34846bc706747d76fe651b564c5d0789f4c4990d",
+    "split_sha256": "e0886c7307cb648aac31e8441a9235689aac65ff71c8dfec16496e080fd98733",
+    "tta": true,
+    "image_size": [
+      160,
+      160
+    ],
+    "csv_sha256": "0e15f397e04d5404eefef426f14fe64221e4b9e0b6603c8317798a2cd059c307"
+  },
+  "predictions_model2_v2_train.csv": {
+    "weights_sha256": "665121d15069db82593bbe730bb93997b9cf3958a9648e6e3d780ed90912cc32",
+    "split_sha256": "e0886c7307cb648aac31e8441a9235689aac65ff71c8dfec16496e080fd98733",
+    "tta": true,
+    "image_size": [
+      160,
+      160
+    ],
+    "csv_sha256": "71deafa760c6a1e35d92400080a76305bff61249d565afa3c32b280a27cfd2f1"
+  },
+  "predictions_model1_v2_val.csv": {
+    "weights_sha256": "0a8310c08bc84c81caff49cf34846bc706747d76fe651b564c5d0789f4c4990d",
+    "split_sha256": "e0886c7307cb648aac31e8441a9235689aac65ff71c8dfec16496e080fd98733",
+    "tta": true,
+    "image_size": [
+      160,
+      160
+    ],
+    "csv_sha256": "e41d4a4f45e13ed5335fd59b7b578ad81b8df8e45bd50790687d4b585d6774ac"
+  },
+  "predictions_model2_v2_val.csv": {
+    "weights_sha256": "665121d15069db82593bbe730bb93997b9cf3958a9648e6e3d780ed90912cc32",
+    "split_sha256": "e0886c7307cb648aac31e8441a9235689aac65ff71c8dfec16496e080fd98733",
+    "tta": true,
+    "image_size": [
+      160,
+      160
+    ],
+    "csv_sha256": "5caee62ac68170dc9e3c247db7a46129258e6d5d7cd0a66e32b44af4db8ee60e"
+  },
+  "predictions_model1_v2_test.csv": {
+    "weights_sha256": "0a8310c08bc84c81caff49cf34846bc706747d76fe651b564c5d0789f4c4990d",
+    "split_sha256": "e0886c7307cb648aac31e8441a9235689aac65ff71c8dfec16496e080fd98733",
+    "tta": true,
+    "image_size": [
+      160,
+      160
+    ],
+    "csv_sha256": "1689ac3ba8259e04f4afed2a98d1b5433db2dc4886f352f667d09354b926b2e6"
+  },
+  "predictions_model2_v2_test.csv": {
+    "weights_sha256": "665121d15069db82593bbe730bb93997b9cf3958a9648e6e3d780ed90912cc32",
+    "split_sha256": "e0886c7307cb648aac31e8441a9235689aac65ff71c8dfec16496e080fd98733",
+    "tta": true,
+    "image_size": [
+      160,
+      160
+    ],
+    "csv_sha256": "12ff28612bd585187559b1ee096f229387e021ca56a8b15de631fa27e40c6651"
+  }
+}

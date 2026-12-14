@@ -36,7 +36,7 @@ IDX_TO_CLASS = {idx: name for idx, name in enumerate(CLASS_NAMES)}
 SEED = 42
 
 # Defaults for the CLI, evaluation and Streamlit. Training keeps its own settings.
-INFERENCE_TAG = "v2"
+INFERENCE_TAG = "v3"
 INFERENCE_TTA = True
 
 # Hardware & CPU tier settings

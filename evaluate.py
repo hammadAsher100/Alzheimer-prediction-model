@@ -42,7 +42,7 @@ def parse_args() -> argparse.Namespace:
                         help="Models to evaluate (missing checkpoints are skipped gracefully).")
     parser.add_argument("--splits", nargs="+", default=["train", "val", "test"],
                         choices=["train", "val", "test"])
-    parser.add_argument("--tag", choices=["v1", "v2"], default=config.INFERENCE_TAG)
+    parser.add_argument("--tag", choices=["v1", "v2", "v3"], default=config.INFERENCE_TAG)
     parser.add_argument("--tta", action=argparse.BooleanOptionalAction, default=config.INFERENCE_TTA)
     parser.add_argument("--verify-exports", action="store_true",
                         help="Check both exports against selection_val.csv before allowing test inference.")

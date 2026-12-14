@@ -35,11 +35,11 @@ class PublishedBundleTest(TestCase):
 
     def test_selected_weights(self):
         self.assertTrue(self.summary["tta"])
-        self.assertEqual(self.summary["tag"], "v2")
+        self.assertEqual(self.summary["tag"], "v3")
         for key in ("model1", "model2"):
             meta = self.summary["models"][key]
-            self.assertEqual(meta["image_size"], [160, 160])
-            self.assertEqual(meta["checkpoint"], f"models/{key}_v2.pt")
+            self.assertEqual(meta["image_size"], [224, 224])
+            self.assertEqual(meta["checkpoint"], f"models/{key}_v3.pt")
             self.assertEqual(digest(ROOT / meta["checkpoint"]), meta["sha256"])
             check = self.summary["export_validation"][key]
             self.assertLessEqual(abs(check["source_macro_f1"] - check["export_macro_f1"]), .001)
@@ -58,7 +58,7 @@ class PublishedBundleTest(TestCase):
                     csv_row, = [r for r in table if r["split"] == split and r["model_key"] == key]
                     for metric in ("accuracy", "balanced_accuracy", "macro_f1", "macro_ovr_auc", "ece"):
                         self.assertEqual(float(csv_row[metric]), stats[metric])
-                    pred = rows(METRICS / f"predictions_{key}_v2_{split}.csv")
+                    pred = rows(METRICS / f"predictions_{key}_v3_{split}.csv")
                     self.assertEqual([(r["path"], r["true_label"], r["group_id"]) for r in pred], expected)
                     cm = stats["confusion_matrix"]
                     self.assertEqual([sum(r) for r in cm], [c["support"] for c in stats["per_class"].values()])
@@ -69,7 +69,7 @@ class PublishedBundleTest(TestCase):
                         self.assertEqual(len(groups), 4)
                         self.assertEqual(sum(r["n"] for r in groups), n)
             for name in ("comparison_bars", "roc_curves", "confusion_model1", "confusion_model2"):
-                with Image.open(ROOT / "outputs" / "figures" / f"{name}_v2_{split}.png") as figure:
+                with Image.open(ROOT / "outputs" / "figures" / f"{name}_v3_{split}.png") as figure:
                     figure.verify()
 
     def test_paired_statistics_and_gallery(self):

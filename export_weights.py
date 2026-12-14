@@ -16,7 +16,7 @@ from common.preprocess import parse_image_size
 from common.utils import load_checkpoint
 
 
-TAGS = ("v1", "v2")
+TAGS = ("v1", "v2", "v3")
 
 
 def _prepare_export(source: Path, staged: Path, model_key: str, tag: str) -> None:

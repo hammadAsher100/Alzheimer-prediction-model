@@ -1,6 +1,8 @@
 model_key,tag,checkpoint,image_size,tta,n,macro_f1,selected
 model1,v1,model1_best.pt,128,True,917,0.78249,False
 model2,v1,model2_best.pt,128,True,917,0.80246,False
-model1,v2,model1_v2_best.pt,160,True,917,0.8041,True
+model1,v2,model1_v2_best.pt,160,True,917,0.8041,False
 model2,v2,model2_v2_stage1_best.pt,160,True,917,0.80507,False
-model2,v2,model2_v2_best.pt,160,True,917,0.80773,True
+model2,v2,model2_v2_best.pt,160,True,917,0.80773,False
+model1,v3,model1_v3_best.pt,224,True,917,0.83816,True
+model2,v3,model2_v3_best.pt,224,True,917,0.86001,True

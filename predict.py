@@ -13,7 +13,7 @@ from inference import load_models, predict
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Predict Alzheimer stage using Model 1 and Model 2.")
     parser.add_argument("--image", type=Path, required=True, help="Path to input MRI slice image.")
-    parser.add_argument("--tag", choices=["v1", "v2"], default=config.INFERENCE_TAG)
+    parser.add_argument("--tag", choices=["v1", "v2", "v3"], default=config.INFERENCE_TAG)
     parser.add_argument("--model1-ckpt", type=Path, default=None, help="Optional explicit Model 1 checkpoint.")
     parser.add_argument("--model2-ckpt", type=Path, default=None, help="Optional explicit Model 2 checkpoint.")
     parser.add_argument("--tta", action=argparse.BooleanOptionalAction, default=config.INFERENCE_TTA)
