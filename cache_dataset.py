@@ -1,10 +1,9 @@
-"""cache_dataset.py - Pre-resize splits to uint8 .npy caches and populate demo_images/."""
+"""cache_dataset.py - Pre-resize splits to uint8 .npy caches."""
 
 from __future__ import annotations
 
 import argparse
 import csv
-import shutil
 from collections import defaultdict
 
 import numpy as np
@@ -19,14 +18,6 @@ from common.utils import (
     setup_logger,
 )
 
-DEMO_PREFIX = {
-    "NonDemented": "non",
-    "VeryMildDemented": "verymild",
-    "MildDemented": "mild",
-    "ModerateDemented": "moderate",
-}
-
-
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Cache resized uint8 .npy images per split.")
     parser.add_argument(
@@ -36,6 +27,7 @@ def parse_args() -> argparse.Namespace:
         help="Target size: e.g. '128', '160', or '208x176' (HxW).",
     )
     parser.add_argument("--smoke", action="store_true", help="Cache at most 16 images per split.")
+    parser.add_argument("--development-only", action="store_true", help="Prepare train and validation only.")
     return parser.parse_args()
 
 
@@ -58,7 +50,7 @@ def main() -> int:
     tag = image_size_tag((h, w))
     cache_meta = {"image_size": [h, w], "tag": tag, "smoke": args.smoke, "splits": {}}
 
-    for sp in ("train", "val", "test"):
+    for sp in (("train", "val") if args.development_only else ("train", "val", "test")):
         rows = by_split[sp]
         if args.smoke:
             rows = rows[:16]
@@ -91,21 +83,6 @@ def main() -> int:
 
     if not args.smoke:
         save_json(cache_meta, config.CACHE_DIR / f"cache_meta_{tag}.json")
-
-        test_by_cls: dict[str, list[dict]] = defaultdict(list)
-        for r in by_split["test"]:
-            test_by_cls[r["label"]].append(r)
-
-        copied_demo = []
-        for cls_name in config.CLASS_NAMES:
-            prefix = DEMO_PREFIX[cls_name]
-            samples = sorted(test_by_cls[cls_name], key=lambda x: x["filepath"])[:2]
-            for k, s in enumerate(samples, start=1):
-                src = config.PROJECT_ROOT / s["filepath"]
-                dst = config.DEMO_DIR / f"{prefix}_{k}{src.suffix.lower()}"
-                shutil.copy2(src, dst)
-                copied_demo.append(dst.name)
-        logger.info("Populated demo_images/ with %d test samples: %s", len(copied_demo), copied_demo)
 
     return 0
 

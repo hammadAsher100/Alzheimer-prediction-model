@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import math
+import random
 import time
 from pathlib import Path
 from typing import Any, Callable
@@ -189,6 +190,18 @@ def train_model(
         best_epoch = int(ckpt.get("best_epoch", 0))
         epochs_no_improve = int(ckpt.get("epochs_no_improve", 0))
         history = list(ckpt.get("history", []))
+        if "rng" in ckpt:
+            state = ckpt["rng"]
+            torch.set_rng_state(state["torch"].cpu())
+            random.setstate(state["python"])
+            kind, keys, pos, has_gauss, cached = state["numpy"]
+            np.random.set_state((kind, np.asarray(keys, dtype=np.uint32), pos, has_gauss, cached))
+            if state.get("cuda") and torch.cuda.is_available():
+                torch.cuda.set_rng_state_all([x.cpu() for x in state["cuda"]])
+            if state["sampler"] is not None:
+                train_loader.sampler.generator.set_state(state["sampler"].cpu())
+        else:
+            logger.warning("Legacy checkpoint lacks RNG state. Resume is not bit-exact.")
         if continue_from_ckpt is not None:
             base_ep = int(load_checkpoint(continue_from_ckpt, map_location="cpu").get("epoch", 0))
             end_epoch = base_ep + epochs
@@ -306,7 +319,16 @@ def train_model(
         else:
             epochs_no_improve += 1
 
+        sampler_rng = getattr(train_loader.sampler, "generator", None)
+        kind, keys, pos, has_gauss, cached = np.random.get_state()
         ckpt_payload = {
+            "rng": {
+                "torch": torch.get_rng_state(), "python": random.getstate(),
+                "numpy": (kind, keys.tolist(), pos, has_gauss, cached),
+                "cuda": torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None,
+                "sampler": sampler_rng.get_state() if sampler_rng is not None else None,
+            },
+            "validation": val_metrics,
             "epoch": epoch,
             "model_state_dict": eval_state_dict,
             "raw_model_state_dict": {k: v.detach().clone() for k, v in model.state_dict().items()} if ema is not None else None,

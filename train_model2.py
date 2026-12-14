@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import argparse
+import csv
+from collections import Counter
 import time
 from pathlib import Path
 
@@ -24,7 +26,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--tag", type=str, default="v1", help="Run tag ('v1' or 'v2').")
     parser.add_argument("--variant", choices=["atto", "femto", "pico", "nano"], default=config.CONVNEXT_VARIANT)
     parser.add_argument("--branch-b-name", type=str, default=config.ESTABLISHED_BACKBONE)
-    parser.add_argument("--imbalance", choices=["plain", "class_weight", "sampler"], default=config.IMBALANCE_STRATEGY)
+    parser.add_argument("--imbalance", choices=["plain", "class_weight", "sampler", "group_sampler"], default=config.IMBALANCE_STRATEGY)
     parser.add_argument("--stage1-epochs", type=int, default=config.HYBRID_STAGE1_EPOCHS)
     parser.add_argument("--stage2-epochs", type=int, default=config.HYBRID_STAGE2_EPOCHS)
     parser.add_argument("--ema", type=float, default=0.0, help="EMA decay during Stage 2 (e.g. 0.999).")
@@ -114,6 +116,13 @@ def make_aux_loss_fn(criterion: nn.Module, aux_weight: float):
     return loss_fn
 
 
+def group_weights(labels, groups):
+    """Keep equal class mass, temper repeated slices inside each class."""
+    counts = Counter(zip(labels, groups, strict=True))
+    w = np.array([counts[c, g] ** -0.5 for c, g in zip(labels, groups)])
+    return w / np.bincount(labels, weights=w)[labels]
+
+
 def main() -> int:
     args = parse_args()
     ensure_dirs()
@@ -141,10 +150,17 @@ def main() -> int:
         train_loader = make_dataloader(train_ds, batch_size=args.batch_size, is_train=True)
         weights = compute_class_weights(train_ds.labels, config.NUM_CLASSES).to(device)
         criterion = nn.CrossEntropyLoss(weight=weights, label_smoothing=config.LABEL_SMOOTHING)
-    elif args.imbalance == "sampler":
+    elif args.imbalance in ("sampler", "group_sampler"):
         train_loader = make_dataloader(
             train_ds, batch_size=args.batch_size, is_train=True, use_weighted_sampler=True, labels_for_sampler=train_ds.labels
         )
+        if args.imbalance == "group_sampler":
+            with config.SPLITS_CSV.open(encoding="utf-8-sig") as f:
+                rows = [r for r in csv.DictReader(f) if r["split"] == "train"]
+            if args.smoke or not np.array_equal(train_ds.labels, [int(r["class_idx"]) for r in rows]):
+                raise ValueError("Group sampling requires the full manifest-ordered training cache")
+            weights = group_weights(train_ds.labels, [r["group_id"] for r in rows])
+            train_loader.sampler.weights = torch.from_numpy(weights)
         criterion = nn.CrossEntropyLoss(label_smoothing=config.LABEL_SMOOTHING)
     else:
         train_loader = make_dataloader(train_ds, batch_size=args.batch_size, is_train=True)
@@ -169,6 +185,8 @@ def main() -> int:
         branch_a_ckpt=branch_a_ckpt,
     ).to(device)
 
+    if device.type == "cpu" and args.imbalance == "group_sampler":
+        model.to(memory_format=torch.channels_last)
     aux_fn = make_aux_loss_fn(criterion, args.aux_weight)
     s1_epochs = 1 if args.smoke else args.stage1_epochs
     s2_epochs = 1 if args.smoke else args.stage2_epochs

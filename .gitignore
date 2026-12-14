@@ -39,3 +39,7 @@ outputs/probes/
 
 # Frontend tooling if any
 node_modules/
+
+# Local release checks and ephemeral sprint state
+/tmp/
+/outputs/outputs/experiments/final_sprint/
