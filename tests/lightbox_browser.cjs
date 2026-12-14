@@ -29,6 +29,8 @@ const mobile = {model1: 'Model A', model2: 'Model B', both: 'Both', compare: 'Co
 const findings = {full, widths: []};
 
 async function assertLayout(page) {
+  assert.equal(await page.locator('.project-note').count(), 0);
+  assert.equal(await page.getByText('educational project, not a diagnostic tool', {exact:true}).count(), 0);
   const tabs = page.locator('.st-key-desktop-nav a:visible, .st-key-mobile-nav a:visible');
   const rects = await tabs.evaluateAll(links => links.map(link => link.getBoundingClientRect().toJSON()));
   assert.equal(rects.length, 4);
@@ -144,7 +146,6 @@ async function compareInteractions(page, width) {
       });
       await page.goto(origin);
       await page.getByRole('heading', {name: 'Load a scan to begin'}).waitFor();
-      await page.getByText('educational project, not a diagnostic tool', {exact: true}).waitFor();
       await assertLayout(page);
       if (width === 1440) {
         for (const w of [1242, 880, 320, 1440]) {
@@ -201,7 +202,6 @@ async function compareInteractions(page, width) {
       await page.locator('figcaption').getByText('mild_1.jpg', {exact:true}).waitFor();
       await page.getByRole('button', {name:'Clear scan'}).click();
       await page.getByRole('heading', {name: 'Load a scan to begin'}).waitFor();
-      await page.getByText('educational project, not a diagnostic tool', {exact: true}).waitFor();
       assert.equal(new URL(page.url()).searchParams.get('sample'), null);
       await assertLayout(page);
       findings.widths.push({width, snapshots, errors, external, contrast: violationMap});

@@ -42,8 +42,6 @@ def frame(show_scans: bool) -> None:
         f"{ambient}"
         '<div class="lightbox-brand"><span class="lightbox-mark" aria-hidden="true"></span>'
         '<span>Radiology Lightbox</span></div>'
-        '<footer class="project-note"><span aria-hidden="true"></span>'
-        'educational project, not a diagnostic tool</footer>'
     )
 
 

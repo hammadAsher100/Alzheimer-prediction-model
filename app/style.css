@@ -13,7 +13,7 @@
 [data-testid='stSidebar'], [data-testid='stSidebarCollapsedControl'],
 [data-testid='stToolbarActions'], [data-testid='stAppDeployButton'],
 [data-testid='stMainMenu'], [data-testid='stDecoration'], #MainMenu,
-[data-testid='stStatusWidget'], [data-testid='stExpandSidebarButton'], footer:not(.project-note) { display: none !important; }
+[data-testid='stStatusWidget'], [data-testid='stExpandSidebarButton'], footer { display: none !important; }
 
 [data-testid='stHeader'] {
   position: fixed;
@@ -41,7 +41,7 @@
 [data-testid='stLayoutWrapper']:has(> .st-key-mobile-nav),
 [data-testid='stElementContainer']:has(.lightbox-brand) { position: absolute; width: 0; height: 0; }
 [data-testid='stMainBlockContainer'] {
-  padding: 4.1rem clamp(1rem, 4vw, 3.5rem) 6rem;
+  padding: 4.1rem clamp(1rem, 4vw, 3.5rem) 3rem;
   max-width: 1450px;
 }
 [data-testid='stMainBlockContainer'] [data-testid='stVerticalBlock'] { min-width: 0; }
@@ -79,25 +79,6 @@
 }
 .lightbox-mark::before { width: 55%; height: 1px; }
 .lightbox-mark::after { width: 1px; height: 55%; }
-.project-note {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.62rem;
-  position: fixed;
-  z-index: 1000;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  min-height: 2.65rem;
-  padding: 0.55rem 1rem;
-  border-top: 1px solid #3c3020;
-  background: #12100e;
-  color: #e7d4b8;
-  font: 400 0.76rem/1.4 var(--lightbox-body);
-  text-align: center;
-}
-.project-note span { width: 0.36rem; height: 0.36rem; background: var(--lightbox-amber); transform: rotate(45deg); flex: none; }
 .lightbox-ambient { position: fixed; inset: 0; overflow: hidden; z-index: 0; pointer-events: none; }
 .lightbox-ambient::after {
   content: '';
@@ -332,7 +313,7 @@
 }
 
 @media (max-width: 640px) {
-  [data-testid='stMainBlockContainer'] { padding: 4.1rem 0.95rem 5rem; }
+  [data-testid='stMainBlockContainer'] { padding: 4.1rem 0.95rem 2rem; }
   [data-testid='stHorizontalBlock'] { flex-direction: column; align-items: stretch; gap: 0.65rem; }
   [data-testid='stHorizontalBlock'] > [data-testid='stColumn'] { width: 100% !important; flex: 1 1 auto; }
   .lightbox-hero { padding: 0.89rem 0 1.2rem; }
