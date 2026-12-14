@@ -3,13 +3,15 @@
 from __future__ import annotations
 
 import logging
+import hashlib
+import json
 from threading import Lock
 from typing import Any
 
 from PIL import Image
 import streamlit as st
 
-from app.settings import MODEL_NAMES
+from app.settings import MODEL_NAMES, METRICS_DIR, ROOT, STAGES
 
 LOGGER = logging.getLogger(__name__)
 
@@ -22,7 +24,15 @@ def _load_model(key: str) -> tuple[Any, dict, Lock]:
 
     torch.set_num_threads(2)
     loader = {"model1": inference.load_model1, "model2": inference.load_model2}[key]
-    model, metadata = loader()
+    summary = json.loads((METRICS_DIR / "summary.json").read_text(encoding="utf-8"))
+    record = summary["models"][key]
+    path = ROOT / "models" / f"{key}_{record['tag']}.pt"
+    if path != ROOT / record["checkpoint"] or hashlib.sha256(path.read_bytes()).hexdigest() != record["sha256"]:
+        raise ValueError("Checkpoint does not match the evaluated release")
+    model, metadata = loader(path, device="cpu")
+    if (list(metadata["image_size"]) != record["image_size"] or tuple(metadata["class_names"]) != STAGES
+            or metadata["tag"] != record["tag"] or summary["tta"] is not True):
+        raise ValueError("Inference configuration does not match the evaluated release")
     return model, metadata, Lock()
 
 
@@ -49,19 +59,12 @@ def run_models(image: Image.Image, keys: tuple[str, ...]) -> dict:
             st.stop()
         options = {"image_size": meta["image_size"], "class_names": meta["class_names"]}
         try:
-            # Grad-CAM registers hooks and writes gradients on the shared cached model.
             with lock:
                 prediction = inference.predict_single(model, image, tta=True, **options)
-                try:
-                    cam = inference.gradcam(model, image, target_class=prediction["predicted_idx"], alpha=1.0, **options)
-                except Exception as exc:
-                    LOGGER.warning("Grad-CAM failed for %s (%s)", key, type(exc).__name__)
-                    _load_model.clear(key)
-                    cam = None
         except Exception as exc:
             LOGGER.warning("Prediction failed for %s (%s)", key, type(exc).__name__)
             st.error(f"{MODEL_NAMES[key]} could not process this scan. Try a different image.", icon=":material/error:")
             st.stop()
-        results[key] = {"prediction": prediction, "cam": cam, "meta": meta}
+        results[key] = {"prediction": prediction, "meta": meta}
     return {key: results[key] for key in keys}
 

@@ -71,7 +71,7 @@ def test_compare_runs_without_the_model_module(monkeypatch, tmp_path):
     assert app.metric[0].delta == "+6.0 pp"
 
 
-def test_tta_and_gradcam_use_checkpoint_metadata_and_cache_scan(monkeypatch):
+def test_tta_uses_checkpoint_metadata_and_cache_scan(monkeypatch):
     calls = []
     metadata = {"image_size": (144, 160), "class_names": list(reversed(STAGES))}
     picture = Image.new("L", (12, 10))
@@ -80,18 +80,14 @@ def test_tta_and_gradcam_use_checkpoint_metadata_and_cache_scan(monkeypatch):
         calls.append(("predict", model, image, kwargs))
         return {"predicted_idx": 2}
 
-    def gradcam(model, image, **kwargs):
-        calls.append(("gradcam", model, image, kwargs))
-        return {"target_idx": 2}
-
-    monkeypatch.setitem(sys.modules, "inference", SimpleNamespace(predict_single=predict, gradcam=gradcam))
+    monkeypatch.setitem(sys.modules, "inference", SimpleNamespace(predict_single=predict))
     monkeypatch.setattr(runtime, "_load_model", lambda _: ("model", metadata, runtime.Lock()))
     monkeypatch.setattr(runtime, "st", SimpleNamespace(session_state={}))
     item = runtime.run_models(picture, ("model1",))["model1"]
     again = runtime.run_models(picture, ("model1",))["model1"]
+    assert set(item) == {"prediction", "meta"}
     assert item is again
     assert calls == [
         ("predict", "model", picture, {**metadata, "tta": True}),
-        ("gradcam", "model", picture, {**metadata, "target_class": 2, "alpha": 1.0}),
     ]
 

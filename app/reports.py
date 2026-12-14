@@ -81,4 +81,4 @@ def runtime_table(evaluation: Evaluation) -> None:
         })
     st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
     if any(row["Evaluation export"] == "Unavailable" for row in rows):
-        st.caption("The v2 run measured only Model A and Model B. The standalone ResNet-18 and logit average have no comparable v2 timings.")
+        st.caption("The v3 run measured only Model A and Model B. The standalone ResNet-18 and logit average have no comparable v3 timings.")

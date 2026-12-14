@@ -1,19 +1,14 @@
-"""Local, interactive severity and Grad-CAM components."""
+"""Local, interactive severity and confidence components."""
 
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 from html import escape
-import json
-import string
-
-import numpy as np
 from PIL import Image
 import streamlit as st
-import streamlit.components.v1 as components
 
 from app.layout import image_uri
-from app.settings import ACCENT, APP_DIR, MODEL_COLORS, MODEL_NAMES, STAGE_COLORS, stage_name
+from app.settings import ACCENT, MODEL_COLORS, MODEL_NAMES, STAGE_COLORS, stage_name
 
 
 def severity_scale(classes: Sequence[str], predictions: Mapping[str, str]) -> None:
@@ -66,37 +61,5 @@ def scan_sweep(image: Image.Image) -> str:
     return (
         '<div class="pending-scan" role="status" aria-live="polite">'
         f'<img src="{image_uri(preview, "JPEG")}" alt="">'
-        '<p>Running prediction and Grad-CAM…</p></div>'
-    )
-
-
-def gradcam_view(cam: dict | None) -> None:
-    if cam is None:
-        st.info("Grad-CAM is unavailable for this run.", icon=":material/info:")
-        return
-    gray = Image.fromarray(np.round(np.clip(cam["gray_image"], 0, 1) * 255).astype(np.uint8))
-    heat = Image.fromarray(cam["overlay_rgb"])
-    assets = {"base": image_uri(gray), "heat": image_uri(heat)}
-    template = string.Template((APP_DIR / "gradcam.html").read_text(encoding="utf-8"))
-    components.html(template.substitute(assets=json.dumps(assets)), height=389, scrolling=False)
-
-
-def cam_difference(first: dict | None, second: dict | None) -> None:
-    if first is None or second is None:
-        st.info("The difference map needs a Grad-CAM from each model.", icon=":material/info:")
-        return
-    a, b = (Image.fromarray(np.asarray(cam["heatmap"], dtype=np.float32)) for cam in (first, second))
-    size = (max(a.width, b.width), max(a.height, b.height))
-    if a.size != size:
-        a = a.resize(size, Image.Resampling.BILINEAR)
-    if b.size != size:
-        b = b.resize(size, Image.Resampling.BILINEAR)
-    difference = np.clip(np.abs(np.asarray(b) - np.asarray(a)), 0, 1)
-    low = np.array([9, 11, 14])
-    high = np.array([245, 166, 35])
-    shade = np.round(low + difference[..., None] * (high - low)).astype(np.uint8)
-    st.html(
-        '<figure class="cam-change">'
-        f'<img src="{image_uri(Image.fromarray(shade))}" alt="Absolute difference between the two Grad-CAM maps">'
-        '<div class="cam-change-ramp" aria-hidden="true"></div><figcaption><span>0 · same</span><span>1 · largest difference</span></figcaption></figure>'
+        '<p>Running prediction…</p></div>'
     )

@@ -305,10 +305,6 @@
 .confidence-row:first-child meter::-webkit-meter-optimum-value { background: var(--lightbox-amber); }
 .confidence-row meter::-moz-meter-bar { background: #bdc2c3; }
 .confidence-row:first-child meter::-moz-meter-bar { background: var(--lightbox-amber); }
-.cam-change { margin: 0; display: grid; gap: 0.55rem; }
-.cam-change img { display: block; width: min(100%, 275px); height: auto; margin: 0 auto; border: 1px solid var(--lightbox-line); border-radius: 0.35rem; }
-.cam-change-ramp { height: 0.38rem; background: linear-gradient(to right, #090b0e, #f5a623); border: 1px solid #6c5c42; border-radius: 0.3rem; }
-.cam-change figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 0.5rem; color: var(--lightbox-muted); font: 0.67rem/1.4 var(--lightbox-mono); }
 
 .agreement-banner { display: flex; align-items: center; gap: 0.8rem; padding: 0.8rem 1rem; border: 1px solid #36554b; border-radius: 0.55rem; background: #111c19; }
 .agreement-diverge { border-color: #534129; background: #1c1710; }

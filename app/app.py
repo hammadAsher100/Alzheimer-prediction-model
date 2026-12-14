@@ -6,7 +6,10 @@ import sys
 import streamlit as st
 
 ROOT = Path(__file__).resolve().parents[1]
-if str(ROOT) not in sys.path:
+if sys.path[:1] != [str(ROOT)]:
+    # Streamlit prepends app/, where app.py would shadow the package.
+    if str(ROOT) in sys.path:
+        sys.path.remove(str(ROOT))
     sys.path.insert(0, str(ROOT))
 
 from app.layout import frame

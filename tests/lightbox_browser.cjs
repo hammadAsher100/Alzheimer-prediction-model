@@ -72,38 +72,17 @@ async function assertSample(page, demo) {
   await page.locator('figcaption').getByText(demos[demo], {exact: true}).waitFor();
 }
 
-async function inspectLens(page, tab, width) {
-  const host = tab === 'both' ? '.st-key-panel-both-cam-model1' : '.st-key-panel-cam';
-  const frame = page.frameLocator(`${host} iframe`);
-  const canvas = frame.locator('canvas');
-  await canvas.scrollIntoViewIfNeeded();
-  await canvas.waitFor();
-  await canvas.evaluate(node => document.fonts.ready);
-  const slider = frame.getByRole('slider', { name: 'Opacity' });
-  await slider.press('ArrowRight');
-  await frame.locator('output').getByText('59%', {exact:true}).waitFor();
-  const before = await canvas.evaluate(node => node.toDataURL());
-  await canvas.press('ArrowRight');
-  assert.notEqual(await canvas.evaluate(node => node.toDataURL()), before, `${tab} lens responds to the keyboard`);
-  const rect = await canvas.boundingBox();
-  await page.mouse.move(rect.x + rect.width * 0.45, rect.y + rect.height * 0.48);
-  await page.mouse.down();
-  await page.mouse.move(rect.x + rect.width * 0.66, rect.y + rect.height * 0.56, {steps: 4});
-  await page.mouse.up();
-  const checkbox = frame.getByRole('checkbox', { name: 'Lens' });
-  await checkbox.uncheck();
-  assert.equal(await checkbox.isChecked(), false);
-  await checkbox.check();
-  if (tab === 'both') {
-    await page.getByAltText('Absolute difference between the two Grad-CAM maps').waitFor();
+async function verifyCharts(page) {
+  const charts = page.getByTestId('stPlotlyChart');
+  const count = await charts.count();
+  assert.ok(count > 0);
+  for (let i = 0; i < count; i++) {
+    const chart = charts.nth(i);
+    await chart.scrollIntoViewIfNeeded();
+    await chart.locator('.main-svg').first().waitFor({state:'visible'});
+    await chart.locator('.main-svg .plot, .main-svg .trace, .main-svg .polar, .main-svg .heatmaplayer image').first().waitFor({state:'attached'});
   }
-  if (tab === 'model2') {
-    await page.getByRole('heading', { name: 'Branch contributions' }).waitFor();
-    if (!(await page.locator('.st-key-panel-branches [data-testid=stPlotlyChart]').count())) {
-      await page.getByText('This checkpoint does not contain auxiliary branch heads.').waitFor();
-    }
-  }
-  await page.screenshot({path: path.join(output, `${tab}_gradcam_${width}.png`), animations: 'disabled'});
+  console.log('Rendered charts', count);
 }
 
 async function screenshotAtTop(page, filename) {
@@ -115,9 +94,11 @@ async function compareInteractions(page, width) {
   // The final demo leaves the dashboard open.
   await page.getByRole('heading', { name: 'Evaluation caveats' }).waitFor({timeout: 45000});
   await assertLayout(page);
+  await page.getByText('Confusion matrices across Train, Val and Test', {exact:true}).click();
+  await verifyCharts(page);
   await screenshotAtTop(page, `compare_${width}.png`);
   const checks = [
-    'Test-set performance', 'Confusion matrices', 'ROC and precisionÃ¢â‚¬â€œrecall', 'Overfitting and training history',
+    'Test-set performance', 'Confusion matrices', 'ROC and precision–recall', 'Overfitting and training history',
     'Calibration', 'Agreement and statistical significance', 'Misclassified scans', 'Efficiency frontier',
   ];
   for (const name of checks) await page.getByRole('heading', {name, exact:true}).waitFor();
@@ -130,7 +111,7 @@ async function compareInteractions(page, width) {
   await page.getByRole('combobox', {name: 'Class filter'}).click();
   await page.getByRole('option', {name: 'Moderate', exact: true}).click();
   await page.locator('.st-key-panel-compare-recall').getByText(/Moderate \(n=\d+/).waitFor();
-  await page.getByRole('button', {name: 'PrecisionÃ¢â‚¬â€œrecall', exact: true}).click();
+  await page.getByRole('button', {name: 'Precision–recall', exact: true}).click();
   await page.getByText('The macro curve averages precision', {exact: false}).waitFor();
   await page.getByRole('button', {name: 'Train', exact: true}).click();
   await page.getByText('Train split.', {exact: false}).first().waitFor();
@@ -188,7 +169,8 @@ async function compareInteractions(page, width) {
           }
           if (demo === 'moderate_1') {
             await screenshotAtTop(page, `${tab}_${width}.png`);
-            await inspectLens(page, tab, width);
+            assert.doesNotMatch(await page.locator('body').innerText(), /grad.cam|activation map/i);
+            await verifyCharts(page);
             violationMap[tab] = await auditContrast(page);
           }
           current = tab;

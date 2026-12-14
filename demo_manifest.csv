@@ -1,0 +1,9 @@
+demo,filepath,label,class_idx,sha256,group_id,split,model1,model1_confidence,model2,model2_confidence
+non_1,Dataset/OriginalDataset/NonDemented/26 (100).jpg,NonDemented,0,fdb0295fdeed75825fa256131412d0ed050e41c0cd14a39bc619de3220147a7c,612,train,NonDemented,0.924499,NonDemented,0.915041
+non_2,Dataset/OriginalDataset/NonDemented/26 (62).jpg,NonDemented,0,da04cddf27617b13443322461398025c3faf5f9ca6906518f52286490440dafb,9,train,NonDemented,0.925343,NonDemented,0.927581
+verymild_1,Dataset/OriginalDataset/VeryMildDemented/26 (45).jpg,VeryMildDemented,1,7ceede4992081ad9b4a1eaeccbd07f33799b21ee7419a3b983f9a7bb4ad9fdd2,1238,train,VeryMildDemented,0.931665,VeryMildDemented,0.926791
+verymild_2,Dataset/OriginalDataset/VeryMildDemented/26 (46).jpg,VeryMildDemented,1,be86b7e2d957b141573cd9e111e36d097a4e32f7c9565e94b99d3ca83b2e4e93,132,train,VeryMildDemented,0.922766,VeryMildDemented,0.902606
+mild_1,Dataset/OriginalDataset/MildDemented/26 (19).jpg,MildDemented,2,2bfd7923c82fc756e355a2b05095aee02cc43c42a212cb966481195e7a9d52eb,11,train,MildDemented,0.918589,MildDemented,0.922386
+mild_2,Dataset/OriginalDataset/MildDemented/mildDem490.jpg,MildDemented,2,014c8cca499ad509aaa9447e09b14108d0a91ad9d05c51322d7f363164a2ee07,31,train,MildDemented,0.927041,MildDemented,0.934276
+moderate_1,Dataset/OriginalDataset/ModerateDemented/27 (2).jpg,ModerateDemented,3,c5f4612bced5398c9101ba61746ce06e515fe56c94a7d1c8019a64f1520d700d,428,train,ModerateDemented,0.924721,ModerateDemented,0.926356
+moderate_2,Dataset/OriginalDataset/ModerateDemented/27.jpg,ModerateDemented,3,e09a0311160ffd4868d93cc6fda78ec02d06b66b576e58508460b064ec4ef3a8,740,train,ModerateDemented,0.927436,ModerateDemented,0.9235

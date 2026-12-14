@@ -252,6 +252,11 @@ def compare() -> None:
         st.info("Run python evaluate.py first")
         return
     kpis(evaluation)
+    if all(evaluation.metadata(key).get("sha256") for key in MODEL_KEYS):
+        st.caption(" · ".join(
+            f"{MODEL_NAMES[key]} {evaluation.tag(key)} · SHA-256 {evaluation.metadata(key)['sha256'][:12]}"
+            for key in MODEL_KEYS
+        ))
     split, stages, normalised = controls(evaluation)
     comparison_table(evaluation, split)
     class_metrics(evaluation, split, stages)

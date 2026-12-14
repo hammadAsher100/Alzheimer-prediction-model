@@ -119,5 +119,7 @@ def scan_controls(page_key: str) -> Scan | None:
         width="stretch",
     )
     if scan:
+        if scan.demo:
+            st.caption("Curated training example for demonstration. Excluded from independent evaluation.")
         st.button("Clear scan", key=f"{page_key}_clear", on_click=_clear_scan, icon=":material/close:")
     return scan

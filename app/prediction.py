@@ -6,9 +6,9 @@ from PIL import Image
 import streamlit as st
 
 from app.charts import grouped_probabilities, plot, probabilities
-from app.components import confidence_meters, gradcam_view, scan_sweep, severity_scale
+from app.components import confidence_meters, scan_sweep, severity_scale
 from app.evaluation import Evaluation, percent, points
-from app.layout import card_heading, empty_lightbox, hero, scan_preview, section
+from app.layout import card_heading, empty_lightbox, hero, scan_preview
 from app.reports import model_report
 from app.runtime import results_ready, run_models
 from app.scan import scan_controls
@@ -65,7 +65,7 @@ def single_prediction(model: str) -> None:
         model_report(evaluation, model)
         return
     item = results[model]
-    prediction, cam, classes = item["prediction"], item["cam"], item["meta"]["class_names"]
+    prediction, classes = item["prediction"], item["meta"]["class_names"]
     with right:
         with st.container(border=True, key="result-metrics"):
             prediction_metrics(prediction)
@@ -78,29 +78,17 @@ def single_prediction(model: str) -> None:
             severity_scale(classes, {model: prediction["predicted_class"]})
             confidence_meters(prediction)
 
-    section("Grad-CAM", "Inspect the relative activations for the predicted stage on this scan.")
-    cam_panel, detail_panel = st.columns([1.2, 1], gap="medium")
-    with cam_panel, st.container(border=True, key="panel-cam", height="stretch"):
-        card_heading("Activation overlay", stage_name(cam["target_class"]) if cam else "")
-        gradcam_view(cam)
-    with detail_panel:
-        if model == "model2":
-            branches = prediction.get("branch_contributions") or {}
-            with st.container(border=True, key="panel-branches", height="stretch"):
-                card_heading("Branch contributions", "Stage probabilities from the two auxiliary heads before fusion.")
-                series = {
-                    label: branches[key] for key, label in (
-                        ("convnextv2", "ConvNeXt V2-Femto"), ("established_branch", "ResNet-18")
-                    ) if key in branches
-                }
-                if series:
-                    plot(grouped_probabilities(series, classes, branches=True), "hybrid_branches")
-                else:
-                    st.info("This checkpoint does not contain auxiliary branch heads.", icon=":material/info:")
-        else:
-            with st.container(border=True, key="panel-cam-detail"):
-                card_heading("Reading the overlay")
-                st.write("Brighter areas indicate larger activations for the predicted stage. The overlay uses the relative activation scale for this scan.")
+    if model == "model2":
+        branches = prediction.get("branch_contributions") or {}
+        with st.container(border=True, key="panel-branches", height="stretch"):
+            card_heading("Branch contributions", "Stage probabilities from the two auxiliary heads before fusion.")
+            series = {
+                label: branches[key] for key, label in (
+                    ("convnextv2", "ConvNeXt V2-Femto"), ("established_branch", "ResNet-18")
+                ) if key in branches
+            }
+            if series:
+                plot(grouped_probabilities(series, classes, branches=True), "hybrid_branches")
+            else:
+                st.info("This checkpoint does not contain auxiliary branch heads.", icon=":material/info:")
     model_report(evaluation, model)
-
-

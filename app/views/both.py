@@ -5,7 +5,7 @@ from html import escape
 import streamlit as st
 
 from app.charts import confusion_chart, grouped_probabilities, plot, prediction_comparison, probability_shift
-from app.components import cam_difference, gradcam_view, severity_scale
+from app.components import severity_scale
 from app.evaluation import Evaluation
 from app.evaluation_charts import curve_comparison, per_class_comparison
 from app.layout import card_heading, hero, section
@@ -56,17 +56,6 @@ def _live_comparison(results: dict, result_area) -> None:
             chart = prediction_comparison({key: item[field] for key, item in predictions.items()}, display, title)
             plot(chart, f"both_{field}")
 
-    section("Grad-CAM comparison", "The overlays use each model’s predicted stage. The difference map compares their activations pixel by pixel.")
-    left, middle, right = st.columns(3)
-    for column, key in zip((left, middle), MODEL_KEYS):
-        cam = results[key]["cam"]
-        with column, st.container(border=True, key=f"panel-both-cam-{key}", height="stretch"):
-            card_heading(MODEL_NAMES[key], stage_name(cam["target_class"]) if cam else "")
-            gradcam_view(cam)
-    with right, st.container(border=True, key="panel-both-cam-difference", height="stretch"):
-        card_heading("Activation difference", "Absolute difference |CAM₂ − CAM₁|")
-        cam_difference(results["model1"]["cam"], results["model2"]["cam"])
-
 
 def _test_comparison(evaluation: Evaluation) -> None:
     section("Test-set comparison", "Held-out evaluation results from the project’s exported metrics.")
@@ -103,7 +92,7 @@ def _test_comparison(evaluation: Evaluation) -> None:
 
 
 def both_prediction() -> None:
-    hero("Predict with Both", "Compare the two models on the same MRI slice, from stage probabilities to image activations.")
+    hero("Predict with Both", "Compare the two models on the same MRI slice, including stage probabilities and confidence.")
     result_area, results = scan_workspace("both", MODEL_KEYS)
     if results:
         _live_comparison(results, result_area)
